@@ -28,6 +28,58 @@ Comunique-se em **português do Brasil**.
 6. **Mantenha a documentação em dia.** Se uma mudança altera o que está em `docs/`, atualize o documento no mesmo pull request.
 7. **Relate com honestidade.** Informe o resultado real de lint, build e testes, inclusive falhas.
 
+## Regras obrigatórias de desenvolvimento
+
+Antes de realizar qualquer alteração significativa no projeto, siga este fluxo:
+
+### 1. Análise
+- Analise o problema ou a necessidade apresentada.
+- Consulte os arquivos relacionados à tarefa.
+- Verifique como a funcionalidade atual está implementada.
+- Identifique possíveis impactos em outras partes do sistema.
+
+### 2. Planejamento
+Antes de implementar mudanças significativas, apresente:
+- O problema identificado.
+- A solução proposta.
+- Os arquivos que precisarão ser modificados.
+- Possíveis riscos ou impactos.
+- Como a alteração será testada.
+
+### 3. Aprovação
+- Aguarde minha aprovação explícita antes de iniciar alterações significativas.
+- Não interprete sugestões, dúvidas ou solicitações de análise como autorização para modificar o código.
+- Não altere funcionalidades fora do escopo aprovado.
+- Alterações em dependências, configurações, banco de dados e estrutura arquitetural exigem aprovação prévia.
+
+### 4. Implementação
+Após a aprovação:
+- Realize apenas as alterações necessárias.
+- Preserve funcionalidades existentes.
+- Siga os padrões e tecnologias já adotados no projeto.
+- Evite duplicação de código e soluções desnecessariamente complexas.
+
+### 5. Validação
+Após implementar:
+- Execute os testes disponíveis.
+- Verifique possíveis erros e regressões.
+- Informe quais arquivos foram modificados.
+- Apresente um resumo das alterações realizadas.
+
+### 6. Documentação
+- Mantenha a documentação atualizada.
+- Atualize os requisitos e funcionalidades quando houver mudanças relevantes.
+- Registre decisões técnicas importantes.
+- Não documente funcionalidades como concluídas sem verificar sua implementação.
+
+### 7. Git e segurança
+- Não faça commits, pushes ou merges sem minha autorização.
+- Não exclua arquivos ou dados sem autorização.
+- Não exponha credenciais, tokens ou informações sensíveis.
+- Preserve a branch principal.
+
+**Regra fundamental:** analisar, planejar, apresentar e aguardar aprovação antes de realizar alterações significativas. Minha aprovação deve ser explícita.
+
 ## Situação atual (resumo)
 
 - Fase inicial. Somente frontend: não há backend, banco de dados nem integrações.
