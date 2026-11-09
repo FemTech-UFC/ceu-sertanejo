@@ -45,7 +45,7 @@ Nenhum requisito não funcional foi definido formalmente. Os itens abaixo são *
 | RNF-S03 | Imagens otimizadas para a galeria | A galeria será a parte mais pesada do site |
 | RNF-S04 | Proteção contra spam nos formulários | RF07 e RF09 recebem dados de qualquer visitante |
 | RNF-S05 | Tratamento de dados pessoais conforme a LGPD | Formulários podem coletar nome, contato e outros dados |
-| RNF-S06 | Aplicar a paleta do PDF como variáveis CSS centralizadas | Hoje há variáveis duplicadas e conflitantes |
+| RNF-S06 | Aplicar a paleta como variáveis CSS centralizadas | ✅ Feito na etapa de identidade visual (DT08) |
 
 ## 3. Sugestões funcionais (futuras, não aprovadas)
 
@@ -67,8 +67,8 @@ Nenhum requisito não funcional foi definido formalmente. Os itens abaixo são *
 | Q04 | Os saberes enviados são publicados automaticamente ou passam por aprovação? | RF09, RF10 |
 | Q05 | Em que lugar da navegação ficam os saberes populares (item próprio no menu, dentro de outra página)? | RF02, RF09, RF10 |
 | Q06 | Qual a ordem oficial do menu? O PDF não inclui "Home"; o código inclui | RF02 |
-| Q07 | A paleta provisória será mantida? | Interface |
+| Q07 | ~~A paleta provisória será mantida?~~ Respondida: paleta de 4 cores definida (DT08) | Interface |
 | Q08 | Onde o site será hospedado? | Implantação |
 | Q09 | Quais são os contatos oficiais (e-mail, redes sociais)? | RF03 |
 | Q10 | Os depoimentos da página inicial são reais? A seção será mantida? | RF01 |
-| Q11 | O site terá modo escuro? | Interface |
+| Q11 | ~~O site terá modo escuro?~~ Respondida: o site é sempre escuro (DT10) | Interface |

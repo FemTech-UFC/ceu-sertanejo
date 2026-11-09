@@ -1,0 +1,30 @@
+.footer {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-7) 40px;
+  color: var(--color-text-muted);
+}
+
+.contact-info {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-info h3 {
+  font-size: var(--text-h4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}
+
+.contact-info p {
+  font-size: var(--text-sm);
+  margin: 0 0 var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: var(--space-6) 20px;
+  }
+}

@@ -45,11 +45,11 @@ Os requisitos de agendamento e de saberes populares (RF07, RF09, RF10) precisam 
 │   ├── App.jsx           Definição das rotas
 │   ├── App.css           Não é importado
 │   ├── styles/
-│   │   ├── index.css     Variáveis e estilos globais (importado em main.jsx)
-│   │   └── layout.css    Vazio
+│   │   ├── index.css     Tokens de identidade visual e estilos base (importado em main.jsx)
+│   │   └── layout.css    Estruturas de layout (.page-container)
 │   ├── components/       Componentes reutilizáveis
 │   │   ├── Header.jsx/.css
-│   │   ├── Footer.jsx/.css   (.css vazio)
+│   │   ├── Footer.jsx/.css
 │   │   ├── Layout.jsx        (não usado)
 │   │   └── Chatbot.jsx/.css  (vazios)
 │   ├── pages/            Uma página por rota, cada uma com seu .css
@@ -68,10 +68,10 @@ Os requisitos de agendamento e de saberes populares (RF07, RF09, RF10) precisam 
 ## Estilos
 
 - O Vite junta todos os arquivos CSS importados em um único pacote. **Qualquer regra escrita em um arquivo vale para o site inteiro**, inclusive variáveis em `:root`.
-- Hoje existem dois conjuntos de variáveis em `:root`:
-  - `src/styles/index.css`: herdado do template do Vite, com cores roxas e modo escuro automático (`prefers-color-scheme`).
-  - `src/pages/Home.css`: redefine `--accent`, `--accent-border` e `--accent-bg` com tons de azul e afeta todas as páginas.
-- A paleta do projeto ainda não foi aplicada.
+- **`src/styles/index.css`** é a única fonte dos tokens de identidade visual (cores `--color-*`, fontes `--font-*`, tamanhos `--text-*`, espaçamentos `--space-*`, raios e foco), além dos estilos base de títulos, links, foco, botões e campos de formulário.
+- **`src/styles/layout.css`** (importado em `src/main.jsx`) contém estruturas reutilizáveis, como `.page-container`.
+- Os arquivos `.css` das páginas e componentes usam apenas os tokens, sem cores fixas e sem redefinir `:root`.
+- As fontes são carregadas uma única vez em `index.html` (Google Fonts).
 
 ## Pontos de atenção
 

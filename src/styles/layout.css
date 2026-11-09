@@ -1,0 +1,14 @@
+/* src/styles/layout.css
+   Estruturas de layout reutilizáveis entre páginas. */
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-8) 40px;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--space-7) 20px;
+  }
+}

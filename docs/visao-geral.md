@@ -45,19 +45,53 @@ O PDF não indica em que lugar da navegação ficam a coleta e a exposição de 
 
 ## Identidade visual
 
-### Paleta de cores (provisória, segundo o PDF)
+Definida na etapa de identidade visual (branch `feat/identidade-visual`). Os valores ficam como tokens CSS em `src/styles/index.css`.
 
-| Cor | Hex |
-|---|---|
-| Azul escuro | `#040819` |
-| Azul | `#101E58` |
-| Azul claro | `#32649C` |
-| Roxo azulado | `#323481` |
-| Roxo | `#80388C` |
-| Amarelo | `#F8C454` |
-| Bege | `#FFF7E4` |
+### Paleta de cores
 
-A paleta está marcada como **provisória** no PDF e **ainda não foi aplicada no código**.
+| Papel | Cor | Token | Uso |
+|---|---|---|---|
+| Fundo principal | `#040819` | `--color-bg` | Cor predominante de fundos, seções e páginas |
+| Texto principal | `#FFF7E4` | `--color-text` | Títulos, subtítulos e textos sobre o fundo escuro |
+| Destaque | `#F8C454` | `--color-accent` | Só para destaque: botões de ação, links, indicadores, foco. Evitar excesso |
+| Secundária | `#101E58` | `--color-surface` | Variações de superfície e profundidade (cards, áreas de destaque) |
+
+Tons derivados (transparências do texto principal, sem cor nova):
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-text-muted` | `#FFF7E4` a 78% | Textos de apoio e descrições |
+| `--color-border` | `#FFF7E4` a 16% | Bordas decorativas |
+| `--color-border-strong` | `#FFF7E4` a 45% | Bordas de botões e campos |
+| `--color-on-accent` | `#040819` | Texto sobre o amarelo |
+
+O site é sempre escuro: não há modo claro nem troca automática pelo sistema.
+
+As cores `#32649C` (azul claro), `#323481` (roxo azulado) e `#80388C` (roxo), listadas no PDF, **não fazem parte da paleta atual**. Se serão usadas no futuro: **a confirmar**.
+
+### Contraste (WCAG 2.2)
+
+| Combinação | Contraste | Situação |
+|---|---|---|
+| Texto `#FFF7E4` sobre `#040819` | 18,67:1 | AAA |
+| Texto `#FFF7E4` sobre `#101E58` | 14,59:1 | AAA |
+| Texto de apoio (78%) sobre `#040819` / `#101E58` | 11,28:1 / 9,29:1 | AAA |
+| `#F8C454` sobre `#040819` | 12,35:1 | AAA |
+| `#040819` sobre `#F8C454` (botões) | 12,35:1 | AAA |
+| Borda de controles (45%) sobre `#040819` / `#101E58` | 4,26:1 / 3,98:1 | Atende 3:1 para componentes |
+| `#FFF7E4` sobre `#F8C454` | 1,51:1 | **Proibido** para texto |
+| `#101E58` sobre `#040819` | 1,28:1 | Só decorativo, nunca como único indicador |
+
+### Tipografia
+
+| Fonte | Token | Uso | Pesos carregados |
+|---|---|---|---|
+| Montserrat | `--font-heading` | Títulos, cabeçalhos, chamadas, títulos de seção, botões e navegação | 600, 700, 800 |
+| Public Sans | `--font-body` | Subtítulos, textos de apoio, textos gerais, descrições | 400, 500, 600 |
+
+- Carregadas uma única vez pelo Google Fonts em `index.html`, com `display=swap`.
+- Fallback: `system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`.
+- Escala de títulos em `index.css` (`--text-h1` a `--text-h4`), com `clamp()` para se ajustar à largura da tela.
 
 ### Referência de design
 
@@ -65,6 +99,4 @@ O PDF indica como inspiração o site <https://joinmastodon.org/pt-BR>. A págin
 
 ### A definir
 
-- Tipografia (fontes)
 - Logotipo (hoje o cabeçalho mostra apenas o texto "Céu Sertanejo")
-- Suporte a modo escuro

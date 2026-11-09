@@ -125,13 +125,24 @@ Não há testes automatizados nem script `test`.
 - Textos da interface em português.
 - Novas rotas são registradas em `src/App.jsx` e, se forem para o menu, também em `src/components/Header.jsx`.
 
+## Identidade visual
+
+Detalhes e tabela de contraste em `docs/visao-geral.md#identidade-visual`.
+
+- Use sempre os tokens de `src/styles/index.css` (`--color-*`, `--font-*`, `--text-*`, `--space-*`). Não escreva cores fixas nos arquivos de página ou componente.
+- Fundo `--color-bg` (`#040819`) predominante; texto `--color-text` (`#FFF7E4`); `--color-accent` (`#F8C454`) só em destaques pontuais; `--color-surface` (`#101E58`) só para superfícies.
+- Sobre o amarelo, use texto `--color-on-accent` (`#040819`). Nunca use texto claro sobre o amarelo.
+- `#101E58` sobre `#040819` tem contraste baixo (1,28:1): não use essa diferença como único indicador de estado.
+- Montserrat (`--font-heading`) em títulos, chamadas, botões e navegação; Public Sans (`--font-body`) no restante. As fontes já são carregadas em `index.html`: não as importe de novo.
+- O foco visível é global (`:focus-visible` amarelo). Não o remova.
+- Páginas internas usam o contêiner `.page-container` (`src/styles/layout.css`).
+
 ## Armadilhas conhecidas
 
-- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Hoje `src/pages/Home.css` redefine variáveis de `src/styles/index.css`.
+- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`.
 - **Rodapé fora do site.** `src/components/Layout.jsx` (com o `Footer`) não é usado em `src/App.jsx`.
 - **Lint falha** com 2 erros de import de `React` não usado (`src/App.jsx`, `src/pages/Home.jsx`).
 - **`BrowserRouter`** exige que a hospedagem redirecione rotas para `index.html`.
-- A paleta do projeto (em `docs/visao-geral.md`) é **provisória** e ainda não está no código.
 - Conteúdo da Home (textos, depoimentos) e do rodapé (contatos) **não está confirmado**.
 
 ## Git e fluxo de trabalho

@@ -22,17 +22,18 @@ Cada etapa só começa com aprovação. Ao concluir uma etapa, atualize este doc
 - [ ] Revisão e aprovação da documentação pela equipe
 - [ ] Respostas às questões abertas em [requisitos.md](requisitos.md#4-questões-que-precisam-de-aprovação)
 
-## Etapa 2: Correções e base visual ⬜
+## Etapa 2: Correções e base visual 🔄
 
 Não depende de decisões de negócio, apenas de aprovação.
 
 - [ ] Corrigir os erros de lint
 - [ ] Exibir o rodapé em todas as páginas (usar o `Layout`)
-- [ ] Centralizar as variáveis de cor e aplicar a paleta do projeto (depende da Q07)
-- [ ] Resolver o conflito de variáveis entre `index.css` e `Home.css`
-- [ ] Ajustar `index.html` (`lang="pt-BR"` e título do site)
+- [x] Centralizar as variáveis de cor e aplicar a paleta do projeto (identidade visual)
+- [x] Aplicar a tipografia (Montserrat e Public Sans)
+- [x] Resolver o conflito de variáveis entre `index.css` e `Home.css`
+- [x] Ajustar `index.html` (`lang="pt-BR"` e título do site)
 - [ ] Fazer os botões da página inicial levarem às páginas certas
-- [ ] Menu responsivo para celular (sugestão SF01)
+- [ ] Menu recolhível para celular (sugestão SF01). Hoje os botões quebram linha sem rolagem horizontal
 
 ## Etapa 3: Páginas de conteúdo ⬜
 
