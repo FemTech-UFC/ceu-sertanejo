@@ -2,7 +2,7 @@
 
 ## Propósito
 
-O Céu Sertanejo é um projeto ligado à Universidade Federal do Ceará (UFC). Este repositório contém o site do projeto, que deve:
+O **Céu Sertanejo: Desvendando o Cosmos e a Cultura de Quixadá** é um projeto de extensão e divulgação científica em astronomia promovido pela Universidade Federal do Ceará (UFC), Campus Quixadá (fonte: descrição do repositório no GitHub). Este repositório contém o site oficial do projeto, que deve:
 
 - apresentar o projeto e sua história;
 - mostrar as iniciativas e atividades promovidas, principalmente por meio de fotos;
@@ -10,13 +10,14 @@ O Céu Sertanejo é um projeto ligado à Universidade Federal do Ceará (UFC). E
 - coletar saberes populares por meio de um formulário ligado a um mascote;
 - exibir os saberes populares coletados.
 
-Fonte: documento "Informações Importantes" (PDF do projeto) e textos da página inicial (`src/pages/Home.jsx`).
+Fontes: descrição do repositório no GitHub, documento "Informações Importantes" (PDF do projeto) e textos da página inicial (`src/pages/Home.jsx`).
 
 ## O que ainda não está definido
 
 | Tema | Situação |
 |---|---|
-| Descrição oficial do projeto (missão, área de atuação, equipe responsável) | A confirmar |
+| Nome e área de atuação do projeto | Definidos (descrição do repositório no GitHub) |
+| Missão e equipe responsável | A confirmar |
 | Público-alvo do site | A definir |
 | Mascote (nome, aparência, papel no site) | A definir |
 | Domínio e endereço do site | A definir |
