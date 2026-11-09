@@ -42,8 +42,30 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 ### DT07: Referência visual e paleta provisória
 
 - **Origem:** PDF "Informações Importantes".
-- **Decisão:** usar <https://joinmastodon.org/pt-BR> como inspiração de layout. Paleta de cores definida como **provisória** (veja [visao-geral.md](visao-geral.md#identidade-visual)).
-- **Observação:** a paleta ainda não foi aplicada no código.
+- **Decisão:** usar <https://joinmastodon.org/pt-BR> como inspiração de layout. A paleta provisória do PDF foi substituída pela DT08.
+
+### DT08: Paleta oficial em tokens CSS globais
+
+- **Origem:** etapa de identidade visual, aprovada pela equipe.
+- **Decisão:** quatro cores, `#040819` (fundo), `#FFF7E4` (texto), `#F8C454` (destaque) e `#101E58` (superfície), definidas como variáveis em `:root` de `src/styles/index.css`. Textos de apoio e bordas usam transparências de `#FFF7E4`.
+- **Consequências:** nenhum arquivo deve usar cores fixas nem redefinir `:root`. Texto claro sobre o amarelo é proibido (contraste 1,51:1). Detalhes em [visao-geral.md](visao-geral.md#identidade-visual).
+
+### DT09: Montserrat e Public Sans via Google Fonts
+
+- **Origem:** etapa de identidade visual, aprovada pela equipe (opção A1).
+- **Decisão:** Montserrat (600, 700, 800) para títulos e chamadas e Public Sans (400, 500, 600) para textos, carregadas uma única vez por `<link>` no `index.html`, com `preconnect` e `display=swap`. Não foi instalada nenhuma dependência.
+- **Consequências:** cada visitante faz uma requisição aos servidores do Google. Se for preciso evitar isso (privacidade/LGPD), a alternativa é hospedar as fontes no próprio site (`@fontsource`), o que exige instalar dependências.
+
+### DT10: Site sempre escuro
+
+- **Origem:** etapa de identidade visual, aprovada pela equipe (decisão C).
+- **Decisão:** remover a troca automática de tema (`prefers-color-scheme`) e fixar `color-scheme: dark`.
+- **Consequências:** encerra a pendência DP07.
+
+### DT11: Contêiner padrão de página
+
+- **Origem:** etapa de identidade visual, aprovada pela equipe (decisão E).
+- **Decisão:** classe `.page-container` em `src/styles/layout.css` (importado em `src/main.jsx`), com largura máxima de 1200px e espaçamento lateral. É usada pelas páginas internas.
 
 ## Decisões pendentes
 
@@ -55,7 +77,6 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 | DP04 | Ferramenta de testes automatizados | Hoje não existem testes |
 | DP05 | Versão mínima do Node.js | Não está fixada (`engines` ou `.nvmrc`) |
 | DP06 | Uso do componente `Layout` com rotas aninhadas | O componente existe, mas não é usado |
-| DP07 | Suporte a modo escuro | `index.css` ativa o modo escuro, mas a Home não o suporta |
 | DP08 | Integração contínua (GitHub Actions ou outra) | Não há automação de lint e build |
-| DP09 | Fontes e logotipo | Não definidos |
+| DP09 | Logotipo | Não definido (as fontes foram definidas na DT09) |
 | DP10 | Licença do código | Não há arquivo de licença |
