@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  width: 100%;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-button {
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid currentColor; /* Usa a cor padrão do texto para a borda */
+  border-radius: 4px;             /* Cantos arredondados típicos de botões */
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  opacity: 0.8; /* Efeito visual simples ao passar o rato, sem cores fixas */
+}

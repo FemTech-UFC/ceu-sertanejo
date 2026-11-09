@@ -1,0 +1,215 @@
+:root {
+  --bg-color: #ffffff;
+  --text-main: #111111;
+  --text-muted: #555555;
+  --accent: #2563eb; /* Azul ajustado ou mantido conforme sua identidade */
+  --accent-border: #93c5fd;
+  --accent-bg: #eff6ff;
+  --border-color: #e5e7eb;
+}
+
+.home-container {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-container *, .home-container *::before, .home-container *::after {
+  box-sizing: inherit;
+}
+
+/* Seções Hero e Feature */
+.hero-section, .feature-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.feature-section.reverse {
+  flex-direction: row-reverse;
+}
+
+.hero-content, .feature-content {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-tagline, .carrossel-tagline {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero-title, .feature-title {
+  font-size: 2.75rem;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.hero-description, .feature-description {
+  font-size: 1.1rem;
+  margin: 0 0 12px 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent);
+  color: #fff;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.feature-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.mockup-box {
+  width: 100%;
+  max-width: 500px;
+  height: 320px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Seção de Grid de Recursos (4 colunas) */
+.grid-section {
+  padding: 60px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card-item {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 32px 24px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-icon {
+  font-size: 1.8rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Seção de Depoimentos (3 colunas) */
+.testimonials-section {
+  padding: 60px 40px 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.testimonial-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 32px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5e7eb;
+}
+
+.author-info h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.author-info span {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  .hero-section, .feature-section, .feature-section.reverse {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+}
