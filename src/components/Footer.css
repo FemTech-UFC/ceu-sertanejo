@@ -1,30 +1,110 @@
-.footer {
-  background-color: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-7) 40px;
-  color: var(--color-text-muted);
+/* Estilos do Rodapé */
+.rodape-container {
+  background-color: #070f25; /* Tom azul escuro característico do rodapé */
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 4rem 2rem 1.5rem 2rem;
+  width: 100%;
 }
 
-.contact-info {
+.rodape-conteudo {
   max-width: 1200px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 2fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.contact-info h3 {
-  font-size: var(--text-h4);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-  margin-bottom: var(--space-3);
+.rodape-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.contact-info p {
-  font-size: var(--text-sm);
-  margin: 0 0 var(--space-1);
+.rodape-coluna h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-  .footer {
-    padding: var(--space-6) 20px;
+.rodape-coluna h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+}
+
+.rodape-coluna p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.rodape-coluna ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rodape-coluna ul li {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icone-contato {
+  font-size: 0.95rem;
+}
+
+/* Links de Navegação */
+.links-navegacao-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.rodape-navegacao a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rodape-navegacao a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Linha Inferior / Copyright */
+.rodape-inferior {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.rodape-inferior p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 900px) {
+  .rodape-conteudo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .links-navegacao-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }

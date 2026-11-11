@@ -1,0 +1,160 @@
+/* Estilos da página sobre. Cores, fontes e espaçamentos do layout. */
+
+.pagina-sobre {
+  width: 100%;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.conteiner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Seção Destaque (Hero) */
+.destaque-sobre {
+  padding: 4rem 0 3rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.etiqueta-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0284c7;
+  background-color: #e0f2fe;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.destaque-sobre h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  max-width: 800px;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.descricao-destaque {
+  font-size: 1.125rem;
+  color: #475569;
+  max-width: 650px;
+  margin: 0;
+}
+
+/* Seções Principais */
+.secao-sobre {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.secao-sobre h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #f7f7f8;
+  margin-bottom: 1.5rem;
+}
+
+/* Seção História */
+.secao-historia .conteudo-secao p {
+  font-size: 1rem;
+  color: #ececec;
+  margin-bottom: 1rem;
+  max-width: 800px;
+}
+
+/* Seção Equipe */
+.grade-equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.cartao-membro {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.avatar-provisorio {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.cartao-membro h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 0.25rem;
+}
+
+.cartao-membro p {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Linha do Tempo de Marcos */
+.linha-do-tempo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  border-left: 2px solid #cbd5e1;
+  margin-left: 0.5rem;
+}
+
+.item-linha-do-tempo {
+  position: relative;
+  padding-left: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.item-linha-do-tempo:last-child {
+  padding-bottom: 0;
+}
+
+.ponto-linha-do-tempo {
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #0284c7;
+  border: 2px solid #ffffff;
+}
+
+.ano-linha-do-tempo {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 0.25rem;
+}
+
+.conteudo-linha-do-tempo p {
+  margin: 0;
+  color: #f7f9fc;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  .destaque-sobre h1 {
+    font-size: 1.875rem;
+  }
+}

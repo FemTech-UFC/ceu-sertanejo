@@ -1,0 +1,169 @@
+.pagina-curiosidades {
+  width: 100%;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.conteiner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Seção Destaque */
+.destaque-curiosidades {
+  padding: 4rem 0 3rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.etiqueta-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0284c7;
+  background-color: #e0f2fe;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.destaque-curiosidades h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  max-width: 800px;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.descricao-destaque {
+  font-size: 1.125rem;
+  color: #475569;
+  max-width: 650px;
+  margin: 0;
+}
+
+/* Conteúdo Principal e Filtros */
+.conteudo-principal {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.container-filtros {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.botao-filtro {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botao-filtro:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.botao-filtro.ativo {
+  background-color: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+/* Grade de Cards */
+.grade-curiosidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.cartao-curiosidade {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-curiosidade:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cabecalho-cartao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.etiqueta-cartao {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0369a1;
+  letter-spacing: 0.05em;
+}
+
+.categoria-cartao {
+  font-size: 0.75rem;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.cartao-curiosidade h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.cartao-curiosidade p {
+  font-size: 0.95rem;
+  color: #334155;
+  margin: 0 0 1.5rem;
+  flex-grow: 1;
+}
+
+.botao-saiba-mais {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #0284c7;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.botao-saiba-mais:hover span {
+  transform: translateX(3px);
+  transition: transform 0.2s ease;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  .destaque-curiosidades h1 {
+    font-size: 1.875rem;
+  }
+}

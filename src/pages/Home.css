@@ -1,14 +1,14 @@
 /* Estilos da página inicial. Cores, fontes e espaçamentos vêm dos tokens de src/styles/index.css. */
 
-.home-container {
+.container-inicio {
   color: var(--color-text);
   background-color: var(--color-bg);
   margin: 0;
   padding: 0;
 }
 
-/* Seções Hero e Feature */
-.hero-section, .feature-section {
+/* Seções Destaque e Recurso */
+.secao-destaque, .secao-recurso {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,11 +18,11 @@
   gap: 60px;
 }
 
-.feature-section.reverse {
+.secao-recurso.invertido {
   flex-direction: row-reverse;
 }
 
-.hero-content, .feature-content {
+.conteudo-destaque, .conteudo-recurso {
   flex: 1;
   max-width: 600px;
   display: flex;
@@ -30,7 +30,7 @@
   gap: var(--space-4);
 }
 
-.hero-tagline, .carrossel-tagline {
+.slogan-destaque, .slogan-carrossel {
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   text-transform: uppercase;
@@ -39,37 +39,37 @@
   font-weight: 700;
 }
 
-.hero-title, .feature-title {
+.titulo-destaque, .titulo-recurso {
   font-family: var(--font-heading);
   line-height: 1.15;
   margin: 0;
   color: var(--color-text);
 }
 
-.hero-title {
+.titulo-destaque {
   font-size: var(--text-h1);
   font-weight: 800;
 }
 
-.feature-title {
+.titulo-recurso {
   font-size: var(--text-h2);
   font-weight: 700;
 }
 
-.hero-description, .feature-description {
+.descricao-destaque, .descricao-recurso {
   font-size: var(--text-lg);
   margin: 0 0 var(--space-3) 0;
   color: var(--color-text-muted);
   line-height: 1.6;
 }
 
-.hero-buttons {
+.botoes-destaque {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
 }
 
-.btn-primary {
+.botao-principal {
   padding: var(--space-3) var(--space-5);
   font-family: var(--font-heading);
   font-size: var(--text-base);
@@ -83,23 +83,23 @@
   width: fit-content;
 }
 
-.btn-primary:hover {
+.botao-principal:hover {
   background-color: var(--color-text);
   border-color: var(--color-text);
 }
 
-.btn-primary:active {
+.botao-principal:active {
   transform: translateY(1px);
 }
 
-.feature-visual {
+.visual-recurso {
   flex: 1;
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-.mockup-box {
+.caixa-maquete {
   width: 100%;
   max-width: 500px;
   height: 320px;
@@ -115,20 +115,20 @@
   padding: var(--space-4);
 }
 
-/* Seção de Grid de Recursos (4 colunas) */
-.grid-section {
+/* Seção de Grade de Recursos (4 colunas) */
+.secao-grade {
   padding: 60px 40px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.cards-grid {
+.grade-cartoes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-5);
 }
 
-.card-item {
+.item-cartao {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6) var(--space-5);
@@ -138,11 +138,11 @@
   gap: var(--space-4);
 }
 
-.card-icon {
+.icone-cartao {
   font-size: 1.8rem;
 }
 
-.card-title {
+.titulo-cartao {
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: 700;
@@ -150,7 +150,7 @@
   color: var(--color-text);
 }
 
-.card-desc {
+.descricao-cartao {
   font-size: 0.95rem;
   line-height: 1.5;
   color: var(--color-text-muted);
@@ -158,19 +158,19 @@
 }
 
 /* Seção de Depoimentos (3 colunas) */
-.testimonials-section {
+.secao-depoimentos {
   padding: 60px 40px 100px 40px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.testimonials-grid {
+.grade-depoimentos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-5);
 }
 
-.testimonial-card {
+.cartao-depoimento {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6);
@@ -181,20 +181,20 @@
   gap: var(--space-5);
 }
 
-.testimonial-text {
+.texto-depoimento {
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--color-text);
   margin: 0;
 }
 
-.testimonial-author {
+.autor-depoimento {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.author-avatar {
+.avatar-autor {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -203,33 +203,33 @@
   flex-shrink: 0;
 }
 
-.author-info h4 {
+.info-autor h4 {
   font-family: var(--font-heading);
   font-size: 0.9rem;
   font-weight: 700;
   margin: 0;
 }
 
-.author-info span {
+.info-autor span {
   font-size: var(--text-sm);
   color: var(--color-accent);
 }
 
 /* Responsividade para telas menores */
 @media (max-width: 768px) {
-  .hero-section, .feature-section, .feature-section.reverse {
+  .secao-destaque, .secao-recurso, .secao-recurso.invertido {
     flex-direction: column;
     align-items: stretch;
     padding: var(--space-7) 20px;
     gap: 30px;
   }
 
-  .grid-section, .testimonials-section {
+  .secao-grade, .secao-depoimentos {
     padding-left: 20px;
     padding-right: 20px;
   }
 
-  .mockup-box {
+  .caixa-maquete {
     height: 220px;
   }
 }
