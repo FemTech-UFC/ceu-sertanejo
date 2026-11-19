@@ -67,6 +67,22 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 - **Origem:** etapa de identidade visual, aprovada pela equipe (decisão E).
 - **Decisão:** classe `.page-container` em `src/styles/layout.css` (importado em `src/main.jsx`), com largura máxima de 1200px e espaçamento lateral. É usada pelas páginas internas.
 
+### DT12: Organização de arquivos por página
+
+- **Origem:** implementação da Galeria, aprovada pela equipe.
+- **Decisão:** página em `src/pages/`, componentes exclusivos em `src/components/<pagina>/`, conteúdo em `src/data/<pagina>.js`, imagens em `src/assets/<pagina>/{fotos,vetores}/` e referência do Figma em `docs/referencias/`. Detalhes em [arquitetura.md](arquitetura.md#organização-para-novas-páginas).
+
+### DT13: Fidelidade ao Figma com a unidade `--u`
+
+- **Origem:** implementação da Galeria.
+- **Decisão:** as medidas do Figma (quadro de 1440px) são escritas como `calc(N * var(--u))`, com `--u: min(1px, 100cqw / 1440)` (container query). No desktop, os cartões usam as coordenadas do protótipo; em telas menores, a página passa a fluir em colunas.
+- **Consequências:** depende de container queries (navegadores a partir de 2023).
+
+### DT14: Open Sans na Galeria
+
+- **Origem:** equipe informou que a fonte oficial de textos é Open Sans.
+- **Decisão:** Open Sans (400, 600, 700) carregada em `index.html` e exposta como `--font-text`, usada na Galeria. As outras páginas continuam com `--font-body` (Public Sans) até a decisão DP12.
+
 ## Decisões pendentes
 
 | ID | Decisão | Por que importa |
@@ -80,3 +96,5 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 | DP08 | Integração contínua (GitHub Actions ou outra) | Não há automação de lint e build |
 | DP09 | Logotipo | Não definido (as fontes foram definidas na DT09) |
 | DP10 | Licença do código | Não há arquivo de licença |
+| DP11 | Migrar os tokens de cor para a paleta oficial de 12 cores | Os tokens atuais (`#040819`, `#FFF7E4`, `#F8C454`, `#101E58`) e o Figma não usam exatamente essas cores |
+| DP12 | Trocar a fonte de textos de todo o site para Open Sans (e deixar de carregar Public Sans) | Hoje só a Galeria usa Open Sans |

@@ -1,0 +1,32 @@
+/* Estrela pendurada por um fio (decoração da Galeria).
+   O desenho de Estrela.svg ocupa x 2,8–52,6 e y 5,1–53 dentro do viewBox 60×61;
+   --s converte a largura visível desejada (--tamanho) em escala do arquivo. */
+
+.estrela-pendurada {
+  --s: calc(var(--tamanho) / 49.8);
+  position: absolute;
+  top: 100%;
+  left: calc(var(--x) * var(--u));
+  width: 0;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.estrela-pendurada__fio {
+  position: absolute;
+  top: 0;
+  left: calc(var(--espessura) * var(--u) / -2);
+  width: max(1px, calc(var(--espessura) * var(--u)));
+  height: calc(var(--comprimento) * var(--u));
+  background-color: var(--color-accent);
+}
+
+.estrela-pendurada__estrela {
+  position: absolute;
+  top: calc((var(--comprimento) - 5.1 * var(--s)) * var(--u));
+  left: calc(-27.7 * var(--s) * var(--u));
+  width: calc(60 * var(--s) * var(--u));
+  height: auto;
+  max-width: none;
+}

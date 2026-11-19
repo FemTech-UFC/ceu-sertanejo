@@ -41,7 +41,7 @@ Depende do recebimento dos textos e das fotos.
 
 - [ ] Sobre (RF04)
 - [ ] Atividades promovidas (RF05)
-- [ ] Galeria de registros (RF06)
+- [x] Galeria de registros (RF06), conforme o protótipo do Figma
 - [ ] Curiosidades (RF08)
 - [ ] Página inicial com imagem de destaque e conteúdo confirmado (RF01)
 - [ ] Rodapé com contatos oficiais (RF03)

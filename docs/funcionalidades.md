@@ -13,7 +13,7 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Rodapé de contato | 🟡 | `src/components/Footer.jsx`, `src/components/Layout.jsx` |
 | Sobre | ⬜ | `src/pages/Sobre.jsx` |
 | Atividades promovidas | ⬜ | `src/pages/Atividades.jsx` |
-| Galeria de registros | ⬜ | `src/pages/Galeria.jsx` |
+| Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
 | Agendamento de visitas | ⬜ | `src/pages/Agendamento.jsx` |
 | Curiosidades | ⬜ | `src/pages/Curiosidades.jsx` |
 | Coleta de saberes populares (mascote) | ⬜ | Não há arquivo nem rota |
@@ -49,7 +49,19 @@ O que falta:
 - `src/components/Layout.jsx` monta cabeçalho, conteúdo (`<Outlet/>`) e rodapé, mas **não é usado** em `App.jsx`. Por isso o rodapé não aparece no site.
 - `src/components/Footer.css` está vazio e não é importado.
 
-### ⬜ Páginas Sobre, Atividades, Galeria, Agendamento e Curiosidades
+### ✅ Galeria de registros
+
+Implementada a partir do protótipo do Figma (`docs/referencias/galeria-figma.svg`):
+
+- **Topo:** título "Um tantão de momentos pra recordar!", texto de apresentação, botão "Bora reviver esses momentos comigo?" e a ilustração da galinha na lua (`galinhaNaLua.svg`).
+- **Botão:** leva à galeria de fotos (âncora `#registros`). É a única interação da página.
+- **Fotos:** 12 cartões com foto, moldura colorida, título e descrição curta, nas posições do protótipo (4 colunas desalinhadas). Os dados ficam em `src/data/galeria.js`.
+- **Decoração:** 6 estrelas penduradas por fios (`Estrela.svg`), escondidas dos leitores de tela.
+- **Fechamento:** "Gostou?", "Temos muitos registros legais por aqui!" e um parágrafo.
+- **Responsividade:** fiel ao Figma a partir de 1100px, 2 colunas no tablet e 1 no celular. As estrelas penduradas aparecem só no desktop.
+- A foto `detalhe-da-superficie-lunar.jpeg` não foi usada (o protótipo tem 12 espaços para 13 fotos, e ela repete o tema da lua crescente).
+
+### ⬜ Páginas Sobre, Atividades, Agendamento e Curiosidades
 
 Cada uma tem rota e arquivo `.jsx`, mas mostra apenas o título genérico "Nome da Página". Os arquivos `.css` correspondentes estão vazios.
 

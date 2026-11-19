@@ -1,0 +1,255 @@
+/* Página Galeria
+   Referência: docs/referencias/galeria-figma.svg (quadro de 1440px).
+
+   --u vale 1px quando a página tem 1440px ou mais e diminui proporcionalmente abaixo disso.
+   Assim, na versão desktop, todas as medidas do Figma (escritas como "N * var(--u)")
+   mantêm as mesmas posições e proporções do protótipo. Abaixo de 1100px, a galeria passa
+   a fluir em colunas, e abaixo de 768px o topo é empilhado. */
+
+.pagina-galeria {
+  container-type: inline-size;
+  --u: min(1px, calc(100cqw / 1440));
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
+}
+
+.galeria-palco {
+  position: relative;
+  width: calc(1440 * var(--u));
+  margin: 0 auto;
+}
+
+/* ---------- Topo ---------- */
+
+.galeria-topo {
+  position: relative;
+  padding: calc(112 * var(--u)) 0 calc(141 * var(--u)) calc(54 * var(--u));
+}
+
+.galeria-topo__titulo {
+  position: relative;
+  z-index: 1;
+  max-width: calc(900 * var(--u));
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: max(30px, calc(64 * var(--u)));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.galeria-topo__texto {
+  position: relative;
+  z-index: 1;
+  max-width: calc(560 * var(--u));
+  margin: calc(46 * var(--u)) 0 0 calc(2 * var(--u));
+  font-family: var(--font-text);
+  font-size: max(16px, calc(24 * var(--u)));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.galeria-topo__chamada-area {
+  position: relative;
+  z-index: 1;
+  width: calc(576 * var(--u));
+  margin: calc(89 * var(--u)) 0 0 calc(2 * var(--u));
+}
+
+.galeria-topo__chamada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--u));
+  height: calc(66 * var(--u));
+  min-height: 48px;
+  padding: 0 calc(24.8 * var(--u)) calc(4 * var(--u)) calc(32 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-text);
+  font-size: max(15px, calc(24 * var(--u)));
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.galeria-topo__chamada:hover {
+  background-color: var(--color-text);
+}
+
+.galeria-topo__chamada:active {
+  transform: translateY(1px);
+}
+
+.galeria-topo__seta {
+  flex-shrink: 0;
+  width: max(14px, calc(18.9 * var(--u)));
+  height: max(15px, calc(21 * var(--u)));
+  margin-top: calc(4 * var(--u));
+}
+
+.galeria-topo__ilustracao {
+  position: absolute;
+  top: calc(67 * var(--u));
+  left: calc(858 * var(--u));
+  width: calc(515 * var(--u));
+  height: calc(530 * var(--u));
+}
+
+/* ---------- Registros (fotos) ---------- */
+
+.galeria-registros {
+  position: relative;
+  height: calc(1656 * var(--u));
+  scroll-margin-top: 24px;
+}
+
+/* ---------- Fechamento ---------- */
+
+.galeria-fechamento {
+  padding: 0 calc(40 * var(--u)) calc(106 * var(--u));
+  text-align: center;
+}
+
+.galeria-fechamento__titulo {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: max(48px, calc(96 * var(--u)));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-accent);
+}
+
+.galeria-fechamento__subtitulo {
+  margin: calc(10 * var(--u)) 0 0;
+  font-family: var(--font-text);
+  font-size: max(24px, calc(48 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.galeria-fechamento__texto {
+  max-width: calc(1040 * var(--u));
+  margin: calc(42 * var(--u)) auto 0;
+  font-family: var(--font-text);
+  font-size: max(16px, calc(24 * var(--u)));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* ---------- Tablet: galeria em 2 colunas ---------- */
+
+@media (max-width: 1099px) {
+  .galeria-registros {
+    --u: 0.85px;
+    height: auto;
+    columns: 2;
+    column-gap: 24px;
+    padding: 0 32px 48px;
+  }
+
+  .galeria-registros .cartao-foto {
+    position: static;
+    width: auto;
+    margin-bottom: 40px;
+    break-inside: avoid;
+  }
+
+  .galeria-topo__chamada-area .estrela-pendurada,
+  .galeria-registros .estrela-pendurada {
+    display: none;
+  }
+
+  .galeria-topo {
+    padding-bottom: 64px;
+  }
+
+  .galeria-fechamento__texto {
+    max-width: 720px;
+  }
+}
+
+/* ---------- Celular: topo empilhado, galeria em 1 coluna ---------- */
+
+@media (max-width: 767px) {
+  .galeria-palco {
+    width: auto;
+  }
+
+  .galeria-topo {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px 48px;
+  }
+
+  .galeria-topo__titulo {
+    max-width: none;
+    font-size: clamp(30px, 8vw, 40px);
+  }
+
+  .galeria-topo__texto {
+    max-width: none;
+    margin: 20px 0 0;
+    font-size: 18px;
+  }
+
+  .galeria-topo__chamada-area {
+    width: 100%;
+    margin: 32px 0 0;
+  }
+
+  .galeria-topo__chamada {
+    height: auto;
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+
+  .galeria-topo__seta {
+    margin-top: 0;
+  }
+
+  .galeria-topo__ilustracao {
+    position: static;
+    align-self: center;
+    width: min(320px, 85%);
+    height: auto;
+    margin-top: 40px;
+  }
+
+  .galeria-registros {
+    padding: 0 20px 40px;
+  }
+
+  .galeria-fechamento {
+    padding: 0 20px 64px;
+  }
+
+  .galeria-fechamento__titulo {
+    font-size: 56px;
+  }
+
+  .galeria-fechamento__subtitulo {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .galeria-fechamento__texto {
+    margin-top: 20px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 559px) {
+  .galeria-registros {
+    columns: 1;
+  }
+}

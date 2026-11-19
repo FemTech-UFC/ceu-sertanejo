@@ -1,0 +1,58 @@
+/* Cartão de foto da Galeria.
+   Desktop: posição absoluta com as coordenadas do Figma, escaladas por --u.
+   Tablet e celular (ver Galeria.css): o cartão entra no fluxo normal das colunas. */
+
+.cartao-foto {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+}
+
+.cartao-foto__moldura {
+  position: relative;
+  aspect-ratio: var(--w) / var(--h);
+  border: 3px solid var(--cor-moldura);
+  border-radius: calc(20 * var(--u));
+  background-color: var(--cor-moldura);
+}
+
+.cartao-foto__imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--enquadramento);
+  border-radius: calc(20 * var(--u) - 3px);
+}
+
+.cartao-foto__legenda {
+  margin-top: calc(var(--legenda) * var(--u));
+}
+
+.cartao-foto__titulo {
+  font-family: var(--font-text);
+  font-size: max(18px, calc(24 * var(--u)));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.cartao-foto__descricao {
+  font-family: var(--font-text);
+  font-size: max(15px, calc(20 * var(--u)));
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+  margin: calc(var(--espaco-descricao) * var(--u)) 0 0;
+}
+
+/* A estrela pendurada se posiciona a partir da borda interna da moldura;
+   compensa os 3px da borda para coincidir com o Figma. */
+.cartao-foto__moldura > .estrela-pendurada {
+  top: calc(100% + 3px);
+  margin-left: -3px;
+}

@@ -28,7 +28,7 @@ Dentro dos essenciais, há os que **dependem de decisão** (marcados ⚠️), po
 | RF03 | Rodapé com informações de contato | Essencial | Contatos reais | Componente criado, mas não exibido |
 | RF04 | Página Sobre com a história do projeto | Essencial | Texto da história | Não implementado (modelo vazio) |
 | RF05 | Página de Atividades promovidas | Essencial | Lista de atividades | Não implementado (modelo vazio) |
-| RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso | Não implementado (modelo vazio) |
+| RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso (confirmada pela equipe) | Implementado (página Galeria) |
 | RF07 | Formulário de agendamento de visitas | Essencial ⚠️ | Campos do formulário e destino dos dados | Não implementado (modelo vazio) |
 | RF08 | Página de Curiosidades com informações técnicas | Essencial | Conteúdo | Não implementado (modelo vazio) |
 | RF09 | Coleta de saberes populares por meio de um formulário ligado ao mascote | Essencial ⚠️ | Mascote, campos, armazenamento, moderação | Não implementado (não há rota) |

@@ -87,11 +87,18 @@ As cores `#32649C` (azul claro), `#323481` (roxo azulado) e `#80388C` (roxo), li
 | Fonte | Token | Uso | Pesos carregados |
 |---|---|---|---|
 | Montserrat | `--font-heading` | Títulos, cabeçalhos, chamadas, títulos de seção, botões e navegação | 600, 700, 800 |
-| Public Sans | `--font-body` | Subtítulos, textos de apoio, textos gerais, descrições | 400, 500, 600 |
+| Open Sans | `--font-text` | Fonte oficial de textos, informada pela equipe. Usada na Galeria | 400, 600, 700 |
+| Public Sans | `--font-body` | Textos das demais páginas, até a troca para Open Sans (DP12) | 400, 500, 600 |
 
 - Carregadas uma única vez pelo Google Fonts em `index.html`, com `display=swap`.
 - Fallback: `system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`.
 - Escala de títulos em `index.css` (`--text-h1` a `--text-h4`), com `clamp()` para se ajustar à largura da tela.
+
+### Paleta oficial recebida
+
+A equipe enviou a paleta oficial com 12 cores: `#000217`, `#081A5C`, `#181B38`, `#32649C`, `#36377E`, `#3E3271`, `#583271`, `#946033`, `#DA7F2E`, `#FFC54A`, `#F9E2A9` e `#FCF3E3`. O protótipo da Galeria e os tokens atuais usam cores próximas, mas não idênticas. A migração dos tokens está pendente (DP11 em [decisoes-tecnicas.md](decisoes-tecnicas.md)).
+
+As molduras das fotos da Galeria usam as cores dos cartões do protótipo, como tokens: `--color-indigo` (`#323481`), `--color-purple` (`#80388C`) e `--color-blue` (`#32649C`).
 
 ### Referência de design
 
