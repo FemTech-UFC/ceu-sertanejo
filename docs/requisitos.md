@@ -25,7 +25,7 @@ Dentro dos essenciais, há os que **dependem de decisão** (marcados ⚠️), po
 |---|---|---|---|---|
 | RF01 | Página inicial com apresentação do projeto, imagem de destaque e atalhos de navegação | Essencial | Imagem e textos reais | Parcial |
 | RF02 | Menu com Sobre, Atividades promovidas, Galeria de registros, Agendamento e Curiosidades | Essencial | — | Implementado (o menu também inclui "Home") |
-| RF03 | Rodapé com informações de contato | Essencial | Contatos reais | Componente criado, mas não exibido |
+| RF03 | Rodapé com informações de contato | Essencial | Contatos reais (Q09) | Implementado conforme o Figma; contatos a confirmar |
 | RF04 | Página Sobre com a história do projeto | Essencial | Texto da história | Parcial (conteúdo provisório) |
 | RF05 | Página de Atividades promovidas | Essencial | Lista de atividades | Parcial (conteúdo provisório) |
 | RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso (confirmada pela equipe) | Implementado (página Galeria) |

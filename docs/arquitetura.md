@@ -55,9 +55,11 @@ Os requisitos de agendamento e de saberes populares (RF07, RF09, RF10) precisam 
 │   │       ├── CartaoFoto.jsx/.css
 │   │       └── EstrelaPendurada.jsx/.css
 │   ├── data/             Conteúdo das páginas (textos, listas de fotos)
-│   │   └── galeria.js
+│   │   ├── galeria.js
+│   │   └── rodape.js
 │   ├── pages/            Uma página por rota, cada uma com seu .css
 │   └── assets/           Imagens importáveis, separadas por página
+│       ├── compartilhados/vetores/  Logotipo, ícone do Instagram e galinha do rodapé
 │       └── galeria/
 │           ├── fotos/    Fotografias (JPEG)
 │           └── vetores/  Ilustrações exportadas do Figma (SVG)
@@ -76,6 +78,7 @@ Padrão adotado a partir da página Galeria, para as próximas páginas do menu:
 | Componentes usados por várias páginas | `src/components/` (raiz) | `Header.jsx`, `Footer.jsx` |
 | Conteúdo (textos, listas, imagens importadas) | `src/data/<pagina>.js` | `src/data/galeria.js` |
 | Imagens da página | `src/assets/<pagina>/fotos/` e `src/assets/<pagina>/vetores/` | `src/assets/galeria/` |
+| Imagens usadas por várias partes | `src/assets/compartilhados/vetores/` | logotipo, ícone do Instagram |
 | Referência do Figma | `docs/referencias/<pagina>-figma.svg` | `docs/referencias/galeria-figma.svg` |
 
 - Quando um componente de uma página passar a ser usado em outra, mova-o para a raiz de `src/components/`.
@@ -103,6 +106,6 @@ A Galeria define, em `.pagina-galeria`, a unidade `--u: min(1px, 100cqw / 1440)`
 
 ## Pontos de atenção
 
-1. `Layout.jsx` foi criado para ser usado com rotas aninhadas (usa `<Outlet/>`), mas `App.jsx` renderiza o `Header` diretamente. O rodapé fica de fora.
+1. `App.jsx` renderiza o `Header`, o `<main>` com as rotas e o `Footer`. O `Layout.jsx` (rotas aninhadas com `<Outlet/>`) não é usado (DP06).
 2. `BrowserRouter` usa URLs como `/galeria`. Na hospedagem, o servidor precisa devolver `index.html` para qualquer rota, ou o acesso direto à URL resultará em erro 404. Isso deve ser configurado quando a hospedagem for escolhida.
 3. Não existe camada de dados: o conteúdo das páginas está fixo no JSX.

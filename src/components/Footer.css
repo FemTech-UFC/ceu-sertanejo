@@ -1,110 +1,329 @@
-/* Estilos do Rodapé */
-.rodape-container {
-  background-color: #070f25; /* Tom azul escuro característico do rodapé */
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, sans-serif;
-  padding: 4rem 2rem 1.5rem 2rem;
-  width: 100%;
-}
+/* Rodapé compartilhado
+   Referência: docs/referencias/rodape-figma.svg (quadro de 1440 × 456 px).
 
-.rodape-conteudo {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.2fr 1.2fr 2fr;
-  gap: 3rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
+   --u vale 1px quando o rodapé tem 1440px ou mais e diminui proporcionalmente abaixo
+   disso, reproduzindo as medidas do Figma ("N * var(--u)") na versão desktop.
+   Abaixo de 1100px, as colunas passam para 2 por linha e, abaixo de 600px, para 1. */
 
-.rodape-coluna {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.rodape-coluna h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-}
-
-.rodape-coluna h4 {
-  font-size: 1rem;
+.rodape {
+  container-type: inline-size;
+  --u: min(1px, calc(100cqw / 1440));
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-text);
   font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 0.5rem 0;
+  overflow-x: clip;
 }
 
-.rodape-coluna p {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  line-height: 1.5;
+.rodape__conteudo {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(469 * var(--u)) calc(250 * var(--u)) calc(322 * var(--u)) calc(238 * var(--u));
+  grid-template-rows: calc(363 * var(--u)) auto;
+  width: calc(1440 * var(--u));
+  min-height: calc(456 * var(--u));
+  margin: 0 auto;
+  padding: 0 calc(80 * var(--u)) 0 calc(81 * var(--u));
+}
+
+/* Resets com especificidade zero (:where) para não competir com as classes abaixo */
+:where(.rodape) p,
+:where(.rodape) ul {
   margin: 0;
-}
-
-.rodape-coluna ul {
-  list-style: none;
   padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
 }
 
-.rodape-coluna ul li {
-  font-size: 0.9rem;
-  color: #94a3b8;
+:where(.rodape) ul {
+  list-style: none;
+}
+
+:where(.rodape) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rodape .visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Títulos das colunas ---------- */
+
+.rodape__titulo {
+  margin: calc(76.8 * var(--u)) 0 0;
+  font-family: var(--font-body); /* Public Sans, como no protótipo */
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.rodape__destaque {
+  color: var(--color-accent);
+}
+
+/* ---------- Coluna 1: marca ---------- */
+
+.rodape__logo-link {
+  display: block;
+  width: fit-content;
+  margin: calc(66 * var(--u)) 0 0 calc(-4 * var(--u));
+}
+
+.rodape__logo {
+  display: block;
+  width: calc(170 * var(--u));
+  height: auto;
+  min-width: 140px;
+}
+
+.rodape__frase {
+  max-width: calc(330 * var(--u));
+  margin-top: calc(47 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
+  line-height: 1.5;
+}
+
+.rodape__instituicao {
+  margin-top: calc(63.8 * var(--u));
+  font-size: max(13px, calc(14 * var(--u)));
+  line-height: 1.4;
+}
+
+.rodape__instituicao strong {
+  display: block;
+  font-weight: 800;
+}
+
+.rodape__instituicao span {
+  display: block;
+  margin-top: calc(7.6 * var(--u));
+}
+
+/* ---------- Coluna 2: navegação ---------- */
+
+.rodape__lista-links {
+  margin-top: calc(36 * var(--u));
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: max(30px, calc(34 * var(--u)));
+}
+
+/* ---------- Coluna 3: contato ---------- */
+
+.rodape__lista-contato {
+  margin-top: calc(40.8 * var(--u));
+  font-size: max(13px, calc(14 * var(--u)));
+}
+
+.rodape__contato-item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(6 * var(--u));
+  margin-left: calc(-1 * var(--u));
+}
+
+.rodape__contato-item--email {
+  line-height: max(18px, calc(20 * var(--u)));
+}
+
+.rodape__contato-item--endereco {
+  margin-top: calc(23.9 * var(--u));
+  line-height: max(20px, calc(22 * var(--u)));
+}
+
+.rodape__icone {
+  flex-shrink: 0;
+  width: max(17px, calc(19 * var(--u)));
+  color: var(--color-accent);
+}
+
+.rodape__icone--email {
+  height: max(17px, calc(19 * var(--u)));
+  margin-top: calc(1 * var(--u));
+}
+
+.rodape__icone--endereco {
+  height: max(16px, calc(18 * var(--u)));
+  margin-top: calc(1.6 * var(--u));
+}
+
+/* ---------- Coluna 4: Instagram ---------- */
+
+.rodape__chamada {
+  max-width: calc(205 * var(--u));
+  margin-top: calc(41 * var(--u));
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: 1.5;
+}
+
+.rodape__instagram {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: calc(18 * var(--u));
+  width: fit-content;
+  margin-top: calc(13.3 * var(--u));
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: 1.4;
 }
 
-.icone-contato {
-  font-size: 0.95rem;
+.rodape__instagram-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: max(40px, calc(44 * var(--u)));
+  height: max(40px, calc(44 * var(--u)));
+  border-radius: 50%;
+  background-color: var(--color-purple);
 }
 
-/* Links de Navegação */
-.links-navegacao-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+.rodape__instagram-icone img {
+  display: block;
+  width: max(27px, calc(30 * var(--u)));
+  height: auto;
 }
 
-.rodape-navegacao a {
-  color: #94a3b8;
-  text-decoration: none;
-  transition: color 0.2s ease;
+/* ---------- Faixa inferior ---------- */
+
+.rodape__base {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  border-top: 1px solid var(--color-blue);
 }
 
-.rodape-navegacao a:hover {
-  color: #ffffff;
-  text-decoration: underline;
+.rodape__assinatura {
+  margin-top: calc(13 * var(--u));
+  font-size: max(12px, calc(13 * var(--u)));
+  line-height: 1.4;
 }
 
-/* Linha Inferior / Copyright */
-.rodape-inferior {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-top: 1.5rem;
-  text-align: center;
+.rodape__extensao {
+  margin-top: calc(11.9 * var(--u));
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
 }
 
-.rodape-inferior p {
-  font-size: 0.85rem;
-  color: #64748b;
-  margin: 0;
+/* Mascote apoiado sobre a linha divisória */
+.rodape__galinha {
+  position: absolute;
+  right: calc(-23.3 * var(--u));
+  bottom: calc(100% - 5.4 * var(--u));
+  width: calc(103 * var(--u));
+  min-width: 72px;
+  height: auto;
+  pointer-events: none;
 }
 
-/* Responsividade para telas menores */
-@media (max-width: 900px) {
-  .rodape-conteudo {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  
-  .links-navegacao-grid {
+/* ---------- Tablet: 2 colunas ---------- */
+
+@media (max-width: 1099px) {
+  .rodape__conteudo {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    gap: 40px 32px;
+    width: auto;
+    max-width: 760px;
+    min-height: 0;
+    padding: 48px 32px 32px;
+  }
+
+  .rodape__logo-link {
+    margin: 0 0 0 -4px;
+  }
+
+  .rodape__titulo {
+    margin-top: 0;
+  }
+
+  .rodape__frase,
+  .rodape__instituicao {
+    max-width: 330px;
+    margin-top: 20px;
+  }
+
+  .rodape__instituicao span {
+    margin-top: 4px;
+  }
+
+  .rodape__lista-links,
+  .rodape__lista-contato,
+  .rodape__chamada {
+    margin-top: 16px;
+  }
+
+  .rodape__chamada {
+    max-width: 230px;
+  }
+
+  .rodape__contato-item {
+    gap: 6px;
+    margin-left: -1px;
+  }
+
+  .rodape__contato-item--endereco {
+    margin-top: 16px;
+  }
+
+  .rodape__instagram {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .rodape__base {
+    margin-top: 48px;
+    padding-top: 12px;
+  }
+
+  .rodape__assinatura,
+  .rodape__extensao {
+    margin-top: 0;
+  }
+
+  .rodape__galinha {
+    right: 0;
+    bottom: calc(100% - 5px);
+    width: 88px;
+  }
+}
+
+/* ---------- Celular: 1 coluna ---------- */
+
+@media (max-width: 599px) {
+  .rodape__conteudo {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 20px 28px;
+  }
+
+  .rodape__base {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 72px;
+  }
+
+  .rodape__extensao {
+    text-align: left;
+  }
+
+  .rodape__galinha {
+    width: 80px;
   }
 }

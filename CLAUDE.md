@@ -143,7 +143,7 @@ Detalhes e tabela de contraste em `docs/visao-geral.md#identidade-visual`.
 ## Armadilhas conhecidas
 
 - **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`. Use classes com prefixo da página (ex.: `.galeria-*`); as classes que se repetiam entre páginas já foram prefixadas.
-- **Rodapé fora do site.** `src/components/Layout.jsx` (com o `Footer`) não é usado em `src/App.jsx`.
+- **Rodapé compartilhado.** O `Footer` é renderizado uma vez em `src/App.jsx`; não o inclua dentro das páginas. O `Layout.jsx` não é usado.
 - **Lint falha** com 2 erros já existentes (import de `React` sem uso em `src/App.jsx` e `src/pages/Curiosidades.jsx`).
 - A fonte oficial de textos é **Open Sans** (`--font-text`), mas só a Galeria a usa por enquanto (DP12). A paleta oficial de 12 cores ainda não foi migrada para os tokens (DP11).
 - **`BrowserRouter`** exige que a hospedagem redirecione rotas para `index.html`.
