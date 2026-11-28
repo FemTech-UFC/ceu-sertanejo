@@ -11,11 +11,11 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Navegação entre páginas | ✅ | `src/App.jsx`, `src/components/Header.jsx` |
 | Página inicial | 🟡 | `src/pages/Home.jsx`, `src/pages/Home.css` |
 | Rodapé de contato | 🟡 | `src/components/Footer.jsx`, `src/components/Layout.jsx` |
-| Sobre | ⬜ | `src/pages/Sobre.jsx` |
-| Atividades promovidas | ⬜ | `src/pages/Atividades.jsx` |
+| Sobre | 🟡 | `src/pages/Sobre.jsx` (layout com conteúdo provisório) |
+| Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (quebra ao abrir, ver P10) |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
-| Agendamento de visitas | ⬜ | `src/pages/Agendamento.jsx` |
-| Curiosidades | ⬜ | `src/pages/Curiosidades.jsx` |
+| Agendamento de visitas | 🟡 | `src/pages/Agendamento.jsx` (interface pronta; os dados ainda não são enviados) |
+| Curiosidades | 🟡 | `src/pages/Curiosidades.jsx` (cartões com filtro por categoria; visual anterior à identidade) |
 | Coleta de saberes populares (mascote) | ⬜ | Não há arquivo nem rota |
 | Exposição de saberes populares | ⬜ | Não há arquivo nem rota |
 | Chatbot | ⬜ | `src/components/Chatbot.jsx` (vazio) |
@@ -61,9 +61,18 @@ Implementada a partir do protótipo do Figma (`docs/referencias/galeria-figma.sv
 - **Responsividade:** fiel ao Figma a partir de 1100px, 2 colunas no tablet e 1 no celular. As estrelas penduradas aparecem só no desktop.
 - A foto `detalhe-da-superficie-lunar.jpeg` não foi usada (o protótipo tem 12 espaços para 13 fotos, e ela repete o tema da lua crescente).
 
-### ⬜ Páginas Sobre, Atividades, Agendamento e Curiosidades
+### 🟡 Agendamento de visitas
 
-Cada uma tem rota e arquivo `.jsx`, mas mostra apenas o título genérico "Nome da Página". Os arquivos `.css` correspondentes estão vazios.
+Desenvolvida por outra integrante da equipe (PR #5):
+
+- Apresentação com a ilustração de Saturno, seção "Como funciona?" em 3 passos e formulário com os campos instituição, responsável, e-mail, telefone, turma, quantidade de alunos, data, horário (manhã/tarde) e observações.
+- Ao enviar, o formulário valida os campos obrigatórios, limpa os campos e mostra a mensagem "Enviado com sucesso!" por 5 segundos.
+- **Os dados não são enviados nem guardados em lugar nenhum**: não há backend (DP01). A mensagem de sucesso é só visual por enquanto.
+- Usa ícones da biblioteca `lucide-react` (DT15) e as imagens de `src/assets/images/`.
+
+### 🟡 Sobre, Atividades e Curiosidades
+
+Têm layout e conteúdo, criados pela equipe (commit `028a9e1`), mas ainda com o visual claro anterior à identidade visual (cores fixas, `system-ui`). Sobre tem textos marcados como provisórios. Atividades quebra ao abrir (P10).
 
 ### ⬜ Saberes populares
 

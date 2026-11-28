@@ -24,6 +24,10 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | P09 | Sem página para rotas inexistentes | `src/App.jsx` | Rota inválida mostra só o cabeçalho |
 | P10 | A página Atividades quebra o site inteiro | `src/pages/Atividades.jsx` (usa `useState` sem importar e chama `slideAnterior`, que não existe) | Ao abrir `/atividades`, a tela fica vazia, sem cabeçalho |
 | P11 | Fotos da Galeria sem versões reduzidas | `src/assets/galeria/fotos/` | Cerca de 3 MB no total; mitigado com `loading="lazy"` |
+| P12 | Classe `.mascote-container` definida em duas páginas | `src/pages/Agendamento.css` e `src/pages/Atividades.css` | Como o CSS é global, as regras do Agendamento (margens negativas, altura mínima, `overflow: hidden`) vazam para Atividades, e o `gap` de Atividades vaza para o Agendamento. Solução sugerida: renomear para classes com prefixo da página (ex.: `.agendamento-mascote`, `.atividades-mascote`), com aprovação das autoras |
+| P13 | Outras classes repetidas entre páginas | `.conteiner`, `.conteudo-principal`, `.descricao-destaque`, `.etiqueta-badge`, `.invertido` em Home, Sobre, Atividades e Curiosidades | Risco de uma página alterar a outra. Mesma solução: prefixar com o nome da página |
+| P14 | `<main>` dentro de `<main>` | `src/App.jsx` já envolve as rotas em `<main>`; Agendamento, Sobre e Curiosidades criam outro | Leitores de tela encontram duas regiões principais. Solução: trocar o `<main>` interno das páginas por `<div>` |
+| P15 | Formulário de agendamento não envia os dados | `src/pages/Agendamento.jsx` | Mostra "Enviado com sucesso!" sem enviar nada. Depende de DP01 |
 
 ## 2. Código incompleto ou sem uso
 
@@ -34,6 +38,7 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/components/Chatbot.jsx` e `Chatbot.css` | Vazios, finalidade não documentada |
 | `src/assets/galeria/fotos/detalhe-da-superficie-lunar.jpeg` | Não usada na Galeria (sobra uma foto para os 12 espaços do protótipo) |
 | `public/favicon.svg` | Ainda é o logotipo do Vite (depende do logotipo do projeto, DP09) |
+| `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
 
 Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido criados de propósito para uso futuro.
 

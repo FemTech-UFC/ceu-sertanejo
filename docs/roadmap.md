@@ -57,7 +57,8 @@ Depende do recebimento dos textos e das fotos.
 
 Depende da Etapa 4.
 
-- [ ] Formulário de agendamento de visitas (RF07)
+- [x] Interface do formulário de agendamento (RF07)
+- [ ] Envio e armazenamento dos dados do agendamento (depende de DP01)
 - [ ] Coleta de saberes populares pelo mascote (RF09)
 - [ ] Exposição dos saberes coletados (RF10)
 - [ ] Validação, proteção contra spam e cuidados com dados pessoais (RNF-S04, RNF-S05)

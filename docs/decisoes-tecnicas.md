@@ -83,6 +83,12 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 - **Origem:** equipe informou que a fonte oficial de textos é Open Sans.
 - **Decisão:** Open Sans (400, 600, 700) carregada em `index.html` e exposta como `--font-text`, usada na Galeria. As outras páginas continuam com `--font-body` (Public Sans) até a decisão DP12.
 
+### DT15: Ícones com `lucide-react`
+
+- **Origem:** página de Agendamento (PR #5), integrada pela equipe.
+- **Decisão:** usar a biblioteca `lucide-react` para ícones (hoje só no Agendamento).
+- **Consequências:** novas páginas devem usar a mesma biblioteca quando precisarem de ícones genéricos, em vez de adicionar outra. Ilustrações próprias do projeto (Figma) continuam como arquivos SVG.
+
 ## Decisões pendentes
 
 | ID | Decisão | Por que importa |
