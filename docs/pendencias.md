@@ -22,7 +22,7 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 
 | ID | Problema | Onde | Efeito |
 |---|---|---|---|
-| P02 | `npm run lint` falha com 2 erros | `src/App.jsx` e `src/pages/Curiosidades.jsx` (import de `React` sem uso) | O lint não passa |
+| P02 | `npm run lint` falha com 1 erro | `src/App.jsx` (import de `React` sem uso) | O lint não passa |
 | P06 | Os botões da Home não fazem nada | `src/pages/Home.jsx` ("Explorar Atividades", "Ver Histórico") | Atalhos de navegação sem efeito |
 | P08 | Menu sem versão própria para celular | `src/components/Header.css` | Os botões quebram em duas linhas em telas pequenas (sem rolagem horizontal). Menu recolhível segue como sugestão SF01 |
 | P09 | Sem página para rotas inexistentes | `src/App.jsx` | Rota inválida mostra só o cabeçalho |
@@ -40,6 +40,8 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `public/favicon.svg` | Ainda é o logotipo do Vite (depende do logotipo do projeto, DP09) |
 | `src/assets/galeria/vetores/GalinhaRodape.svg` | Não usado: o rodapé usa `src/assets/compartilhados/vetores/galinha-rodape.svg` (versão enviada para o rodapé, praticamente idêntica). Pode ser removido com aprovação |
 | `src/components/Layout.jsx` | Não usado: o rodapé é renderizado direto no `src/App.jsx` |
+| `src/assets/curiosidades/galinha topete (1).svg`, `nave com galinha (1).svg`, `tentativa falha da verruga no dedo da galinha (1).svg`, `logo antiga.svg` | Não usados: as cores não correspondem ao protótipo. A página usa versões extraídas do próprio Figma (`galinha-topete-creme.svg`, `nave-creme.svg`, `galinha-astronauta-creme.svg`, `mascote-luneta-circulo.svg`). Podem ser removidos com aprovação |
+| `src/assets/curiosidades/` (nomes com espaços e "(1)") | Fora do padrão de nomes (kebab-case) e da pasta `vetores/`. Renomear só com aprovação |
 | `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
 
 Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido criados de propósito para uso futuro.
@@ -59,6 +61,8 @@ Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido 
 |---|---|---|
 | E-mail `Emaildoprojeto@gmail.com` (texto do protótipo, parece provisório) | `src/data/rodape.js` | A confirmar. Por isso não virou link `mailto:` |
 | Instagram `@ceusertanejo.ufcquixada` | `src/data/rodape.js` | A confirmar se o perfil existe |
+| E-mail da Curiosidades: o protótipo mostra `@ceusertanejo.ufcquixada@gmail.com` (com "@" no início) | `src/data/curiosidades.js` | A confirmar. O link usa `ceusertanejo.ufcquixada@gmail.com`; o texto exibido segue o protótipo |
+| Botão "Compartilhe sua saber pelo e-mail…" | `src/data/curiosidades.js` | Texto do protótipo; provavelmente "seu saber". A confirmar |
 | Depoimentos (Ana Beatriz, Prof. Carlos Silva, Mariana Souza) | `src/pages/Home.jsx` | A confirmar se são reais |
 | Textos da Home (título, pilares, descrições) | `src/pages/Home.jsx` | A confirmar |
 | Paleta oficial recebida (12 cores: `#000217`, `#081A5C`, `#181B38`, `#32649C`, `#36377E`, `#3E3271`, `#583271`, `#946033`, `#DA7F2E`, `#FFC54A`, `#F9E2A9`, `#FCF3E3`) | Imagem enviada pela equipe | Diferente dos tokens atuais e das cores do Figma. Migrar os tokens globais é uma decisão a aprovar (DP11) |
