@@ -84,7 +84,7 @@ Após implementar:
 
 - Fase inicial. Somente frontend: não há backend, banco de dados nem integrações.
 - Implementados: rotas, cabeçalho com menu, página inicial provisória, **Galeria** (fiel ao Figma) e **Agendamento** (interface pronta, sem envio de dados).
-- Sobre, Atividades e Curiosidades têm conteúdo, mas ainda com o visual anterior à identidade visual. Atividades quebra ao abrir (P10).
+- Sobre, Atividades e Curiosidades têm conteúdo, mas ainda com o visual anterior à identidade visual.
 - Páginas feitas por outras integrantes devem ser preservadas: problemas encontrados nelas são relatados e só corrigidos com aprovação.
 - Saberes populares (coleta pelo mascote e exposição) ainda não têm rota nem código.
 - O desenvolvimento de funcionalidades **aguarda aprovação** da equipe.
@@ -142,10 +142,9 @@ Detalhes e tabela de contraste em `docs/visao-geral.md#identidade-visual`.
 
 ## Armadilhas conhecidas
 
-- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`. Use classes com prefixo da página (ex.: `.galeria-*`); já há classes repetidas entre páginas (P12, P13).
+- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`. Use classes com prefixo da página (ex.: `.galeria-*`); as classes que se repetiam entre páginas já foram prefixadas.
 - **Rodapé fora do site.** `src/components/Layout.jsx` (com o `Footer`) não é usado em `src/App.jsx`.
-- **Lint falha** com 6 erros já existentes (imports de `React` sem uso e `src/pages/Atividades.jsx`).
-- **`/atividades` quebra o site** (P10 em `docs/pendencias.md`).
+- **Lint falha** com 2 erros já existentes (import de `React` sem uso em `src/App.jsx` e `src/pages/Curiosidades.jsx`).
 - A fonte oficial de textos é **Open Sans** (`--font-text`), mas só a Galeria a usa por enquanto (DP12). A paleta oficial de 12 cores ainda não foi migrada para os tokens (DP11).
 - **`BrowserRouter`** exige que a hospedagem redirecione rotas para `index.html`.
 - Conteúdo da Home (textos, depoimentos) e do rodapé (contatos) **não está confirmado**.

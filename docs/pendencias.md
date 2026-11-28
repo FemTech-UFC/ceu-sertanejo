@@ -12,21 +12,21 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | P04 | Modo escuro inconsistente com a Home | Site fixado como escuro (DT10) |
 | P05 | Rolagem horizontal no cabeçalho | `box-sizing: border-box` global; verificado sem rolagem em 375px e 1280px |
 | P07 | `index.html` com `lang="en"` e título `ceu-sertanejo` | `lang="pt-BR"` e título "Céu Sertanejo" |
+| P10 | A página Atividades quebrava o site inteiro | O carrossel tinha o JavaScript e o CSS comentados, mas o JSX ainda os usava. Reativados, com o import de `useState` |
+| P12 | `.mascote-container` em Agendamento e Atividades | A classe da Atividades virou `.atividades-mascote`; o Agendamento não mudou |
+| P13 | Classes repetidas entre páginas | Prefixadas com o nome da página (`.sobre-conteiner`, `.curiosidades-etiqueta`, `.home-descricao-destaque` etc.). `.invertido` ficou como está: só é usada em seletores compostos, sem conflito |
+| P14 | `<main>` dentro de `<main>` | Trocado por `<div>` em Agendamento, Atividades, Sobre e Curiosidades |
 
 ## 1. Problemas no código
 
 | ID | Problema | Onde | Efeito |
 |---|---|---|---|
 | P01 | O rodapé não aparece | `src/App.jsx` não usa `src/components/Layout.jsx` | As informações de contato não são exibidas. O rodapé já tem estilo (`Footer.css`), mas sem verificação visual porque não é renderizado |
-| P02 | `npm run lint` falha com 6 erros | `src/App.jsx` e `src/pages/Curiosidades.jsx` (import de `React` sem uso) e `src/pages/Atividades.jsx` (P10) | O lint não passa |
+| P02 | `npm run lint` falha com 2 erros | `src/App.jsx` e `src/pages/Curiosidades.jsx` (import de `React` sem uso) | O lint não passa |
 | P06 | Os botões da Home não fazem nada | `src/pages/Home.jsx` ("Explorar Atividades", "Ver Histórico") | Atalhos de navegação sem efeito |
 | P08 | Menu sem versão própria para celular | `src/components/Header.css` | Os botões quebram em duas linhas em telas pequenas (sem rolagem horizontal). Menu recolhível segue como sugestão SF01 |
 | P09 | Sem página para rotas inexistentes | `src/App.jsx` | Rota inválida mostra só o cabeçalho |
-| P10 | A página Atividades quebra o site inteiro | `src/pages/Atividades.jsx` (usa `useState` sem importar e chama `slideAnterior`, que não existe) | Ao abrir `/atividades`, a tela fica vazia, sem cabeçalho |
 | P11 | Fotos da Galeria sem versões reduzidas | `src/assets/galeria/fotos/` | Cerca de 3 MB no total; mitigado com `loading="lazy"` |
-| P12 | Classe `.mascote-container` definida em duas páginas | `src/pages/Agendamento.css` e `src/pages/Atividades.css` | Como o CSS é global, as regras do Agendamento (margens negativas, altura mínima, `overflow: hidden`) vazam para Atividades, e o `gap` de Atividades vaza para o Agendamento. Solução sugerida: renomear para classes com prefixo da página (ex.: `.agendamento-mascote`, `.atividades-mascote`), com aprovação das autoras |
-| P13 | Outras classes repetidas entre páginas | `.conteiner`, `.conteudo-principal`, `.descricao-destaque`, `.etiqueta-badge`, `.invertido` em Home, Sobre, Atividades e Curiosidades | Risco de uma página alterar a outra. Mesma solução: prefixar com o nome da página |
-| P14 | `<main>` dentro de `<main>` | `src/App.jsx` já envolve as rotas em `<main>`; Agendamento, Sobre e Curiosidades criam outro | Leitores de tela encontram duas regiões principais. Solução: trocar o `<main>` interno das páginas por `<div>` |
 | P15 | Formulário de agendamento não envia os dados | `src/pages/Agendamento.jsx` | Mostra "Enviado com sucesso!" sem enviar nada. Depende de DP01 |
 
 ## 2. Código incompleto ou sem uso

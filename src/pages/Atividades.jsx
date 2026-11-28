@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import './Atividades.css';
 
 export default function Atividades() {
-  /*// eslint-disable-next-line no-undef
   const [indiceCarrossel, definirIndiceCarrossel] = useState(0);
 
   const registrosCarrossel = [
@@ -20,14 +20,14 @@ export default function Atividades() {
     definirIndiceCarrossel((indiceAnterior) => 
       indiceAnterior === 0 ? registrosCarrossel.length - 1 : indiceAnterior - 1
     );
-  };*/
+  };
 
   return (
     <div className="pagina-atividades">
       
       {/* Topo / Carrossel: Registros do Projeto */}
       <section className="secao-carrossel-topo">
-        <div className="conteiner">
+        <div className="atividades-conteiner">
           <div className="carrossel-container">
             <button className="botao-carrossel" onClick={slideAnterior}>&lt;</button>
             <div className="carrossel-slide-conteudo">
@@ -39,7 +39,7 @@ export default function Atividades() {
         </div>
       </section>
 
-      <main className="conteiner conteudo-principal">
+      <div className="atividades-conteiner atividades-conteudo">
         
         {/* Bloco 1: Visitação nas Escolas */}
         <section className="bloco-atividade">
@@ -56,7 +56,7 @@ export default function Atividades() {
         {/* Bloco 2: Cine Debate (Layout Invertido / com Mascote) */}
         <section className="bloco-atividade invertido">
           <div className="bloco-texto-com-mascote">
-            <div className="mascote-container">
+            <div className="atividades-mascote">
               <div className="avatar-mascote"></div>
               <span>Mascote</span>
             </div>
@@ -86,7 +86,7 @@ export default function Atividades() {
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   );
 }

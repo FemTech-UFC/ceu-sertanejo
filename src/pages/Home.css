@@ -56,7 +56,7 @@
   font-weight: 700;
 }
 
-.descricao-destaque, .descricao-recurso {
+.home-descricao-destaque, .descricao-recurso {
   font-size: var(--text-lg);
   margin: 0 0 var(--space-3) 0;
   color: var(--color-text-muted);
