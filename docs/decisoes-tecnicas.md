@@ -89,6 +89,12 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 - **Decisão:** usar a biblioteca `lucide-react` para ícones (hoje só no Agendamento).
 - **Consequências:** novas páginas devem usar a mesma biblioteca quando precisarem de ícones genéricos, em vez de adicionar outra. Ilustrações próprias do projeto (Figma) continuam como arquivos SVG.
 
+### DT16: Rodapé no `App.jsx` e recursos compartilhados
+
+- **Origem:** implementação do rodapé conforme o Figma.
+- **Decisão:** o `Footer` é renderizado uma única vez em `src/App.jsx`, logo após o `<main>`, aparecendo em todas as páginas. Imagens usadas por mais de uma parte do site ficam em `src/assets/compartilhados/vetores/` (logotipo, ícone do Instagram, galinha do rodapé).
+- **Fontes:** o rodapé usa Public Sans 800 nos títulos das colunas e Open Sans 600/800 nos textos, como no protótipo. Os pesos 800 das duas fontes foram acrescentados ao carregamento em `index.html`.
+
 ## Decisões pendentes
 
 | ID | Decisão | Por que importa |
@@ -98,7 +104,7 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 | DP03 | Armazenamento e otimização das fotos da galeria | Desempenho e tamanho do repositório |
 | DP04 | Ferramenta de testes automatizados | Hoje não existem testes |
 | DP05 | Versão mínima do Node.js | Não está fixada (`engines` ou `.nvmrc`) |
-| DP06 | Uso do componente `Layout` com rotas aninhadas | O componente existe, mas não é usado |
+| DP06 | Manter ou remover o componente `Layout` | Não é usado: o rodapé passou a ser renderizado direto no `App.jsx` (DT16) |
 | DP08 | Integração contínua (GitHub Actions ou outra) | Não há automação de lint e build |
 | DP09 | Logotipo | Não definido (as fontes foram definidas na DT09) |
 | DP10 | Licença do código | Não há arquivo de licença |

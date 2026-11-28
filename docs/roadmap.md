@@ -27,7 +27,7 @@ Cada etapa só começa com aprovação. Ao concluir uma etapa, atualize este doc
 Não depende de decisões de negócio, apenas de aprovação.
 
 - [ ] Corrigir os erros de lint
-- [ ] Exibir o rodapé em todas as páginas (usar o `Layout`)
+- [x] Exibir o rodapé em todas as páginas (rodapé do Figma, renderizado no `App.jsx`)
 - [x] Centralizar as variáveis de cor e aplicar a paleta do projeto (identidade visual)
 - [x] Aplicar a tipografia (Montserrat e Public Sans)
 - [x] Resolver o conflito de variáveis entre `index.css` e `Home.css`
@@ -44,7 +44,7 @@ Depende do recebimento dos textos e das fotos.
 - [x] Galeria de registros (RF06), conforme o protótipo do Figma
 - [ ] Curiosidades (RF08)
 - [ ] Página inicial com imagem de destaque e conteúdo confirmado (RF01)
-- [ ] Rodapé com contatos oficiais (RF03)
+- [ ] Rodapé com contatos oficiais confirmados (RF03; o layout já está pronto)
 
 ## Etapa 4: Definição da arquitetura de dados ⬜
 

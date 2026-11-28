@@ -10,7 +10,7 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 |---|---|---|
 | Navegação entre páginas | ✅ | `src/App.jsx`, `src/components/Header.jsx` |
 | Página inicial | 🟡 | `src/pages/Home.jsx`, `src/pages/Home.css` |
-| Rodapé de contato | 🟡 | `src/components/Footer.jsx`, `src/components/Layout.jsx` |
+| Rodapé | ✅ | `src/components/Footer.jsx`, `src/data/rodape.js` (contatos a confirmar) |
 | Sobre | 🟡 | `src/pages/Sobre.jsx` (layout com conteúdo provisório) |
 | Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (carrossel e blocos de atividades, conteúdo provisório) |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
@@ -43,11 +43,17 @@ O que falta:
 - Não há imagem de destaque real (`src/assets/hero.png` existe, mas não é usado).
 - Os textos e depoimentos precisam ser confirmados (veja [requisitos.md](requisitos.md), Q10).
 
-### 🟡 Rodapé de contato
+### ✅ Rodapé
 
-- `src/components/Footer.jsx` mostra e-mail e redes sociais. Os valores precisam ser confirmados.
-- `src/components/Layout.jsx` monta cabeçalho, conteúdo (`<Outlet/>`) e rodapé, mas **não é usado** em `App.jsx`. Por isso o rodapé não aparece no site.
-- `src/components/Footer.css` está vazio e não é importado.
+Implementado a partir do protótipo do Figma (`docs/referencias/rodape-figma.svg`) e exibido em todas as páginas pelo `src/App.jsx`:
+
+- **Coluna 1:** logotipo (leva à Home), frase do projeto e "Universidade Federal do Ceará (UFC) / Campus Quixadá".
+- **Navegação:** Home, Atividades, Curiosidades, Sobre, Agendamento e Galeria. Os links levam a nova página ao topo.
+- **Entre em Contato:** e-mail e endereço, com os ícones do protótipo.
+- **Siga o Céu Sertanejo:** chamada e link para o Instagram (abre em nova aba).
+- **Faixa inferior:** linha divisória, a galinha com luneta apoiada na linha e os textos "Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá" e "Projeto de extensão da Universidade Federal do Ceará."
+- **Responsividade:** fiel ao Figma a partir de 1100px, 2 colunas no tablet e 1 no celular.
+- O conteúdo fica em `src/data/rodape.js`. O e-mail e o perfil do Instagram vieram do protótipo e precisam ser confirmados (Q09).
 
 ### ✅ Galeria de registros
 

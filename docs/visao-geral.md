@@ -87,8 +87,8 @@ As cores `#32649C` (azul claro), `#323481` (roxo azulado) e `#80388C` (roxo), li
 | Fonte | Token | Uso | Pesos carregados |
 |---|---|---|---|
 | Montserrat | `--font-heading` | Títulos, cabeçalhos, chamadas, títulos de seção, botões e navegação | 600, 700, 800 |
-| Open Sans | `--font-text` | Fonte oficial de textos, informada pela equipe. Usada na Galeria | 400, 600, 700 |
-| Public Sans | `--font-body` | Textos das demais páginas, até a troca para Open Sans (DP12) | 400, 500, 600 |
+| Open Sans | `--font-text` | Fonte oficial de textos, informada pela equipe. Usada na Galeria e no rodapé | 400, 600, 700, 800 |
+| Public Sans | `--font-body` | Textos das demais páginas, até a troca para Open Sans (DP12), e títulos das colunas do rodapé (800, como no protótipo) | 400, 500, 600, 800 |
 
 - Carregadas uma única vez pelo Google Fonts em `index.html`, com `display=swap`.
 - Fallback: `system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`.

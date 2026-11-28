@@ -15,13 +15,13 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | P10 | A página Atividades quebrava o site inteiro | O carrossel tinha o JavaScript e o CSS comentados, mas o JSX ainda os usava. Reativados, com o import de `useState` |
 | P12 | `.mascote-container` em Agendamento e Atividades | A classe da Atividades virou `.atividades-mascote`; o Agendamento não mudou |
 | P13 | Classes repetidas entre páginas | Prefixadas com o nome da página (`.sobre-conteiner`, `.curiosidades-etiqueta`, `.home-descricao-destaque` etc.). `.invertido` ficou como está: só é usada em seletores compostos, sem conflito |
+| P01 | O rodapé não aparecia | Rodapé refeito conforme o Figma e renderizado em `src/App.jsx`, depois do `<main>` |
 | P14 | `<main>` dentro de `<main>` | Trocado por `<div>` em Agendamento, Atividades, Sobre e Curiosidades |
 
 ## 1. Problemas no código
 
 | ID | Problema | Onde | Efeito |
 |---|---|---|---|
-| P01 | O rodapé não aparece | `src/App.jsx` não usa `src/components/Layout.jsx` | As informações de contato não são exibidas. O rodapé já tem estilo (`Footer.css`), mas sem verificação visual porque não é renderizado |
 | P02 | `npm run lint` falha com 2 erros | `src/App.jsx` e `src/pages/Curiosidades.jsx` (import de `React` sem uso) | O lint não passa |
 | P06 | Os botões da Home não fazem nada | `src/pages/Home.jsx` ("Explorar Atividades", "Ver Histórico") | Atalhos de navegação sem efeito |
 | P08 | Menu sem versão própria para celular | `src/components/Header.css` | Os botões quebram em duas linhas em telas pequenas (sem rolagem horizontal). Menu recolhível segue como sugestão SF01 |
@@ -38,6 +38,8 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/components/Chatbot.jsx` e `Chatbot.css` | Vazios, finalidade não documentada |
 | `src/assets/galeria/fotos/detalhe-da-superficie-lunar.jpeg` | Não usada na Galeria (sobra uma foto para os 12 espaços do protótipo) |
 | `public/favicon.svg` | Ainda é o logotipo do Vite (depende do logotipo do projeto, DP09) |
+| `src/assets/galeria/vetores/GalinhaRodape.svg` | Não usado: o rodapé usa `src/assets/compartilhados/vetores/galinha-rodape.svg` (versão enviada para o rodapé, praticamente idêntica). Pode ser removido com aprovação |
+| `src/components/Layout.jsx` | Não usado: o rodapé é renderizado direto no `src/App.jsx` |
 | `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
 
 Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido criados de propósito para uso futuro.
@@ -55,8 +57,8 @@ Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido 
 
 | Informação | Onde aparece hoje | Situação |
 |---|---|---|
-| E-mail `contato@ceusertanejo.ufc.br` | `src/components/Footer.jsx` | A confirmar |
-| Perfil `@ceusertanejo` nas redes sociais | `src/components/Footer.jsx` | A confirmar (quais redes?) |
+| E-mail `Emaildoprojeto@gmail.com` (texto do protótipo, parece provisório) | `src/data/rodape.js` | A confirmar. Por isso não virou link `mailto:` |
+| Instagram `@ceusertanejo.ufcquixada` | `src/data/rodape.js` | A confirmar se o perfil existe |
 | Depoimentos (Ana Beatriz, Prof. Carlos Silva, Mariana Souza) | `src/pages/Home.jsx` | A confirmar se são reais |
 | Textos da Home (título, pilares, descrições) | `src/pages/Home.jsx` | A confirmar |
 | Paleta oficial recebida (12 cores: `#000217`, `#081A5C`, `#181B38`, `#32649C`, `#36377E`, `#3E3271`, `#583271`, `#946033`, `#DA7F2E`, `#FFC54A`, `#F9E2A9`, `#FCF3E3`) | Imagem enviada pela equipe | Diferente dos tokens atuais e das cores do Figma. Migrar os tokens globais é uma decisão a aprovar (DP11) |
