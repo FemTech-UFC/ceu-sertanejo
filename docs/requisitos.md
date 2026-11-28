@@ -26,11 +26,11 @@ Dentro dos essenciais, há os que **dependem de decisão** (marcados ⚠️), po
 | RF01 | Página inicial com apresentação do projeto, imagem de destaque e atalhos de navegação | Essencial | Imagem e textos reais | Parcial |
 | RF02 | Menu com Sobre, Atividades promovidas, Galeria de registros, Agendamento e Curiosidades | Essencial | — | Implementado (o menu também inclui "Home") |
 | RF03 | Rodapé com informações de contato | Essencial | Contatos reais | Componente criado, mas não exibido |
-| RF04 | Página Sobre com a história do projeto | Essencial | Texto da história | Não implementado (modelo vazio) |
-| RF05 | Página de Atividades promovidas | Essencial | Lista de atividades | Não implementado (modelo vazio) |
-| RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso | Não implementado (modelo vazio) |
-| RF07 | Formulário de agendamento de visitas | Essencial ⚠️ | Campos do formulário e destino dos dados | Não implementado (modelo vazio) |
-| RF08 | Página de Curiosidades com informações técnicas | Essencial | Conteúdo | Não implementado (modelo vazio) |
+| RF04 | Página Sobre com a história do projeto | Essencial | Texto da história | Parcial (conteúdo provisório) |
+| RF05 | Página de Atividades promovidas | Essencial | Lista de atividades | Parcial (página quebra ao abrir, P10) |
+| RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso (confirmada pela equipe) | Implementado (página Galeria) |
+| RF07 | Formulário de agendamento de visitas | Essencial ⚠️ | Destino dos dados (Q01) | Interface implementada; envio dos dados pendente |
+| RF08 | Página de Curiosidades com informações técnicas | Essencial | Conteúdo | Parcial (falta aplicar a identidade visual) |
 | RF09 | Coleta de saberes populares por meio de um formulário ligado ao mascote | Essencial ⚠️ | Mascote, campos, armazenamento, moderação | Não implementado (não há rota) |
 | RF10 | Exposição dos saberes populares coletados | Essencial ⚠️ | Depende do RF09 e da regra de publicação | Não implementado |
 
@@ -62,7 +62,7 @@ Nenhum requisito não funcional foi definido formalmente. Os itens abaixo são *
 | ID | Questão | Afeta |
 |---|---|---|
 | Q01 | Para onde vão os dados dos formulários (backend próprio, serviço externo, planilha, e-mail)? | RF07, RF09, RF10 |
-| Q02 | Quais campos tem o formulário de agendamento? Há limite de vagas, datas ou horários? | RF07 |
+| Q02 | ~~Quais campos tem o formulário de agendamento?~~ Definidos na página de Agendamento. Ainda a definir: limite de vagas, datas e horários disponíveis | RF07 |
 | Q03 | Quem é o mascote (nome, imagem) e como ele aparece? O componente `Chatbot` vazio tem relação com ele? | RF09 |
 | Q04 | Os saberes enviados são publicados automaticamente ou passam por aprovação? | RF09, RF10 |
 | Q05 | Em que lugar da navegação ficam os saberes populares (item próprio no menu, dentro de outra página)? | RF02, RF09, RF10 |

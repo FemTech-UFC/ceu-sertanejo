@@ -39,23 +39,51 @@ Os requisitos de agendamento e de saberes populares (RF07, RF09, RF10) precisam 
 ├── vite.config.js        Configuração do Vite (plugin React)
 ├── eslint.config.js      Regras do ESLint
 ├── package.json          Dependências e scripts (npm)
-├── public/               Arquivos servidos sem processamento (favicon.svg, icons.svg)
+├── public/               Arquivos servidos sem processamento (favicon.svg)
 ├── src/
 │   ├── main.jsx          Ponto de entrada
 │   ├── App.jsx           Definição das rotas
-│   ├── App.css           Não é importado
 │   ├── styles/
 │   │   ├── index.css     Tokens de identidade visual e estilos base (importado em main.jsx)
 │   │   └── layout.css    Estruturas de layout (.page-container)
-│   ├── components/       Componentes reutilizáveis
-│   │   ├── Header.jsx/.css
-│   │   ├── Footer.jsx/.css
-│   │   ├── Layout.jsx        (não usado)
-│   │   └── Chatbot.jsx/.css  (vazios)
+│   ├── components/       Componentes
+│   │   ├── Header.jsx/.css       (compartilhado)
+│   │   ├── Footer.jsx/.css       (compartilhado)
+│   │   ├── Layout.jsx            (não usado)
+│   │   ├── Chatbot.jsx/.css      (vazios)
+│   │   └── galeria/              Componentes usados só pela página Galeria
+│   │       ├── CartaoFoto.jsx/.css
+│   │       └── EstrelaPendurada.jsx/.css
+│   ├── data/             Conteúdo das páginas (textos, listas de fotos)
+│   │   └── galeria.js
 │   ├── pages/            Uma página por rota, cada uma com seu .css
-│   └── assets/           Imagens importáveis (nenhuma em uso)
+│   └── assets/           Imagens importáveis, separadas por página
+│       └── galeria/
+│           ├── fotos/    Fotografias (JPEG)
+│           └── vetores/  Ilustrações exportadas do Figma (SVG)
 └── docs/                 Documentação
+    └── referencias/      Exportações do Figma usadas como referência visual
 ```
+
+## Organização para novas páginas
+
+Padrão adotado a partir da página Galeria, para as próximas páginas do menu:
+
+| O quê | Onde | Exemplo |
+|---|---|---|
+| Página (rota) | `src/pages/<Pagina>.jsx` + `<Pagina>.css` | `src/pages/Galeria.jsx` |
+| Componentes usados só por essa página | `src/components/<pagina>/` | `src/components/galeria/CartaoFoto.jsx` |
+| Componentes usados por várias páginas | `src/components/` (raiz) | `Header.jsx`, `Footer.jsx` |
+| Conteúdo (textos, listas, imagens importadas) | `src/data/<pagina>.js` | `src/data/galeria.js` |
+| Imagens da página | `src/assets/<pagina>/fotos/` e `src/assets/<pagina>/vetores/` | `src/assets/galeria/` |
+| Referência do Figma | `docs/referencias/<pagina>-figma.svg` | `docs/referencias/galeria-figma.svg` |
+
+- Quando um componente de uma página passar a ser usado em outra, mova-o para a raiz de `src/components/`.
+- Separar o conteúdo em `src/data/` permite trocar textos e fotos sem mexer no layout.
+
+## Fidelidade ao Figma (escala `--u`)
+
+A Galeria define, em `.pagina-galeria`, a unidade `--u: min(1px, 100cqw / 1440)`. Com ela, as medidas do Figma (quadro de 1440px) são escritas como `calc(N * var(--u))`: valem exatamente N px em telas de 1440px ou mais e diminuem proporcionalmente em telas menores. Abaixo de 1100px, a galeria troca as posições absolutas por colunas no fluxo normal; abaixo de 768px, o topo é empilhado. O mesmo recurso pode ser reaproveitado nas próximas páginas feitas a partir do Figma.
 
 ## Convenções observadas no código
 

@@ -83,8 +83,9 @@ Após implementar:
 ## Situação atual (resumo)
 
 - Fase inicial. Somente frontend: não há backend, banco de dados nem integrações.
-- Implementados: rotas, cabeçalho com menu e uma página inicial provisória.
-- Páginas Sobre, Atividades, Galeria, Agendamento e Curiosidades são modelos vazios.
+- Implementados: rotas, cabeçalho com menu, página inicial provisória, **Galeria** (fiel ao Figma) e **Agendamento** (interface pronta, sem envio de dados).
+- Sobre, Atividades e Curiosidades têm conteúdo, mas ainda com o visual anterior à identidade visual. Atividades quebra ao abrir (P10).
+- Páginas feitas por outras integrantes devem ser preservadas: problemas encontrados nelas são relatados e só corrigidos com aprovação.
 - Saberes populares (coleta pelo mascote e exposição) ainda não têm rota nem código.
 - O desenvolvimento de funcionalidades **aguarda aprovação** da equipe.
 
@@ -124,6 +125,8 @@ Não há testes automatizados nem script `test`.
 - Classes CSS em kebab-case.
 - Textos da interface em português.
 - Novas rotas são registradas em `src/App.jsx` e, se forem para o menu, também em `src/components/Header.jsx`.
+- Componentes exclusivos de uma página ficam em `src/components/<pagina>/`; conteúdo em `src/data/<pagina>.js`; imagens em `src/assets/<pagina>/fotos/` e `vetores/`; referência do Figma em `docs/referencias/` (ver `docs/arquitetura.md#organização-para-novas-páginas`).
+- Páginas feitas a partir do Figma: use a escala `--u` (ver `src/pages/Galeria.css`) para reproduzir as medidas do quadro de 1440px e compare o resultado sobrepondo a renderização do SVG.
 
 ## Identidade visual
 
@@ -139,9 +142,11 @@ Detalhes e tabela de contraste em `docs/visao-geral.md#identidade-visual`.
 
 ## Armadilhas conhecidas
 
-- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`.
+- **CSS é global.** O Vite junta todo o CSS: regras em `:root` ou seletores genéricos em qualquer arquivo afetam o site inteiro. Só `src/styles/index.css` define `:root`. Use classes com prefixo da página (ex.: `.galeria-*`); já há classes repetidas entre páginas (P12, P13).
 - **Rodapé fora do site.** `src/components/Layout.jsx` (com o `Footer`) não é usado em `src/App.jsx`.
-- **Lint falha** com 2 erros de import de `React` não usado (`src/App.jsx`, `src/pages/Home.jsx`).
+- **Lint falha** com 6 erros já existentes (imports de `React` sem uso e `src/pages/Atividades.jsx`).
+- **`/atividades` quebra o site** (P10 em `docs/pendencias.md`).
+- A fonte oficial de textos é **Open Sans** (`--font-text`), mas só a Galeria a usa por enquanto (DP12). A paleta oficial de 12 cores ainda não foi migrada para os tokens (DP11).
 - **`BrowserRouter`** exige que a hospedagem redirecione rotas para `index.html`.
 - Conteúdo da Home (textos, depoimentos) e do rodapé (contatos) **não está confirmado**.
 

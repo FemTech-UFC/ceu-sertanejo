@@ -1,6 +1,6 @@
 /* src/styles/index.css
    Identidade visual global do Céu Sertanejo: tokens, tipografia e estilos base.
-   As fontes (Montserrat e Public Sans) são carregadas uma única vez em index.html. */
+   As fontes (Montserrat, Open Sans e Public Sans) são carregadas uma única vez em index.html. */
 
 :root {
   /* Paleta */
@@ -13,9 +13,15 @@
   --color-border: rgba(255, 247, 228, 0.16);        /* bordas decorativas */
   --color-border-strong: rgba(255, 247, 228, 0.45); /* bordas de controles interativos */
 
+  /* Cores complementares do protótipo da Galeria (Figma), usadas como molduras de fotos */
+  --color-indigo: #323481;
+  --color-purple: #80388C;
+  --color-blue: #32649C;
+
   /* Tipografia */
   --font-heading: 'Montserrat', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-body: 'Public Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-text: 'Open Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* fonte oficial de textos (usada na Galeria) */
 
   --text-sm: 0.875rem;
   --text-base: 1rem;

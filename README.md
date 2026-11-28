@@ -44,11 +44,13 @@ public/          arquivos estáticos (favicon)
 src/
   main.jsx       ponto de entrada
   App.jsx        rotas da aplicação
-  components/    Header, Footer, Layout, Chatbot
+  components/    componentes compartilhados (Header, Footer...) e pastas por página (galeria/)
+  data/          conteúdo das páginas (textos, listas de fotos)
   pages/         Home, Sobre, Atividades, Galeria, Agendamento, Curiosidades
   styles/        estilos globais
-  assets/        imagens
+  assets/        imagens, separadas por página
 docs/            documentação do projeto
+  referencias/   exportações do Figma
 ```
 
 ## Documentação
