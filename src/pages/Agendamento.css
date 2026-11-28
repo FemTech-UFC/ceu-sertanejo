@@ -1,0 +1,397 @@
+
+.agendamento-page {
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--space-7) 6% var(--space-8);
+  width: 100%;
+}
+
+/* APRESENTAÇÃO */
+
+.agendamento-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.hero-text {
+  max-width: 560px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.hero-text h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-5);
+}
+
+.hero-text h1 span,
+.form-intro h2 span {
+  display: block;
+  color: var(--color-accent);
+}
+
+.hero-text p {
+  max-width: 480px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.hero-planet {
+  width: 400px;
+  flex-shrink: 0;
+}
+
+.hero-planet img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* COMO FUNCIONA */
+
+.como-funciona {
+  margin-bottom: var(--space-7);
+}
+
+.como-funciona h2 {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 9px var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 23px;
+  margin: 0 0 var(--space-5);
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.step-card {
+  position: relative;
+  background: var(--color-surface);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  min-height: 125px;
+}
+
+.step-card.featured {
+  background: #37699e;
+}
+
+.step-icon {
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}
+
+.step-card small {
+  position: absolute;
+  top: 18px;
+  right: 17px;
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.step-card h3 {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--color-text);
+  margin: 0 0 var(--space-2);
+}
+
+.step-card p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* FORMULÁRIO */
+
+.form-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: #fff6e3;
+  border-radius: 20px;
+}
+
+.form-intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-intro h2 {
+  font-family: var(--font-heading);
+  font-size: 29px;
+  line-height: 1.15;
+  color: #152b60;
+  margin: 0 0 var(--space-5);
+}
+
+.form-intro h2 span {
+  color: #37699e;
+}
+
+.form-intro p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #152b60;
+  margin: 0 0 var(--space-4);
+}
+
+.form-intro .form-notice {
+  font-size: 11px;
+  color: #37699e;
+}
+
+.mascote-container {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  margin: var(--space-4) -32px -32px;
+  min-height: 170px;
+  overflow: hidden;
+}
+
+.mascote-container img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  max-height: 500px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+/* CAMPOS */
+
+.agendamento-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.agendamento-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #152b60;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.agendamento-form input,
+.agendamento-form select,
+.agendamento-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #a9b7c5;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #152b60;
+  font-family: var(--font-body);
+  font-size: 11px;
+  outline: none;
+}
+
+.agendamento-form input::placeholder,
+.agendamento-form textarea::placeholder {
+  color: #8998a8;
+}
+
+.agendamento-form input:focus,
+.agendamento-form select:focus,
+.agendamento-form textarea:focus {
+  border-color: #37699e;
+  box-shadow: 0 0 0 2px rgba(55, 105, 158, 0.12);
+}
+
+.agendamento-form select {
+  cursor: pointer;
+}
+
+.agendamento-form textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.agendamento-form button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.agendamento-form button:hover {
+  background: #e9b33e;
+}
+
+/* CARD DE SUCESSO */
+
+.success-card {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(380px, calc(100% - 40px));
+  padding: var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  animation: success-appear 0.3s ease;
+}
+
+.success-card > svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.success-card h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--color-text);
+  margin: 0 0 4px;
+}
+
+.success-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+@keyframes success-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+  .agendamento-page {
+    padding: var(--space-6) 5% var(--space-7);
+  }
+
+  .agendamento-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-planet {
+    width: 190px;
+    align-self: center;
+  }
+
+  .steps-container,
+  .form-section {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card {
+    min-height: auto;
+  }
+
+  .form-section {
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+
+  .form-intro {
+    margin-bottom: var(--space-2);
+  }
+
+  .mascote-container {
+    min-height: 150px;
+    margin: var(--space-4) 0 0;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .mascote-container img {
+    width: 85%;
+    max-width: 240px;
+    max-height: 145px;
+    object-position: center bottom;
+  }
+
+  .como-funciona {
+    margin-bottom: var(--space-6);
+  }
+
+  .success-card {
+    top: 15px;
+    right: 50%;
+    transform: translateX(50%);
+    width: calc(100% - 30px);
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  .form-intro h2 {
+    font-size: 26px;
+  }
+}
