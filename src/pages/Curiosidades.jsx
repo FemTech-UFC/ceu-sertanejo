@@ -1,105 +1,76 @@
-import React, { useState } from 'react';
+import CartaoCuriosidade from '../components/curiosidades/CartaoCuriosidade';
+import { topo, secaoUniverso, secaoSaberes, fechamento } from '../data/curiosidades';
+import mascote from '../assets/curiosidades/mascote-luneta-circulo.svg';
+import telescopio from '../assets/curiosidades/telescopiosvg (1).svg';
+import envelope from '../assets/curiosidades/icone-envelope.svg';
 import './Curiosidades.css';
 
+function SecaoCartoes({ id, chamada, titulo, cartoes }) {
+  return (
+    <section id={id} className="curiosidades-secao">
+      <h2 className="curiosidades-secao__titulo">
+        <span className="curiosidades-secao__chamada">{chamada}</span>
+        <span className="curiosidades-secao__destaque">{titulo}</span>
+      </h2>
+      <div className="curiosidades-secao__cartoes">
+        {cartoes.map(({ id: chave, ...cartao }) => (
+          <CartaoCuriosidade key={chave} {...cartao} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Curiosidades() {
-  const [categoriaAtiva, definirCategoriaAtiva] = useState('todas');
-
-  const curiosidades = [
-    {
-      id: 1,
-      categoria: 'astronomia',
-      rotuloCategoria: 'Astronomia',
-      titulo: 'Por que o céu do sertão é ideal para observação?',
-      descricao: 'A baixa umidade relativa do ar em determinadas épocas do ano e o menor nível de poluição luminosa no interior tornam a visibilidade das estrelas surpreendente.',
-      etiqueta: 'Observação'
-    },
-    {
-      id: 2,
-      categoria: 'cultura',
-      rotuloCategoria: 'Saberes Populares',
-      titulo: 'As Três Marias e o Cinturão de Órion',
-      descricao: 'Na tradição popular nordestina, o conjunto de estrelas conhecidas na astronomia como o Cinturão de Órion ganha nomes e histórias passadas entre gerações de agricultores.',
-      etiqueta: 'Tradição'
-    },
-    {
-      id: 3,
-      categoria: 'astronomia',
-      rotuloCategoria: 'Astronomia',
-      titulo: 'O Fenômeno das Fases da Lua na Agricultura',
-      descricao: 'A relação entre o ciclo lunar e o plantio/colheita no sertão: mito ou ciência? Entenda as marés gravitacionais e a sabedoria do homem do campo.',
-      etiqueta: 'Ciência & Campo'
-    },
-    {
-      id: 4,
-      categoria: 'historia',
-      rotuloCategoria: 'História & Mitos',
-      titulo: 'A "Estrela D\'Alva" não é uma estrela',
-      descricao: 'O brilho intenso ao amanhecer ou entardecer conhecido popularmente no sertão como Estrela D\'Alva é, na verdade, o planeta Vênus refletindo a luz solar.',
-      etiqueta: 'Planetas'
-    }
-  ];
-
-  const curiosidadesFiltradas = categoriaAtiva === 'todas' 
-    ? curiosidades 
-    : curiosidades.filter(item => item.categoria === categoriaAtiva);
-
   return (
     <div className="pagina-curiosidades">
-      {/* Cabeçalho Destaque */}
-      <section className="destaque-curiosidades">
-        <div className="curiosidades-conteiner">
-          <span className="curiosidades-etiqueta">Curiosidades</span>
-          <h1>O céu, a ciência e as histórias do nosso sertão.</h1>
-          <p className="curiosidades-descricao-destaque">
-            Explore fatos astronômicos, mitos populares, explicações científicas e o encanto do cosmos visto do semiárido.
-          </p>
-        </div>
-      </section>
+      <div className="curiosidades-palco">
+        {/* Topo */}
+        <section className="curiosidades-topo">
+          <div className="curiosidades-topo__texto">
+            <h1 className="curiosidades-topo__titulo">
+              <span className="curiosidades-topo__saudacao">{topo.saudacao}</span>
+              <span className="curiosidades-topo__pergunta">
+                {topo.pergunta[0]} <br />
+                {topo.pergunta[1]}
+              </span>
+            </h1>
+            <p className="curiosidades-topo__descricao">
+              {topo.texto.map((linha, i) => (
+                <span key={i}>{i > 0 && <br />}{linha}{i < topo.texto.length - 1 ? ' ' : ''}</span>
+              ))}
+            </p>
+            <a className="curiosidades-botao curiosidades-topo__botao" href="#universo">
+              {topo.botao}
+            </a>
+          </div>
+          <img className="curiosidades-topo__mascote" src={mascote} alt="" width="585" height="632" />
+        </section>
 
-      <div className="curiosidades-conteiner curiosidades-conteudo">
-        {/* Filtros de Categoria */}
-        <div className="container-filtros">
-          <button 
-            className={`botao-filtro ${categoriaAtiva === 'todas' ? 'ativo' : ''}`}
-            onClick={() => definirCategoriaAtiva('todas')}
-          >
-            Todas
-          </button>
-          <button 
-            className={`botao-filtro ${categoriaAtiva === 'astronomia' ? 'ativo' : ''}`}
-            onClick={() => definirCategoriaAtiva('astronomia')}
-          >
-            Astronomia
-          </button>
-          <button 
-            className={`botao-filtro ${categoriaAtiva === 'cultura' ? 'ativo' : ''}`}
-            onClick={() => definirCategoriaAtiva('cultura')}
-          >
-            Saberes Populares
-          </button>
-          <button 
-            className={`botao-filtro ${categoriaAtiva === 'historia' ? 'ativo' : ''}`}
-            onClick={() => definirCategoriaAtiva('historia')}
-          >
-            História & Mitos
-          </button>
-        </div>
+        <SecaoCartoes id="universo" {...secaoUniverso} />
+        <SecaoCartoes id="saberes" {...secaoSaberes} />
 
-        {/* Grade de Cards de Curiosidades */}
-        <section className="grade-curiosidades">
-          {curiosidadesFiltradas.map((item) => (
-            <article key={item.id} className="cartao-curiosidade">
-              <div className="cabecalho-cartao">
-                <span className="etiqueta-cartao">{item.etiqueta}</span>
-                <span className="categoria-cartao">{item.rotuloCategoria}</span>
-              </div>
-              <h3>{item.titulo}</h3>
-              <p>{item.descricao}</p>
-              <button className="botao-saiba-mais">
-                Saiba mais <span>→</span>
-              </button>
-            </article>
-          ))}
+        {/* Fechamento */}
+        <section className="curiosidades-fechamento">
+          <img className="curiosidades-fechamento__telescopio" src={telescopio} alt="" loading="lazy" />
+          <div className="curiosidades-fechamento__conteudo">
+            <h2 className="curiosidades-fechamento__titulo">
+              <span>{fechamento.titulo[0]}</span>
+              <span className="curiosidades-fechamento__titulo-destaque">{fechamento.titulo[1]}</span>
+            </h2>
+            <p className="curiosidades-fechamento__texto">
+              {fechamento.texto[0]} <br />
+              {fechamento.texto[1]} <br />
+              <strong>{fechamento.textoDestaque}</strong>
+            </p>
+            <a className="curiosidades-botao curiosidades-fechamento__botao" href={`mailto:${fechamento.email}`}>
+              {fechamento.botao}
+            </a>
+            <a className="curiosidades-fechamento__email" href={`mailto:${fechamento.email}`}>
+              <img src={envelope} alt="" width="92" height="69" />
+              <span>{fechamento.emailExibido}</span>
+            </a>
+          </div>
         </section>
       </div>
     </div>

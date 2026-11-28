@@ -30,7 +30,7 @@ Dentro dos essenciais, há os que **dependem de decisão** (marcados ⚠️), po
 | RF05 | Página de Atividades promovidas | Essencial | Lista de atividades | Parcial (conteúdo provisório) |
 | RF06 | Galeria de registros fotográficos das atividades ("exposição das iniciativas por meio de fotos") | Essencial | Fotos e autorização de uso (confirmada pela equipe) | Implementado (página Galeria) |
 | RF07 | Formulário de agendamento de visitas | Essencial ⚠️ | Destino dos dados (Q01) | Interface implementada; envio dos dados pendente |
-| RF08 | Página de Curiosidades com informações técnicas | Essencial | Conteúdo | Parcial (falta aplicar a identidade visual) |
+| RF08 | Página de Curiosidades com informações técnicas | Essencial | Conteúdo | Implementado conforme o Figma |
 | RF09 | Coleta de saberes populares por meio de um formulário ligado ao mascote | Essencial ⚠️ | Mascote, campos, armazenamento, moderação | Não implementado (não há rota) |
 | RF10 | Exposição dos saberes populares coletados | Essencial ⚠️ | Depende do RF09 e da regra de publicação | Não implementado |
 

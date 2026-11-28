@@ -15,7 +15,7 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (carrossel e blocos de atividades, conteúdo provisório) |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
 | Agendamento de visitas | 🟡 | `src/pages/Agendamento.jsx` (interface pronta; os dados ainda não são enviados) |
-| Curiosidades | 🟡 | `src/pages/Curiosidades.jsx` (cartões com filtro por categoria; visual anterior à identidade) |
+| Curiosidades | ✅ | `src/pages/Curiosidades.jsx`, `src/data/curiosidades.js`, `src/components/curiosidades/` |
 | Coleta de saberes populares (mascote) | ⬜ | Não há arquivo nem rota |
 | Exposição de saberes populares | ⬜ | Não há arquivo nem rota |
 | Chatbot | ⬜ | `src/components/Chatbot.jsx` (vazio) |
@@ -76,7 +76,18 @@ Desenvolvida por outra integrante da equipe (PR #5):
 - **Os dados não são enviados nem guardados em lugar nenhum**: não há backend (DP01). A mensagem de sucesso é só visual por enquanto.
 - Usa ícones da biblioteca `lucide-react` (DT15) e as imagens de `src/assets/images/`.
 
-### 🟡 Sobre, Atividades e Curiosidades
+### ✅ Curiosidades
+
+Implementada a partir do protótipo do Figma (`docs/referencias/curiosidades-figma.svg`), substituindo a versão anterior (cartões com filtro por categoria):
+
+- **Topo:** "E aí! Você sabia disso sobre o céu?", texto de apresentação, botão "Prepare-se para aprender e descobrir!" (leva à seção Universo) e o mascote com luneta num círculo azul.
+- **Universo?:** 3 cartões (Lua, Sol, ano-luz) com ilustrações acima de cada cartão.
+- **Saberes?:** 3 cartões (Lua cheia e cabelo, verruga, OVNI).
+- **Fechamento:** "Minha gente, quanta história boa!", texto, botão e e-mail (links `mailto:`), com o telescópio.
+- O conteúdo fica em `src/data/curiosidades.js`, com as quebras de linha do protótipo.
+- **Responsividade:** fiel ao Figma a partir de 1100px; cartões em fluxo no tablet; topo e fechamento empilhados no celular.
+
+### 🟡 Sobre e Atividades
 
 Têm layout e conteúdo, criados pela equipe (commit `028a9e1`), mas ainda com o visual claro anterior à identidade visual (cores fixas, `system-ui`). Sobre tem textos marcados como provisórios.
 

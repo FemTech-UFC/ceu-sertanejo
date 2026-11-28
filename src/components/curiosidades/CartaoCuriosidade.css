@@ -1,0 +1,138 @@
+/* Cartão da página Curiosidades.
+   Desktop: medidas do Figma (356 × 586) escaladas por --u (definido em .pagina-curiosidades),
+   com título e parágrafos nas posições do protótipo.
+   Abaixo de 1100px: o cartão passa a ter altura automática e o conteúdo flui normalmente. */
+
+.cartao-curiosidade {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(356 * var(--u));
+  height: calc(586 * var(--u));
+  border-radius: calc(40 * var(--u));
+  background-color: var(--cor-cartao);
+  color: var(--color-text);
+}
+
+.cartao-curiosidade__ilustracao {
+  position: absolute;
+  left: calc(var(--ilustracao-x) * var(--u));
+  top: calc(var(--ilustracao-y) * var(--u));
+  width: calc(var(--ilustracao-largura) * var(--u));
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.cartao-curiosidade__ilustracao--espelhada {
+  transform: scaleX(-1);
+}
+
+.cartao-curiosidade__titulo {
+  position: absolute;
+  top: calc(var(--titulo-y) * var(--u));
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.cartao-curiosidade__divisoria {
+  position: absolute;
+  top: calc(201 * var(--u));
+  left: calc(44 * var(--u));
+  width: calc(267 * var(--u));
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-text);
+}
+
+.cartao-curiosidade__paragrafo {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc((var(--recuo) + var(--recuo-extra)) * var(--u));
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.cartao-curiosidade__paragrafo--destaque {
+  font-weight: 700;
+}
+
+.cartao-curiosidade__paragrafo--destaque-alt {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.225;
+}
+
+/* ---------- Tablet e celular: conteúdo em fluxo ---------- */
+
+@media (max-width: 1099px) {
+  .cartao-curiosidade {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(356px, 100%);
+    height: auto;
+    margin-top: calc(var(--ilustracao-y) * -1px);
+    padding: calc(var(--titulo-y) * 1px) 24px 36px calc(var(--recuo) * 1px);
+    border-radius: 40px;
+  }
+
+  .cartao-curiosidade__ilustracao {
+    left: calc(var(--ilustracao-x) * 1px);
+    top: calc(var(--ilustracao-y) * 1px);
+    width: calc(var(--ilustracao-largura) * 1px);
+  }
+
+  .cartao-curiosidade__titulo,
+  .cartao-curiosidade__divisoria,
+  .cartao-curiosidade__paragrafo {
+    position: static;
+  }
+
+  .cartao-curiosidade__titulo {
+    margin-left: calc(var(--recuo) * -1px + 24px);
+    margin-right: 0;
+    font-size: 22px;
+  }
+
+  .cartao-curiosidade__divisoria {
+    width: auto;
+    margin: 8px 0 6px;
+  }
+
+  .cartao-curiosidade__paragrafo {
+    margin-left: calc(var(--recuo-extra) * 1px);
+    font-size: 18px;
+    white-space: normal;
+  }
+}
+
+/* Em telas estreitas, as quebras de linha do protótipo deixam de ser forçadas */
+@media (max-width: 420px) {
+  .cartao-curiosidade br {
+    display: none;
+  }
+
+  .cartao-curiosidade {
+    padding-left: 24px;
+  }
+
+  .cartao-curiosidade__titulo {
+    margin-left: 0;
+  }
+
+  .cartao-curiosidade__paragrafo {
+    margin-left: 0;
+  }
+}

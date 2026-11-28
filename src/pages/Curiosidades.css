@@ -1,169 +1,432 @@
+/* Página Curiosidades
+   Referência: docs/referencias/curiosidades-figma.svg (quadro de 1440px).
+
+   --u vale 1px quando a página tem 1440px ou mais e diminui proporcionalmente abaixo
+   disso: as medidas do Figma são escritas como "N * var(--u)" (mesmo recurso da Galeria).
+   Abaixo de 1100px os cartões passam a fluir; abaixo de 768px o topo e o fechamento
+   são empilhados. */
+
 .pagina-curiosidades {
-  width: 100%;
-  color: #1e293b;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  container-type: inline-size;
+  --u: min(1px, calc(100cqw / 1440));
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
 }
 
-.curiosidades-conteiner {
-  max-width: 1100px;
+.curiosidades-palco {
+  position: relative;
+  width: calc(1440 * var(--u));
   margin: 0 auto;
-  padding: 0 1.5rem;
 }
 
-/* Seção Destaque */
-.destaque-curiosidades {
-  padding: 4rem 0 3rem;
-  background-color: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-}
+/* ---------- Botões ---------- */
 
-.curiosidades-etiqueta {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #0284c7;
-  background-color: #e0f2fe;
-  border-radius: 9999px;
-  margin-bottom: 1rem;
-}
-
-.destaque-curiosidades h1 {
-  font-size: 2.5rem;
+.curiosidades-botao {
+  display: flex;
+  align-items: center;
+  height: calc(66 * var(--u));
+  min-height: 44px;
+  border-radius: calc(20 * var(--u));
+  background-color: var(--color-blue);
+  color: var(--color-text);
+  font-family: var(--font-text);
   font-weight: 700;
-  color: #0f172a;
-  max-width: 800px;
-  margin: 0 0 1rem;
   line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--transition), transform var(--transition);
 }
 
-.curiosidades-descricao-destaque {
-  font-size: 1.125rem;
-  color: #475569;
-  max-width: 650px;
+.curiosidades-botao:hover {
+  background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+.curiosidades-botao:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Topo ---------- */
+
+.curiosidades-topo {
+  position: relative;
+  height: calc(797 * var(--u));
+  padding: calc(172.7 * var(--u)) 0 0 calc(97 * var(--u));
+}
+
+/* Linha divisória abaixo do topo */
+.curiosidades-topo::after {
+  content: '';
+  position: absolute;
+  top: calc(796 * var(--u));
+  left: calc(81 * var(--u));
+  width: calc(1279 * var(--u));
+  height: 1px;
+  background-color: var(--color-blue);
+}
+
+.curiosidades-topo__texto {
+  position: relative;
+  z-index: 1;
+}
+
+.curiosidades-topo__titulo {
   margin: 0;
-}
-
-/* Conteúdo Principal e Filtros */
-.curiosidades-conteudo {
-  padding-top: 2.5rem;
-  padding-bottom: 4rem;
-}
-
-.container-filtros {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
-.botao-filtro {
-  padding: 0.5rem 1.25rem;
-  border-radius: 9999px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #475569;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.botao-filtro:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
-}
-
-.botao-filtro.ativo {
-  background-color: #0284c7;
-  color: #ffffff;
-  border-color: #0284c7;
-}
-
-/* Grade de Cards */
-.grade-curiosidades {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.cartao-curiosidade {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cartao-curiosidade:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.cabecalho-cartao {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.etiqueta-cartao {
-  font-size: 0.75rem;
+  font-family: var(--font-heading);
   font-weight: 700;
-  text-transform: uppercase;
-  color: #0369a1;
-  letter-spacing: 0.05em;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-text);
 }
 
-.categoria-cartao {
-  font-size: 0.75rem;
-  color: #64748b;
-  background-color: #f1f5f9;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+.curiosidades-topo__saudacao {
+  display: block;
+  font-size: calc(88 * var(--u));
 }
 
-.cartao-curiosidade h3 {
-  font-size: 1.25rem;
+.curiosidades-topo__pergunta {
+  display: block;
+  margin-top: calc(5 * var(--u));
+  font-size: calc(80 * var(--u));
+}
+
+.curiosidades-topo__descricao {
+  margin: calc(32.5 * var(--u)) 0 0;
+  font-family: var(--font-text);
+  font-size: calc(24 * var(--u));
   font-weight: 600;
-  color: #0f172a;
-  margin: 0 0 0.75rem;
-  line-height: 1.3;
+  line-height: calc(34 * var(--u));
+  white-space: nowrap;
 }
 
-.cartao-curiosidade p {
-  font-size: 0.95rem;
-  color: #334155;
-  margin: 0 0 1.5rem;
-  flex-grow: 1;
+.curiosidades-topo__botao {
+  width: calc(561 * var(--u));
+  margin: calc(31 * var(--u)) 0 0 calc(1 * var(--u));
+  padding-left: calc(18.5 * var(--u));
+  font-size: calc(26 * var(--u));
 }
 
-.botao-saiba-mais {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #0284c7;
-  font-weight: 600;
-  font-size: 0.875rem;
-  cursor: pointer;
+.curiosidades-topo__mascote {
+  position: absolute;
+  top: calc(84 * var(--u));
+  left: calc(832.5 * var(--u));
+  width: calc(584.5 * var(--u));
+  height: auto;
+}
+
+/* ---------- Seções de cartões (Universo e Saberes) ---------- */
+
+.curiosidades-secao {
+  margin-top: calc(144.4 * var(--u));
+  scroll-margin-top: 24px;
+}
+
+.curiosidades-secao + .curiosidades-secao {
+  margin-top: calc(123.8 * var(--u));
+}
+
+.curiosidades-secao__titulo {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.curiosidades-secao__chamada {
+  display: block;
+  font-size: calc(34 * var(--u));
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.curiosidades-secao__destaque {
+  display: block;
+  margin-top: calc(3.5 * var(--u));
+  font-size: calc(88 * var(--u));
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.curiosidades-secao__cartoes {
+  display: flex;
+  gap: calc(90 * var(--u));
+  margin-top: calc(145.7 * var(--u));
+  padding-left: calc(93 * var(--u));
+}
+
+/* ---------- Fechamento ---------- */
+
+.curiosidades-fechamento {
+  position: relative;
+  height: calc(680 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+
+/* Linha divisória acima do fechamento */
+.curiosidades-fechamento::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(89 * var(--u));
+  width: calc(1279 * var(--u));
+  height: 1px;
+  background-color: var(--color-blue);
+}
+
+.curiosidades-fechamento__telescopio {
+  position: absolute;
+  top: calc(-2.3 * var(--u));
+  left: calc(-2.1 * var(--u));
+  width: calc(755.6 * var(--u));
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.curiosidades-fechamento__conteudo {
+  position: absolute;
+  top: calc(69.7 * var(--u));
+  left: calc(624 * var(--u));
+  width: calc(717 * var(--u));
+}
+
+.curiosidades-fechamento__titulo {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-heading);
+  font-size: calc(52 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.curiosidades-fechamento__titulo span {
+  display: block;
+}
+
+/* No protótipo a primeira linha termina com um espaço, um pouco antes da margem direita */
+.curiosidades-fechamento__titulo span:first-child {
+  padding-right: calc(14 * var(--u));
+}
+
+.curiosidades-fechamento__titulo-destaque {
+  margin-top: calc(2 * var(--u));
+  color: var(--color-accent);
+}
+
+.curiosidades-fechamento__texto {
+  margin: calc(44.3 * var(--u)) 0 0;
+  text-align: right;
+  font-family: var(--font-text);
+  font-size: calc(24 * var(--u));
+  font-weight: 400;
+  line-height: calc(33 * var(--u));
+  white-space: nowrap;
+}
+
+.curiosidades-fechamento__texto strong {
+  font-weight: 700;
+}
+
+.curiosidades-fechamento__botao {
+  width: 100%;
+  margin-top: calc(41.1 * var(--u));
+  padding-left: calc(27.8 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+
+.curiosidades-fechamento__email {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: calc(25 * var(--u));
+  width: fit-content;
+  margin: calc(56.8 * var(--u)) 0 0 calc(20.6 * var(--u));
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: calc(28 * var(--u));
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.botao-saiba-mais:hover span {
-  transform: translateX(3px);
-  transition: transform 0.2s ease;
+.curiosidades-fechamento__email:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Responsividade */
-@media (max-width: 640px) {
-  .destaque-curiosidades h1 {
-    font-size: 1.875rem;
+.curiosidades-fechamento__email img {
+  width: calc(91.78 * var(--u));
+  height: auto;
+}
+
+/* ---------- Tablet: cartões em fluxo ---------- */
+
+@media (max-width: 1099px) {
+  .curiosidades-secao,
+  .curiosidades-secao + .curiosidades-secao {
+    margin-top: 96px;
+  }
+
+  .curiosidades-secao__chamada {
+    font-size: max(22px, calc(34 * var(--u)));
+  }
+
+  .curiosidades-secao__destaque {
+    font-size: max(56px, calc(88 * var(--u)));
+  }
+
+  .curiosidades-secao__cartoes {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 48px 32px;
+    margin-top: 32px;
+    padding: 0 24px;
+  }
+
+  .curiosidades-fechamento {
+    margin-top: 72px;
+  }
+}
+
+/* ---------- Celular: topo e fechamento empilhados ---------- */
+
+@media (max-width: 767px) {
+  .curiosidades-palco {
+    width: auto;
+  }
+
+  .curiosidades-topo {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px 48px;
+    border-bottom: 1px solid var(--color-blue);
+  }
+
+  .curiosidades-topo::after {
+    display: none;
+  }
+
+  .curiosidades-topo__saudacao {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .curiosidades-topo__pergunta {
+    margin-top: 4px;
+    font-size: clamp(32px, 9.5vw, 48px);
+  }
+
+  .curiosidades-topo__descricao {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .curiosidades-topo__descricao br,
+  .curiosidades-topo__pergunta br,
+  .curiosidades-fechamento__texto br:first-of-type {
+    display: none;
+  }
+
+  .curiosidades-topo__botao,
+  .curiosidades-fechamento__botao {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+
+  .curiosidades-topo__botao {
+    margin-top: 28px;
+  }
+
+  .curiosidades-topo__mascote {
+    position: static;
+    align-self: center;
+    width: min(340px, 90%);
+    margin-top: 40px;
+  }
+
+  .curiosidades-secao,
+  .curiosidades-secao + .curiosidades-secao {
+    margin-top: 64px;
+  }
+
+  .curiosidades-secao__titulo {
+    padding: 0 20px;
+  }
+
+  .curiosidades-secao__chamada {
+    font-size: 20px;
+  }
+
+  .curiosidades-secao__destaque {
+    font-size: 48px;
+  }
+
+  .curiosidades-secao__cartoes {
+    padding: 0 16px;
+  }
+
+  .curiosidades-fechamento {
+    display: flex;
+    flex-direction: column-reverse;
+    height: auto;
+    margin-top: 64px;
+    padding: 40px 20px 56px;
+  }
+
+  .curiosidades-fechamento::before {
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+
+  .curiosidades-fechamento__telescopio {
+    position: static;
+    align-self: center;
+    width: min(320px, 85%);
+    margin-top: 40px;
+  }
+
+  .curiosidades-fechamento__conteudo {
+    position: static;
+    width: auto;
+  }
+
+  .curiosidades-fechamento__titulo {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+
+  .curiosidades-fechamento__titulo span:first-child {
+    padding-right: 0;
+  }
+
+  .curiosidades-fechamento__texto {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .curiosidades-fechamento__botao {
+    margin-top: 28px;
+  }
+
+  .curiosidades-fechamento__email {
+    gap: 14px;
+    margin: 28px 0 0;
+    font-size: clamp(14px, 4.2vw, 18px);
+    overflow-wrap: anywhere;
+  }
+
+  .curiosidades-fechamento__email img {
+    width: 52px;
+    flex-shrink: 0;
   }
 }
