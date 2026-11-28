@@ -40,16 +40,16 @@ export default function Sobre() {
     <div className="pagina-sobre">
       {/* Cabeçalho Destaque */}
       <section className="destaque-sobre">
-        <div className="conteiner">
-          <span className="etiqueta-badge">Sobre</span>
+        <div className="sobre-conteiner">
+          <span className="sobre-etiqueta">Sobre</span>
           <h1>Um projeto que olha para cima sem esquecer o chão.</h1>
-          <p className="descricao-destaque">
+          <p className="sobre-descricao-destaque">
             Conheça como tudo começou, quem faz o Céu Sertanejo acontecer e os momentos que marcaram nossa trajetória.
           </p>
         </div>
       </section>
 
-      <main className="conteiner">
+      <div className="sobre-conteiner">
         {/* História */}
         <section className="secao-sobre secao-historia">
           <h2>História</h2>
@@ -92,7 +92,7 @@ export default function Sobre() {
             ))}
           </ol>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

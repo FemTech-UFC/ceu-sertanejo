@@ -30,7 +30,7 @@ export default function Agendamento() {
   };
 
   return (
-    <main className="agendamento-page">
+    <div className="agendamento-page">
 
       {/* Card de sucesso */}
       {enviado && (
@@ -268,6 +268,6 @@ export default function Agendamento() {
 
       </section>
 
-    </main>
+    </div>
   );
 }

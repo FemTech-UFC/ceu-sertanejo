@@ -9,7 +9,7 @@ export default function Inicio() {
         <div className="conteudo-destaque">
           <span className="slogan-destaque">Bem-vindo ao Céu Sertanejo</span>
           <h1 className="titulo-destaque">Conectando tradição, ciência e inovação</h1>
-          <p className="descricao-destaque">
+          <p className="home-descricao-destaque">
             Explore as atividades, a história e os registros fotográficos do nosso projeto desenvolvido na Universidade Federal do Ceará.
           </p>
           <div className="botoes-destaque">

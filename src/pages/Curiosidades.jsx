@@ -47,16 +47,16 @@ export default function Curiosidades() {
     <div className="pagina-curiosidades">
       {/* Cabeçalho Destaque */}
       <section className="destaque-curiosidades">
-        <div className="conteiner">
-          <span className="etiqueta-badge">Curiosidades</span>
+        <div className="curiosidades-conteiner">
+          <span className="curiosidades-etiqueta">Curiosidades</span>
           <h1>O céu, a ciência e as histórias do nosso sertão.</h1>
-          <p className="descricao-destaque">
+          <p className="curiosidades-descricao-destaque">
             Explore fatos astronômicos, mitos populares, explicações científicas e o encanto do cosmos visto do semiárido.
           </p>
         </div>
       </section>
 
-      <main className="conteiner conteudo-principal">
+      <div className="curiosidades-conteiner curiosidades-conteudo">
         {/* Filtros de Categoria */}
         <div className="container-filtros">
           <button 
@@ -101,7 +101,7 @@ export default function Curiosidades() {
             </article>
           ))}
         </section>
-      </main>
+      </div>
     </div>
   );
 }

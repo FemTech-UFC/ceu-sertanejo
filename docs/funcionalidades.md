@@ -12,7 +12,7 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Página inicial | 🟡 | `src/pages/Home.jsx`, `src/pages/Home.css` |
 | Rodapé de contato | 🟡 | `src/components/Footer.jsx`, `src/components/Layout.jsx` |
 | Sobre | 🟡 | `src/pages/Sobre.jsx` (layout com conteúdo provisório) |
-| Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (quebra ao abrir, ver P10) |
+| Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (carrossel e blocos de atividades, conteúdo provisório) |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
 | Agendamento de visitas | 🟡 | `src/pages/Agendamento.jsx` (interface pronta; os dados ainda não são enviados) |
 | Curiosidades | 🟡 | `src/pages/Curiosidades.jsx` (cartões com filtro por categoria; visual anterior à identidade) |
@@ -72,7 +72,7 @@ Desenvolvida por outra integrante da equipe (PR #5):
 
 ### 🟡 Sobre, Atividades e Curiosidades
 
-Têm layout e conteúdo, criados pela equipe (commit `028a9e1`), mas ainda com o visual claro anterior à identidade visual (cores fixas, `system-ui`). Sobre tem textos marcados como provisórios. Atividades quebra ao abrir (P10).
+Têm layout e conteúdo, criados pela equipe (commit `028a9e1`), mas ainda com o visual claro anterior à identidade visual (cores fixas, `system-ui`). Sobre tem textos marcados como provisórios.
 
 ### ⬜ Saberes populares
 

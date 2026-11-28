@@ -8,13 +8,13 @@
   padding-bottom: 4rem;
 }
 
-.conteiner {
+.atividades-conteiner {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-/* Seção Superior / Carrossel 
+/* Seção Superior / Carrossel */
 .secao-carrossel-topo {
   padding: 2.5rem 0;
   background-color: var(--color-surface, #ffffff);
@@ -76,10 +76,10 @@
   background: var(--color-accent, #0284c7);
   color: #ffffff;
   border-color: var(--color-accent, #0284c7);
-}*/
+}
 
 /* Conteúdo Principal & Blocos de Atividades */
-.conteudo-principal {
+.atividades-conteudo {
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
@@ -143,7 +143,7 @@
   gap: 1.25rem;
 }
 
-.mascote-container {
+.atividades-mascote {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -157,7 +157,7 @@
   border: 2px solid var(--color-accent, #0284c7);
 }
 
-.mascote-container span {
+.atividades-mascote span {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-accent, #0284c7);
