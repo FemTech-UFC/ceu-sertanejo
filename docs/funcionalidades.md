@@ -59,7 +59,7 @@ Implementado a partir do protótipo do Figma (`docs/referencias/rodape-figma.svg
 
 Implementada a partir do protótipo do Figma (`docs/referencias/galeria-figma.svg`):
 
-- **Topo:** título "Um tantão de momentos pra recordar!", texto de apresentação, botão "Bora reviver esses momentos comigo?" e a ilustração da galinha na lua (`galinhaNaLua.svg`).
+- **Topo:** título "Um tantão de momentos pra recordar!", texto de apresentação, botão "Bora reviver esses momentos comigo?" e a ilustração da galinha na lua (`galinha-e-lua.svg`, versão vetorial enviada pela equipe).
 - **Botão:** leva à galeria de fotos (âncora `#registros`). É a única interação da página.
 - **Fotos:** 12 cartões com foto, moldura colorida, título e descrição curta, nas posições do protótipo (4 colunas desalinhadas). Os dados ficam em `src/data/galeria.js`.
 - **Decoração:** 6 estrelas penduradas por fios (`Estrela.svg`), escondidas dos leitores de tela.
@@ -80,7 +80,7 @@ Desenvolvida por outra integrante da equipe (PR #5):
 
 Implementada a partir do protótipo do Figma (`docs/referencias/curiosidades-figma.svg`), substituindo a versão anterior (cartões com filtro por categoria):
 
-- **Topo:** "E aí! Você sabia disso sobre o céu?", texto de apresentação, botão "Prepare-se para aprender e descobrir!" (leva à seção Universo) e o mascote com luneta num círculo azul.
+- **Topo:** "E aí! Você sabia disso sobre o céu?", texto de apresentação, botão "Prepare-se para aprender e descobrir!" (leva à seção Universo) e a galinha com luneta sobre Saturno (`galinha-e-saturno.svg`, enviada pela equipe; sem o círculo azul do protótipo).
 - **Universo?:** 3 cartões (Lua, Sol, ano-luz) com ilustrações acima de cada cartão.
 - **Saberes?:** 3 cartões (Lua cheia e cabelo, verruga, OVNI).
 - **Fechamento:** "Minha gente, quanta história boa!", texto, botão e e-mail (links `mailto:`), com o telescópio.

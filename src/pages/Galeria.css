@@ -98,7 +98,7 @@
   top: calc(67 * var(--u));
   left: calc(858 * var(--u));
   width: calc(515 * var(--u));
-  height: calc(530 * var(--u));
+  height: auto;
 }
 
 /* ---------- Registros (fotos) ---------- */

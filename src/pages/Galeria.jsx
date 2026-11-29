@@ -1,7 +1,7 @@
 import CartaoFoto from '../components/galeria/CartaoFoto';
 import EstrelaPendurada from '../components/galeria/EstrelaPendurada';
 import { fotosGaleria, estrelasDoBotao } from '../data/galeria';
-import galinhaNaLua from '../assets/galeria/vetores/galinhaNaLua.svg';
+import galinhaELua from '../assets/galeria/vetores/galinha-e-lua.svg';
 import './Galeria.css';
 
 export default function Galeria() {
@@ -41,10 +41,10 @@ export default function Galeria() {
           </div>
           <img
             className="galeria-topo__ilustracao"
-            src={galinhaNaLua}
+            src={galinhaELua}
             alt=""
             width="515"
-            height="530"
+            height="535"
           />
         </section>
 
