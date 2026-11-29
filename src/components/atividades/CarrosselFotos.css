@@ -1,0 +1,157 @@
+/* Carrossel de fotos da página Atividades.
+   Medidas do Figma escaladas por --u (definido na página): janela de 1127 × 536 com
+   cantos de 50 e setas de 86 × 86, posicionadas a 113 px da janela. */
+
+.carrossel {
+  position: relative;
+  width: calc(1352 * var(--u));
+  height: calc(536 * var(--u));
+}
+
+.carrossel__janela {
+  position: absolute;
+  top: 0;
+  left: calc(113 * var(--u));
+  width: calc(1127 * var(--u));
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(50 * var(--u));
+  background-color: var(--color-placeholder);
+  touch-action: pan-y; /* permite rolar a página na vertical; o gesto horizontal troca a foto */
+  user-select: none;
+}
+
+.carrossel__trilha {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s ease-in-out;
+  will-change: transform;
+}
+
+.carrossel__trilha--sem-animacao {
+  transition: none;
+}
+
+.carrossel__slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carrossel__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.carrossel__seta {
+  position: absolute;
+  top: calc(182 * var(--u));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(86 * var(--u));
+  height: calc(86 * var(--u));
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.carrossel__seta img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carrossel__seta:hover {
+  transform: scale(1.06);
+}
+
+.carrossel__seta:active {
+  transform: scale(0.96);
+}
+
+.carrossel__seta--anterior {
+  left: 0;
+}
+
+/* A seta da direita é a mesma imagem, espelhada */
+.carrossel__seta--proxima {
+  right: 0;
+}
+
+.carrossel__seta--proxima img {
+  transform: scaleX(-1);
+}
+
+/* Anúncio para leitores de tela ("Foto 3 de 7"); não aparece na tela */
+.carrossel__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tablet e celular ---------- */
+
+@media (max-width: 1099px) {
+  .carrossel {
+    width: 100%;
+    height: auto;
+  }
+
+  .carrossel__janela {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1127 / 536;
+    border-radius: 28px;
+  }
+
+  .carrossel__seta {
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+  }
+
+  .carrossel__seta--anterior {
+    left: -14px;
+  }
+
+  .carrossel__seta--proxima {
+    right: -14px;
+  }
+}
+
+@media (max-width: 599px) {
+  .carrossel__janela {
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+  }
+
+  .carrossel__seta {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+  }
+
+  .carrossel__seta--anterior {
+    left: -10px;
+  }
+
+  .carrossel__seta--proxima {
+    right: -10px;
+  }
+}

@@ -40,7 +40,7 @@ Não depende de decisões de negócio, apenas de aprovação.
 Depende do recebimento dos textos e das fotos.
 
 - [ ] Sobre (RF04)
-- [ ] Atividades promovidas (RF05)
+- [x] Atividades promovidas (RF05), conforme o protótipo do Figma
 - [x] Galeria de registros (RF06), conforme o protótipo do Figma
 - [x] Curiosidades (RF08), conforme o protótipo do Figma
 - [ ] Página inicial com imagem de destaque e conteúdo confirmado (RF01)

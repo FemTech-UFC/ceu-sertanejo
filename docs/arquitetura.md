@@ -51,17 +51,21 @@ Os requisitos de agendamento e de saberes populares (RF07, RF09, RF10) precisam 
 │   │   ├── Footer.jsx/.css       (compartilhado)
 │   │   ├── Layout.jsx            (não usado)
 │   │   ├── Chatbot.jsx/.css      (vazios)
+│   │   ├── atividades/           Componentes usados só pela página Atividades
+│   │   │   └── CarrosselFotos.jsx/.css
 │   │   ├── curiosidades/         Componentes usados só pela página Curiosidades
 │   │   │   └── CartaoCuriosidade.jsx/.css
 │   │   └── galeria/              Componentes usados só pela página Galeria
 │   │       ├── CartaoFoto.jsx/.css
 │   │       └── EstrelaPendurada.jsx/.css
 │   ├── data/             Conteúdo das páginas (textos, listas de fotos)
+│   │   ├── atividades.js
 │   │   ├── curiosidades.js
 │   │   ├── galeria.js
 │   │   └── rodape.js
 │   ├── pages/            Uma página por rota, cada uma com seu .css
 │   └── assets/           Imagens importáveis, separadas por página
+│       ├── atividades/              Fotos do carrossel e seta (PNG do protótipo)
 │       ├── compartilhados/vetores/  Logotipo, ícone do Instagram e galinha do rodapé
 │       ├── curiosidades/            Ilustrações da página Curiosidades (SVG)
 │       └── galeria/

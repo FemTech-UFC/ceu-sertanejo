@@ -12,7 +12,7 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Página inicial | 🟡 | `src/pages/Home.jsx`, `src/pages/Home.css` |
 | Rodapé | ✅ | `src/components/Footer.jsx`, `src/data/rodape.js` (contatos a confirmar) |
 | Sobre | 🟡 | `src/pages/Sobre.jsx` (layout com conteúdo provisório) |
-| Atividades promovidas | 🟡 | `src/pages/Atividades.jsx` (carrossel e blocos de atividades, conteúdo provisório) |
+| Atividades promovidas | ✅ | `src/pages/Atividades.jsx`, `src/data/atividades.js`, `src/components/atividades/` (fotos das atividades a definir) |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
 | Agendamento de visitas | 🟡 | `src/pages/Agendamento.jsx` (interface pronta; os dados ainda não são enviados) |
 | Curiosidades | ✅ | `src/pages/Curiosidades.jsx`, `src/data/curiosidades.js`, `src/components/curiosidades/` |
@@ -87,9 +87,18 @@ Implementada a partir do protótipo do Figma (`docs/referencias/curiosidades-fig
 - O conteúdo fica em `src/data/curiosidades.js`, com as quebras de linha do protótipo.
 - **Responsividade:** fiel ao Figma a partir de 1100px; cartões em fluxo no tablet; topo e fechamento empilhados no celular.
 
-### 🟡 Sobre e Atividades
+### ✅ Atividades
 
-Têm layout e conteúdo, criados pela equipe (commit `028a9e1`), mas ainda com o visual claro anterior à identidade visual (cores fixas, `system-ui`). Sobre tem textos marcados como provisórios.
+Implementada a partir do protótipo do Figma (`docs/referencias/atividades-figma.svg`), substituindo a versão anterior:
+
+- **Carrossel de fotos** (`src/components/atividades/CarrosselFotos.jsx`) sobre a forma creme do protótipo, com as 7 fotos de `src/assets/atividades/`. Setas nos dois lados: a direita desliza para a esquerda e a esquerda para a direita, com transição suave e navegação infinita (da última foto volta à primeira no mesmo sentido). Também funciona com gesto de deslizar no celular e com as setas do teclado, e anuncia "Foto X de 7" para leitores de tela.
+- **Cinedebate, Observação astronômica guiada e Visitas nas escolas:** título, textos com as quebras de linha do protótipo, círculo roxo do Cinedebate e botões "AGENDAMENTO" (levam a `/agendamento`).
+- **Fotos das atividades:** no protótipo os três espaços estão vazios (cinza) e assim foram mantidos; para preencher, informe `foto` em `src/data/atividades.js`.
+- **Responsividade:** fiel ao Figma a partir de 1100px; uma coluna no tablet e no celular.
+
+### 🟡 Sobre
+
+Página atualizada pela equipe (PRs #9 e #10). Não foi revisada nesta etapa.
 
 ### ⬜ Saberes populares
 
