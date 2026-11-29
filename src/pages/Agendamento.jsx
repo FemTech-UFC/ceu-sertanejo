@@ -9,6 +9,8 @@ import { ClipboardList, MessageCircle, Sparkles, ArrowRight,CheckCircle2,} from 
 
 export default function Agendamento() {
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState(false);
 
   // Esconde a mensagem após 5 segundos
   useEffect(() => {
@@ -22,12 +24,40 @@ export default function Agendamento() {
   }, [enviado]);
 
   // Envio do formulário
-  const handleSubmit = (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setEnviado(true);
-    e.currentTarget.reset();
-  };
+  const formulario = e.currentTarget;
+
+  setEnviando(true);
+  setErro(false);
+
+  try {
+    const resposta = await fetch(
+      "https://formspree.io/f/mgakbgzz",
+      {
+        method: "POST",
+        body: new FormData(formulario),
+        headers: {
+          Accept: "application/json",
+        },
+      }
+    );
+
+    if (resposta.ok) {
+      setEnviado(true);
+      formulario.reset();
+    } else {
+  console.log("Erro no envio:", resposta.status);
+  setErro(true);
+}
+  } catch (error) {
+  console.log("Erro de conexão:", error);
+  setErro(true);
+} finally {
+    setEnviando(false);
+  }
+};
 
   return (
     <div className="agendamento-page">
@@ -46,6 +76,17 @@ export default function Agendamento() {
           </div>
         </div>
       )}
+
+      {erro && (
+  <div className="error-card" role="alert">
+    <div>
+      <h3>Não foi possível enviar!</h3>
+      <p>
+        Ocorreu um problema ao enviar sua solicitação.
+        Tente novamente em alguns instantes.
+      </p>
+    </div>
+  </div> )}
 
       {/* Apresentação */}
       <section className="agendamento-hero">
@@ -156,6 +197,11 @@ export default function Agendamento() {
           className="agendamento-form"
           onSubmit={handleSubmit}
         >
+          <input
+            type="hidden"
+            name="subject"
+            value="Nova solicitação de agendamento | Céu Sertanejo"
+          />
 
           <label>
             Nome da escola ou instituição *
@@ -259,9 +305,9 @@ export default function Agendamento() {
             />
           </label>
 
-          <button type="submit">
-            Enviar solicitação
-            <ArrowRight size={17} />
+          <button type="submit" disabled={enviando}>
+              {enviando ? "Enviando..." : "Enviar solicitação"}
+              {!enviando && <ArrowRight size={17} />}
           </button>
 
         </form>

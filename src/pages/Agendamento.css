@@ -282,7 +282,7 @@
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border-strong);
-  border-left: 5px solid var(--color-accent);
+  border-left: 5px solid #2e9b62;
   border-radius: var(--radius-md);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
   animation: success-appear 0.3s ease;
@@ -290,7 +290,7 @@
 
 .success-card > svg {
   flex-shrink: 0;
-  color: var(--color-accent);
+  color: #2e9b62;
 }
 
 .success-card h3 {
@@ -301,6 +301,41 @@
 }
 
 .success-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* CARD DE ERRO */
+
+.error-card {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(380px, calc(100% - 40px));
+  padding: var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-left: 5px solid #dc4545;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  animation: success-appear 0.3s ease;
+}
+
+.error-card h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: #dc4545;
+  margin: 0 0 4px;
+}
+
+.error-card p {
   font-size: 12px;
   line-height: 1.5;
   color: var(--color-text-muted);
@@ -373,7 +408,8 @@
     margin-bottom: var(--space-6);
   }
 
-  .success-card {
+  .success-card,
+  .error-card{
     top: 15px;
     right: 50%;
     transform: translateX(50%);
