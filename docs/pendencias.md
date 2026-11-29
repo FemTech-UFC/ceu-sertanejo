@@ -22,7 +22,7 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 
 | ID | Problema | Onde | Efeito |
 |---|---|---|---|
-| P02 | `npm run lint` falha com 1 erro | `src/App.jsx` (import de `React` sem uso) | O lint não passa |
+| P02 | `npm run lint` falha com 2 erros | `src/App.jsx` (import de `React` sem uso) e `src/components/Header.jsx` (linha 21: `setState` chamado direto dentro de um `useEffect`, regra `react-hooks`) | O lint não passa |
 | P06 | Os botões da Home não fazem nada | `src/pages/Home.jsx` ("Explorar Atividades", "Ver Histórico") | Atalhos de navegação sem efeito |
 | P08 | Menu sem versão própria para celular | `src/components/Header.css` | Os botões quebram em duas linhas em telas pequenas (sem rolagem horizontal). Menu recolhível segue como sugestão SF01 |
 | P09 | Sem página para rotas inexistentes | `src/App.jsx` | Rota inválida mostra só o cabeçalho |
@@ -42,6 +42,8 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/components/Layout.jsx` | Não usado: o rodapé é renderizado direto no `src/App.jsx` |
 | `src/assets/curiosidades/galinha topete (1).svg`, `nave com galinha (1).svg`, `tentativa falha da verruga no dedo da galinha (1).svg`, `logo antiga.svg` | Não usados: as cores não correspondem ao protótipo. A página usa versões extraídas do próprio Figma (`galinha-topete-creme.svg`, `nave-creme.svg`, `galinha-astronauta-creme.svg`, `mascote-luneta-circulo.svg`). Podem ser removidos com aprovação |
 | `src/assets/curiosidades/` (nomes com espaços e "(1)") | Fora do padrão de nomes (kebab-case) e da pasta `vetores/`. Renomear só com aprovação |
+| Fotos das três atividades (Cinedebate, Observação, Visitas) | Vazias no protótipo; a página mostra o espaço cinza. Definir quais fotos usar (`src/data/atividades.js`) |
+| `src/assets/atividades/` (nomes `1786…_polarr.jpeg`) | Nomes fora do padrão; são as mesmas fotos da Galeria em versão editada. Renomear só com aprovação |
 | `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
 
 Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido criados de propósito para uso futuro.
