@@ -53,7 +53,6 @@ export default function Atividades() {
           <div className="atividades-topo__carrossel">
             <CarrosselFotos fotos={fotosCarrossel} rotulo="Registros das atividades do projeto" />
           </div>
-          <hr className="atividades-divisoria atividades-divisoria--topo" />
         </div>
 
         <h1 className="atividades-chamada">{chamada}</h1>

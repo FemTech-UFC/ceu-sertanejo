@@ -48,11 +48,6 @@
   background-color: var(--color-blue);
 }
 
-.atividades-divisoria--topo {
-  top: calc(728 * var(--u));
-  left: calc(81 * var(--u));
-}
-
 .atividades-divisoria--1 {
   top: calc(1652 * var(--u));
   left: calc(81 * var(--u));
@@ -277,10 +272,6 @@
   .atividades-bloco__botao,
   .atividades-bloco__circulo {
     position: static;
-  }
-
-  .atividades-divisoria--topo {
-    display: none;
   }
 
   .atividades-divisoria {
