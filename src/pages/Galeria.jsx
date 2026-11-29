@@ -43,8 +43,8 @@ export default function Galeria() {
             className="galeria-topo__ilustracao"
             src={galinhaELua}
             alt=""
-            width="515"
-            height="535"
+            width="470"
+            height="489"
           />
         </section>
 
