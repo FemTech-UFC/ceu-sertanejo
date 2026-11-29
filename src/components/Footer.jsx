@@ -42,7 +42,7 @@ export default function Footer() {
         </nav>
 
         {/* Coluna 3: contato */}
-        <div className="rodape__coluna rodape__contato">
+        <div id="contatos" className="rodape__coluna rodape__contato">
           <h2 className="rodape__titulo">Entre em Contato</h2>
           <ul className="rodape__lista-contato">
             <li className="rodape__contato-item rodape__contato-item--email">
