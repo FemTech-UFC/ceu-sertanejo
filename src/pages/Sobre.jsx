@@ -60,7 +60,6 @@ function Sobre() {
       {/* Relação com Quixadá */}
       <section className="sobre-quixada">
         <h2>Relação com Quixadá</h2>
-        <p className="sobre-section-subtitle">Um céu especial</p>
 
         <div className="quixada-content">
           <div className="quixada-image">
@@ -97,6 +96,15 @@ function Sobre() {
                 Democratizar o acesso à astronomia por meio de
                 experiências educativas, interativas e acessíveis,
                 promovendo o diálogo entre ciência e cultura local.
+              </p>
+            </article>
+
+            <article className="quixada-card">
+              <h3>Nosso propósito</h3>
+              <p>
+                A paisagem sertaneja e suas formações monolíticas
+                tornam Quixadá um cenário especial para aproximar
+                a população da observação do céu.
               </p>
             </article>
           </div>

@@ -127,11 +127,18 @@
 }
 
 .timeline-card p,
-.quixada-card p,
 .colaborador-card > p,
 .corpo-discente-card p {
   font-family: var(--font-text);
   font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.quixada-card p {
+  font-family: var(--font-text);
+  font-size: 15px;
   line-height: 1.4;
   color: var(--color-text-muted);
   margin: 0;
@@ -145,18 +152,12 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.sobre-quixada h2 { font-size: 23px; margin: 0 0 4px; }
-
-.sobre-quixada .sobre-section-subtitle {
-  font-size: 12px;
-  margin-bottom: var(--space-2);
-}
+.sobre-quixada h2 { font-size: 30px; margin: 0 0 20px; }
 
 .quixada-content {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: var(--space-4);
-}
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: var(--space-4);}
 
 .quixada-image {
   min-height: 250px;
@@ -180,7 +181,7 @@
   background: var(--color-surface);
 }
 
-.quixada-card h3 { font-size: 13px; margin: 0 0 4px; }
+.quixada-card h3 { font-size: 17px; margin: 0 0 15px;  }
 
 /* EQUIPE */
 
