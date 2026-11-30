@@ -53,7 +53,7 @@ Para registrar uma nova decisão, adicione uma entrada em "Decisões tomadas" co
 ### DT09: Montserrat e Public Sans via Google Fonts
 
 - **Origem:** etapa de identidade visual, aprovada pela equipe (opção A1).
-- **Decisão:** Montserrat (600, 700, 800) para títulos e chamadas e Public Sans (400, 500, 600) para textos, carregadas uma única vez por `<link>` no `index.html`, com `preconnect` e `display=swap`. Não foi instalada nenhuma dependência.
+- **Decisão:** Montserrat (500, 600, 700, 800; o 500 entrou com a Home) para títulos e chamadas e Public Sans (400, 500, 600) para textos, carregadas uma única vez por `<link>` no `index.html`, com `preconnect` e `display=swap`. Não foi instalada nenhuma dependência.
 - **Consequências:** cada visitante faz uma requisição aos servidores do Google. Se for preciso evitar isso (privacidade/LGPD), a alternativa é hospedar as fontes no próprio site (`@fontsource`), o que exige instalar dependências.
 
 ### DT10: Site sempre escuro
