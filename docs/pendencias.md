@@ -37,7 +37,7 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/components/Chatbot.jsx` e `Chatbot.css` | Vazios, finalidade não documentada |
 | `src/assets/galeria/fotos/detalhe-da-superficie-lunar.jpeg` | Não usada na Galeria (sobra uma foto para os 12 espaços do protótipo) |
 | `public/favicon.svg` | Ainda é o logotipo do Vite (depende do logotipo do projeto, DP09) |
-| `src/assets/galeria/vetores/GalinhaRodape.svg` | Não usado: o rodapé usa `src/assets/compartilhados/vetores/galinha-rodape.svg` (versão enviada para o rodapé, praticamente idêntica). Pode ser removido com aprovação |
+| `src/assets/galeria/vetores/GalinhaRodape.svg` e `src/assets/compartilhados/vetores/galinha-rodape.svg` | Não usados: o rodapé passou a usar `galinha-luneta-rodape.svg` (protótipo atualizado). Podem ser removidos com aprovação |
 | `src/components/Layout.jsx` | Não usado: o rodapé é renderizado direto no `src/App.jsx` |
 | `src/assets/curiosidades/galinha topete (1).svg`, `nave com galinha (1).svg`, `tentativa falha da verruga no dedo da galinha (1).svg`, `logo antiga.svg` | Não usados: as cores não correspondem ao protótipo. A página usa versões extraídas do próprio Figma (`galinha-topete-creme.svg`, `nave-creme.svg`, `galinha-astronauta-creme.svg`; o mascote do topo hoje é `galinha-e-saturno.svg`). Podem ser removidos com aprovação |
 | `src/assets/curiosidades/` (nomes com espaços e "(1)") | Fora do padrão de nomes (kebab-case) e da pasta `vetores/`. Renomear só com aprovação |

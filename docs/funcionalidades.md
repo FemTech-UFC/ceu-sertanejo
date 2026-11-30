@@ -51,8 +51,8 @@ Implementado a partir do protótipo do Figma (`docs/referencias/rodape-figma.svg
 - **Coluna 1:** logotipo (leva à Home), frase do projeto e "Universidade Federal do Ceará (UFC) / Campus Quixadá".
 - **Navegação:** Home, Atividades, Curiosidades, Sobre, Agendamento e Galeria. Os links levam a nova página ao topo.
 - **Entre em Contato:** e-mail e endereço, com os ícones do protótipo.
-- **Siga o Céu Sertanejo:** chamada e link para o Instagram (abre em nova aba).
-- **Faixa inferior:** linha divisória, a galinha com luneta apoiada na linha e os textos "Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá" e "Projeto de extensão da Universidade Federal do Ceará."
+- **Siga o Céu Sertanejo:** chamada e link para o Instagram (abre em nova aba), com o perfil em uma linha só.
+- **Faixa inferior:** linha divisória, a galinha com a luneta azul apoiada na linha (versão atualizada do protótipo, `galinha-luneta-rodape.svg`) e os textos "Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá" e "Projeto de extensão da Universidade Federal do Ceará."
 - **Responsividade:** fiel ao Figma a partir de 1100px, 2 colunas no tablet e 1 no celular.
 - O conteúdo fica em `src/data/rodape.js`. O e-mail e o perfil do Instagram vieram do protótipo e precisam ser confirmados (Q09).
 
