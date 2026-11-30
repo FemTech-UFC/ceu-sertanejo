@@ -1,112 +1,122 @@
+import Linhas from '../components/Linhas';
+import { capa, quemSomos, pilares, identidade, mascote, mapa, chamadaFinal } from '../data/home';
+import iconeBrilho from '../assets/home/icone-brilho.svg';
+import mascoteAstronauta from '../assets/home/mascote-astronauta.svg';
+import pontaBalao from '../assets/home/balao-ponta.svg';
+import imagemMapa from '../assets/home/mapa-quixada.png';
+import logoUfc from '../assets/home/logo-ufc.png';
+import logoCeu from '../assets/home/logo-ceu-sertanejo-creme.svg';
+import logoUfcVirtual from '../assets/home/logo-ufc-virtual.png';
 import './Home.css';
 
-export default function Inicio() {
+export default function Home() {
   return (
-    <div className="container-inicio">
-      
-      {/* Seção 1: Destaque Principal */}
-      <section className="secao-destaque">
-        <div className="conteudo-destaque">
-          <span className="slogan-destaque">Bem-vindo ao Céu Sertanejo</span>
-          <h1 className="titulo-destaque">Conectando tradição, ciência e inovação</h1>
-          <p className="home-descricao-destaque">
-            Explore as atividades, a história e os registros fotográficos do nosso projeto desenvolvido na Universidade Federal do Ceará.
+    <div className="pagina-home">
+      <div className="home-palco">
+        {/* Capa */}
+        <section className="home-capa">
+          {/* Espaço reservado para a arte exclusiva da capa, que será produzida pela equipe.
+              Mantido vazio de propósito, com a área livre do protótipo. */}
+          <div className="home-capa__arte" aria-hidden="true" />
+          <h1 className="home-capa__titulo"><Linhas linhas={capa.titulo} /></h1>
+          <p className="home-capa__texto"><Linhas linhas={capa.texto} /></p>
+          <p className="home-capa__boas-vindas">{capa.boasVindas}</p>
+        </section>
+
+        {/* Quem somos nós */}
+        <section className="home-quem-somos">
+          <h2 className="home-faixa__titulo">{quemSomos.titulo}</h2>
+          <p className="home-quem-somos__texto"><Linhas linhas={quemSomos.texto} /></p>
+        </section>
+
+        {/* Três pilares */}
+        <section className="home-pilares">
+          <h2 className="home-pilares__faixa home-faixa__titulo">{pilares.titulo}</h2>
+          <div className="home-pilares__cartoes">
+            {pilares.cartoes.map((cartao) => (
+              <article key={cartao.titulo.join(' ')} className="home-pilar">
+                <h3 className="home-pilar__titulo"><Linhas linhas={cartao.titulo} /></h3>
+                <p className="home-pilar__texto"><Linhas linhas={cartao.texto} /></p>
+                <span className={`home-pilar__icone home-pilar__icone--${cartao.circulo}`} aria-hidden="true">
+                  <img src={cartao.icone} alt="" width="90" height="90" />
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Identidade e valores */}
+        <section className="home-identidade">
+          <h2 className="home-identidade__faixa home-faixa__titulo">{identidade.titulo}</h2>
+          <div className="home-identidade__colunas">
+            {identidade.colunas.map((coluna, i) => (
+              <p key={i} className="home-identidade__coluna"><Linhas linhas={coluna} /></p>
+            ))}
+          </div>
+        </section>
+
+        {/* Mascote */}
+        <section className="home-mascote">
+          <p className="home-mascote__etiqueta">
+            <img src={iconeBrilho} alt="" width="17" height="17" />
+            {mascote.etiqueta}
           </p>
-          <div className="botoes-destaque">
-            <button className="botao-principal">Explorar Atividades</button>
+          <h2 className="home-mascote__titulo">
+            <Linhas linhas={mascote.titulo} />
+            <span className="home-mascote__titulo-destaque">{mascote.tituloDestaque}</span>
+          </h2>
+          <p className="home-mascote__texto"><Linhas linhas={mascote.texto} /></p>
+          <div className="home-mascote__ilustracao">
+            <p className="home-mascote__fala">
+              <Linhas linhas={mascote.fala} />
+              <img className="home-mascote__fala-ponta" src={pontaBalao} alt="" />
+            </p>
+            <img className="home-mascote__imagem" src={mascoteAstronauta} alt="Mascote do Céu Sertanejo vestida de astronauta" />
           </div>
-        </div>
-      </section>
+          <div className="home-mascote__cartoes">
+            {mascote.cartoes.map((cartao) => (
+              <article key={cartao.titulo} className="home-mascote-cartao">
+                <span className="home-mascote-cartao__icone" aria-hidden="true">
+                  <img src={cartao.icone} alt="" />
+                </span>
+                <h3 className="home-mascote-cartao__titulo">{cartao.titulo}</h3>
+                <p className="home-mascote-cartao__texto"><Linhas linhas={cartao.texto} /></p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      {/* Seção 2: Destaque Secundário (Layout Invertido) */}
-      <section className="secao-recurso invertido">
-        <div className="conteudo-recurso">
-          <span className="slogan-carrossel">Nossa Trajetória</span>
-          <h2 className="titulo-recurso">Tradição e Ciência em Movimento</h2>
-          <p className="descricao-recurso">
-            Valorizamos a rica cultura do sertão unida ao rigor científico e tecnológico, promovendo aprendizado e engajamento para toda a comunidade acadêmica.
+        {/* Mapa */}
+        <section className="home-mapa">
+          <h2 className="home-mapa__faixa">{mapa.titulo}</h2>
+          <p className="home-mapa__texto"><Linhas linhas={mapa.texto} /></p>
+          <img className="home-mapa__imagem" src={imagemMapa} alt={mapa.textoAlternativo} loading="lazy" />
+        </section>
+
+        {/* Chamada final, nuvens e instituições */}
+        <section className="home-final">
+          <p className="home-final__chamada">
+            {chamadaFinal.pergunta}
+            <br />
+            <span className="home-final__perfil">{chamadaFinal.perfil}</span>
           </p>
-          <div className="botoes-destaque">
-            <button className="botao-principal">Ver Histórico</button>
-          </div>
-        </div>
-        <div className="visual-recurso">
-          <div className="caixa-maquete">Espaço para Carrossel / Imagem</div>
-        </div>
-      </section>
-
-      {/* Seção 3: Grade de Recursos / Pilares */}
-      <section className="secao-grade">
-        <div className="grade-cartoes">
-          <div className="item-cartao">
-            <div className="icone-cartao">🌌</div>
-            <h3 className="titulo-cartao">Tradição</h3>
-            <p className="descricao-cartao">Resgate e valorização das raízes culturais e saberes populares tradicionais do sertão cearense.</p>
-          </div>
-          <div className="item-cartao">
-            <div className="icone-cartao">🔬</div>
-            <h3 className="titulo-cartao">Ciência</h3>
-            <p className="descricao-cartao">Pesquisa científica de ponta desenvolvida no âmbito da Universidade Federal do Ceará.</p>
-          </div>
-          <div className="item-cartao">
-            <div className="icone-cartao">💡</div>
-            <h3 className="titulo-cartao">Inovação</h3>
-            <p className="descricao-cartao">Aplicação de novas metodologias e tecnologias para aproximar a ciência da comunidade.</p>
-          </div>
-          <div className="item-cartao">
-            <div className="icone-cartao">🤝</div>
-            <h3 className="titulo-cartao">Extensão</h3>
-            <p className="descricao-cartao">Conexão direta entre a academia e a sociedade através de atividades abertas e colaborativas.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Seção 4: Depoimentos / Relatos */}
-      <section className="secao-depoimentos">
-        <div className="grade-depoimentos">
-          
-          <div className="cartao-depoimento">
-            <p className="texto-depoimento">
-              "Participar do projeto me permitiu enxergar a ciência através das lentes da nossa própria cultura. É uma experiência transformadora."
-            </p>
-            <div className="autor-depoimento">
-              <div className="avatar-autor"></div>
-              <div className="info-autor">
-                <h4>Ana Beatriz</h4>
-                <span>Estudante de Pesquisa - UFC</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="cartao-depoimento">
-            <p className="texto-depoimento">
-              "O Céu Sertanejo faz um trabalho incrível ao traduzir conceitos complexos em algo acessível e fascinante para todas as idades."
-            </p>
-            <div className="autor-depoimento">
-              <div className="avatar-autor"></div>
-              <div className="info-autor">
-                <h4>Prof. Carlos Silva</h4>
-                <span>Coordenador do Projeto</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="cartao-depoimento">
-            <p className="texto-depoimento">
-              "Ver a integração entre as tradições locais e a inovação tecnológica dentro da universidade traz um orgulho imenso para nós."
-            </p>
-            <div className="autor-depoimento">
-              <div className="avatar-autor"></div>
-              <div className="info-autor">
-                <h4>Mariana Souza</h4>
-                <span>Colaboradora de Extensão</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
+          <svg className="home-final__nuvens" viewBox="0 4783 1440 316" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <ellipse cx="1275.82" cy="5021.55" rx="268.041" ry="236.653" fill="var(--color-blue)" />
+            <ellipse cx="884.199" cy="5106.79" rx="268.041" ry="236.653" fill="var(--color-blue)" />
+            <ellipse cx="863.312" cy="5122.22" rx="268.041" ry="236.653" fill="var(--color-surface)" />
+            <ellipse cx="1241.01" cy="5060.52" rx="268.041" ry="236.653" fill="var(--color-surface)" />
+            <ellipse cx="550.888" cy="5045.9" rx="268.041" ry="236.653" fill="var(--color-blue)" />
+            <ellipse cx="570.034" cy="5073.51" rx="268.041" ry="236.653" fill="var(--color-surface)" />
+            <ellipse cx="212.041" cy="5044.05" rx="268.041" ry="236.653" fill="var(--color-blue)" />
+            <ellipse cx="239.334" cy="5083.25" rx="268.041" ry="236.653" fill="var(--color-surface)" />
+          </svg>
+          <ul className="home-final__logos" aria-label="Realização">
+            <li className="home-final__logo home-final__logo--ufc"><img src={logoUfc} alt="Universidade Federal do Ceará – Campus Quixadá" /></li>
+            <li className="home-final__logo home-final__logo--ceu"><img src={logoCeu} alt="Céu Sertanejo" /></li>
+            <li className="home-final__logo home-final__logo--virtual"><img src={logoUfcVirtual} alt="Instituto UFC Virtual" /></li>
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }
