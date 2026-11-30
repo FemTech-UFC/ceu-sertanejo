@@ -55,8 +55,16 @@
 }
 
 .hero-planet {
+  position: relative;
   width: 400px;
   flex-shrink: 0;
+}
+
+/* Estrelas e pontinhos de luz em volta de Saturno (decorativos) */
+.hero-planet__decoracao img {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
 }
 
 .hero-planet img {

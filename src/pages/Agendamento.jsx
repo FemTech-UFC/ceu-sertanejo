@@ -3,6 +3,27 @@ import { useState, useEffect } from "react";
 import "./Agendamento.css";
 
 import saturno from "../assets/images/saturno.svg";
+import estrela from "../assets/agendamento/vetores/estrela-quatro-pontas.svg";
+import pontinhoDeLuz from "../assets/agendamento/vetores/pontinho-de-luz.svg";
+
+// Estrelas e pontinhos de luz decorativos em volta de Saturno.
+// Posições e larguras em % da área do planeta, para acompanhar o tamanho dele.
+const decoracaoCeu = [
+  { src: estrela, x: -6, y: 10, largura: 6 },
+  { src: estrela, x: -4, y: 66, largura: 4.5 },
+  { src: estrela, x: 10, y: 0, largura: 3.5 },
+  { src: estrela, x: 88, y: 80, largura: 5 },
+  { src: estrela, x: 98, y: 14, largura: 3.5 },
+  { src: estrela, x: 46, y: 90, largura: 3.2 },
+  { src: pontinhoDeLuz, x: 2, y: 30, largura: 4.5 },
+  { src: pontinhoDeLuz, x: -8, y: 46, largura: 3.6 },
+  { src: pontinhoDeLuz, x: 22, y: 80, largura: 4.2 },
+  { src: pontinhoDeLuz, x: 64, y: -4, largura: 4 },
+  { src: pontinhoDeLuz, x: 94, y: 60, largura: 4.5 },
+  { src: pontinhoDeLuz, x: 6, y: 92, largura: 3.6 },
+  { src: pontinhoDeLuz, x: 76, y: 98, largura: 4 },
+  { src: pontinhoDeLuz, x: 102, y: 40, largura: 3.4 },
+];
 import mascote from "../assets/images/mascoteAgendamento.svg";
 
 import { ClipboardList, MessageCircle, Sparkles, ArrowRight,CheckCircle2,} from "lucide-react";
@@ -109,6 +130,16 @@ const handleSubmit = async (e) => {
 
         <div className="hero-planet">
           <img src={saturno} alt="Ilustração do planeta Saturno" />
+          <span className="hero-planet__decoracao" aria-hidden="true">
+            {decoracaoCeu.map((item, i) => (
+              <img
+                key={i}
+                src={item.src}
+                alt=""
+                style={{ left: `${item.x}%`, top: `${item.y}%`, width: `${item.largura}%` }}
+              />
+            ))}
+          </span>
         </div>
 
       </section>
