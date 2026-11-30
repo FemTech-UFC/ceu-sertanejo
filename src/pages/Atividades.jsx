@@ -34,7 +34,7 @@ function Texto({ linhas, className }) {
 function Foto({ foto, className }) {
   return (
     <div className={`atividades-foto ${className}`}>
-      {foto && <img src={foto.src} alt={foto.alt} loading="lazy" />}
+      {foto && <img src={foto.src} alt={foto.alt} loading="lazy" style={{ objectPosition: foto.posicao }} />}
     </div>
   );
 }

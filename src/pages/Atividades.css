@@ -28,7 +28,7 @@
   left: 0;
   width: calc(1440 * var(--u));
   height: calc(770 * var(--u));
-  color: var(--color-text);
+  color: var(--color-blue);
 }
 
 .atividades-topo__carrossel {
