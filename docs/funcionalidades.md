@@ -9,10 +9,10 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 | Funcionalidade | Estado | Arquivos |
 |---|---|---|
 | Navegação entre páginas | ✅ | `src/App.jsx`, `src/components/Header.jsx` |
-| Página inicial | 🟡 | `src/pages/Home.jsx`, `src/pages/Home.css` |
+| Página inicial | ✅ | `src/pages/Home.jsx`, `src/pages/Home.css`, `src/data/home.js` (espaço da arte da capa reservado; alguns textos a confirmar) |
 | Rodapé | ✅ | `src/components/Footer.jsx`, `src/data/rodape.js` (contatos a confirmar) |
 | Sobre | 🟡 | `src/pages/Sobre.jsx` (layout com conteúdo provisório) |
-| Atividades promovidas | ✅ | `src/pages/Atividades.jsx`, `src/data/atividades.js`, `src/components/atividades/` (fotos das atividades a definir) |
+| Atividades promovidas | ✅ | `src/pages/Atividades.jsx`, `src/data/atividades.js`, `src/components/atividades/`  |
 | Galeria de registros | ✅ | `src/pages/Galeria.jsx`, `src/data/galeria.js`, `src/components/galeria/` |
 | Agendamento de visitas | 🟡 | `src/pages/Agendamento.jsx` (interface pronta; os dados ainda não são enviados) |
 | Curiosidades | ✅ | `src/pages/Curiosidades.jsx`, `src/data/curiosidades.js`, `src/components/curiosidades/` |
@@ -29,19 +29,20 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 - O cabeçalho não tem versão adaptada para celular e não indica qual página está ativa.
 - Uma rota inexistente não mostra página de erro: aparece só o cabeçalho.
 
-### 🟡 Página inicial
+### ✅ Página inicial
 
-`src/pages/Home.jsx` tem quatro seções:
+Implementada a partir do protótipo do Figma (`docs/referencias/home-figma.svg`), substituindo a versão provisória. O conteúdo fica em `src/data/home.js` e as imagens em `src/assets/home/`.
 
-1. **Destaque (hero):** chamada, título, descrição e botão "Explorar Atividades".
-2. **Nossa Trajetória:** texto, botão "Ver Histórico" e um quadro reservado com o texto "Espaço para Carrossel / Imagem".
-3. **Pilares:** quatro cards (Tradição, Ciência, Inovação, Extensão) com ícones em emoji.
-4. **Depoimentos:** três depoimentos com nome e função.
+1. **Capa:** título "Conectando tradição, ciência e educação", texto de apresentação e boas-vindas. À esquerda fica o **espaço reservado para a arte exclusiva da capa** (`.home-capa__arte`, 552 × 474 no quadro de 1440px), vazio de propósito até a arte ser entregue.
+2. **Quem somos nós?:** faixa roxa com a apresentação do projeto.
+3. **Nosso objetivo em três pilares principais:** três cartões azuis (Observação, Divulgação e Ensino da Astronomia) com ícones em círculos.
+4. **Identidade & valores:** três colunas separadas por linhas verticais.
+5. **Nossa mascote:** etiqueta, título, texto, balão de fala, ilustração da mascote e três cartões.
+6. **Mapa:** faixa "MAPA", texto e imagem estática do mapa de Quixadá (captura do Google My Maps do protótipo).
+7. **Fechamento:** "Mas, e aí? Você já observou o céu hoje?", perfil do Instagram, nuvens e logotipos (UFC, Céu Sertanejo, Instituto UFC Virtual).
 
-O que falta:
-- Os botões são `<button>` sem ação e não levam a nenhuma página.
-- Não há imagem de destaque real (`src/assets/hero.png` existe, mas não é usado).
-- Os textos e depoimentos precisam ser confirmados (veja [requisitos.md](requisitos.md), Q10).
+- **Responsividade:** fiel ao Figma a partir de 1100px; uma coluna no tablet e no celular, com o espaço da arte mantido na proporção do protótipo.
+- Textos a confirmar estão em [pendencias.md](pendencias.md).
 
 ### ✅ Rodapé
 
@@ -50,8 +51,8 @@ Implementado a partir do protótipo do Figma (`docs/referencias/rodape-figma.svg
 - **Coluna 1:** logotipo (leva à Home), frase do projeto e "Universidade Federal do Ceará (UFC) / Campus Quixadá".
 - **Navegação:** Home, Atividades, Curiosidades, Sobre, Agendamento e Galeria. Os links levam a nova página ao topo.
 - **Entre em Contato:** e-mail e endereço, com os ícones do protótipo.
-- **Siga o Céu Sertanejo:** chamada e link para o Instagram (abre em nova aba).
-- **Faixa inferior:** linha divisória, a galinha com luneta apoiada na linha e os textos "Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá" e "Projeto de extensão da Universidade Federal do Ceará."
+- **Siga o Céu Sertanejo:** chamada e link para o Instagram (abre em nova aba), com o perfil em uma linha só.
+- **Faixa inferior:** linha divisória, a galinha com a luneta azul apoiada na linha (versão atualizada do protótipo, `galinha-luneta-rodape.svg`) e os textos "Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá" e "Projeto de extensão da Universidade Federal do Ceará."
 - **Responsividade:** fiel ao Figma a partir de 1100px, 2 colunas no tablet e 1 no celular.
 - O conteúdo fica em `src/data/rodape.js`. O e-mail e o perfil do Instagram vieram do protótipo e precisam ser confirmados (Q09).
 
@@ -75,6 +76,7 @@ Desenvolvida por outra integrante da equipe (PR #5):
 - Ao enviar, o formulário valida os campos obrigatórios, limpa os campos e mostra a mensagem "Enviado com sucesso!" por 5 segundos.
 - **Os dados não são enviados nem guardados em lugar nenhum**: não há backend (DP01). A mensagem de sucesso é só visual por enquanto.
 - Usa ícones da biblioteca `lucide-react` (DT15) e as imagens de `src/assets/images/`.
+- Estrelas de quatro pontas e pontinhos de luz decorativos em volta de Saturno (`src/assets/agendamento/vetores/`), adicionados a pedido da equipe; são só decoração (`aria-hidden`) e não cobrem o texto em nenhuma largura.
 
 ### ✅ Curiosidades
 
@@ -93,7 +95,8 @@ Implementada a partir do protótipo do Figma (`docs/referencias/atividades-figma
 
 - **Carrossel de fotos** (`src/components/atividades/CarrosselFotos.jsx`) sobre a forma creme do protótipo, com as 7 fotos de `src/assets/atividades/`. Setas nos dois lados: a direita desliza para a esquerda e a esquerda para a direita, com transição suave e navegação infinita (da última foto volta à primeira no mesmo sentido). Também funciona com gesto de deslizar no celular e com as setas do teclado, e anuncia "Foto X de 7" para leitores de tela.
 - **Cinedebate, Observação astronômica guiada e Visitas nas escolas:** título, textos com as quebras de linha do protótipo, círculo roxo do Cinedebate e botões "AGENDAMENTO" (levam a `/agendamento`).
-- **Fotos das atividades:** no protótipo os três espaços estão vazios (cinza) e assim foram mantidos; para preencher, informe `foto` em `src/data/atividades.js`.
+- **Fotos das atividades:** `cinedebate.jpg`, `observacao.jpg` e `visitacao-escola.jpg`, enviadas pela equipe, usadas em versões reduzidas para a web (`*-web.jpg`, mesma pasta). O enquadramento de cada foto é ajustado por `posicao` em `src/data/atividades.js`.
+- **Fundo do carrossel:** a forma atrás do carrossel usa o azul `#32649C` (`--color-blue`), a pedido da equipe (no protótipo é creme).
 - **Responsividade:** fiel ao Figma a partir de 1100px; uma coluna no tablet e no celular.
 
 ### 🟡 Sobre

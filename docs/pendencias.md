@@ -23,7 +23,6 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | ID | Problema | Onde | Efeito |
 |---|---|---|---|
 | P02 | `npm run lint` falha com 2 erros | `src/App.jsx` (import de `React` sem uso) e `src/components/Header.jsx` (linha 21: `setState` chamado direto dentro de um `useEffect`, regra `react-hooks`) | O lint não passa |
-| P06 | Os botões da Home não fazem nada | `src/pages/Home.jsx` ("Explorar Atividades", "Ver Histórico") | Atalhos de navegação sem efeito |
 | P08 | Menu sem versão própria para celular | `src/components/Header.css` | Os botões quebram em duas linhas em telas pequenas (sem rolagem horizontal). Menu recolhível segue como sugestão SF01 |
 | P09 | Sem página para rotas inexistentes | `src/App.jsx` | Rota inválida mostra só o cabeçalho |
 | P11 | Fotos da Galeria sem versões reduzidas | `src/assets/galeria/fotos/` | Cerca de 3 MB no total; mitigado com `loading="lazy"` |
@@ -38,11 +37,13 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/components/Chatbot.jsx` e `Chatbot.css` | Vazios, finalidade não documentada |
 | `src/assets/galeria/fotos/detalhe-da-superficie-lunar.jpeg` | Não usada na Galeria (sobra uma foto para os 12 espaços do protótipo) |
 | `public/favicon.svg` | Ainda é o logotipo do Vite (depende do logotipo do projeto, DP09) |
-| `src/assets/galeria/vetores/GalinhaRodape.svg` | Não usado: o rodapé usa `src/assets/compartilhados/vetores/galinha-rodape.svg` (versão enviada para o rodapé, praticamente idêntica). Pode ser removido com aprovação |
+| `src/assets/galeria/vetores/GalinhaRodape.svg` e `src/assets/compartilhados/vetores/galinha-rodape.svg` | Não usados: o rodapé passou a usar `galinha-luneta-rodape.svg` (protótipo atualizado). Podem ser removidos com aprovação |
 | `src/components/Layout.jsx` | Não usado: o rodapé é renderizado direto no `src/App.jsx` |
 | `src/assets/curiosidades/galinha topete (1).svg`, `nave com galinha (1).svg`, `tentativa falha da verruga no dedo da galinha (1).svg`, `logo antiga.svg` | Não usados: as cores não correspondem ao protótipo. A página usa versões extraídas do próprio Figma (`galinha-topete-creme.svg`, `nave-creme.svg`, `galinha-astronauta-creme.svg`; o mascote do topo hoje é `galinha-e-saturno.svg`). Podem ser removidos com aprovação |
 | `src/assets/curiosidades/` (nomes com espaços e "(1)") | Fora do padrão de nomes (kebab-case) e da pasta `vetores/`. Renomear só com aprovação |
-| Fotos das três atividades (Cinedebate, Observação, Visitas) | Vazias no protótipo; a página mostra o espaço cinza. Definir quais fotos usar (`src/data/atividades.js`) |
+| `src/assets/atividades/cinedebate.jpg`, `observacao.jpg`, `visitacao-escola.jpg` | Originais (cerca de 13 MB juntos) não usados: a página usa as versões `*-web.jpg`. Podem ser removidos com aprovação |
+| Espaço da arte da capa da Home | Vazio de propósito (`.home-capa__arte`), aguardando a arte exclusiva |
+| Mapa da Home | Imagem estática (captura do protótipo). Um mapa interativo incorporado é sugestão a aprovar |
 | `src/assets/atividades/` (nomes `1786…_polarr.jpeg`) | Nomes fora do padrão; são as mesmas fotos da Galeria em versão editada. Renomear só com aprovação |
 | `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
 
@@ -65,8 +66,10 @@ Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido 
 | Instagram `@ceusertanejo.ufcquixada` | `src/data/rodape.js` | A confirmar se o perfil existe |
 | E-mail da Curiosidades: o protótipo mostra `@ceusertanejo.ufcquixada@gmail.com` (com "@" no início) | `src/data/curiosidades.js` | A confirmar. O link usa `ceusertanejo.ufcquixada@gmail.com`; o texto exibido segue o protótipo |
 | Botão "Compartilhe sua saber pelo e-mail…" | `src/data/curiosidades.js` | Texto do protótipo; provavelmente "seu saber". A confirmar |
-| Depoimentos (Ana Beatriz, Prof. Carlos Silva, Mariana Souza) | `src/pages/Home.jsx` | A confirmar se são reais |
-| Textos da Home (título, pilares, descrições) | `src/pages/Home.jsx` | A confirmar |
+| Texto da seção "Nossa mascote" (Lorem ipsum no protótipo) | `src/data/home.js` (`mascote.texto`) | A definir |
+| Perfil `@ceu.sertanejo` no fechamento da Home (o rodapé usa `@ceusertanejo.ufcquixada`) | `src/data/home.js` | A confirmar qual é o correto |
+| "observação astrônomica" (acento do protótipo) no texto do mapa | `src/data/home.js` | Mantido como no protótipo; provavelmente "astronômica". A confirmar |
+| Demais textos da Home | `src/data/home.js` | Seguem o protótipo; a confirmar |
 | Paleta oficial recebida (12 cores: `#000217`, `#081A5C`, `#181B38`, `#32649C`, `#36377E`, `#3E3271`, `#583271`, `#946033`, `#DA7F2E`, `#FFC54A`, `#F9E2A9`, `#FCF3E3`) | Imagem enviada pela equipe | Diferente dos tokens atuais e das cores do Figma. Migrar os tokens globais é uma decisão a aprovar (DP11) |
 | `#323481` e `#80388C` (molduras da Galeria) | Protótipo da Galeria | Não estão na paleta oficial (as mais próximas são `#36377E` e `#583271`). A confirmar |
 | Fonte de textos: Open Sans (oficial) | Galeria usa `--font-text`; demais páginas ainda usam Public Sans | Trocar em todo o site é uma decisão a aprovar (DP12) |

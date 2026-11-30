@@ -32,7 +32,6 @@ Não depende de decisões de negócio, apenas de aprovação.
 - [x] Aplicar a tipografia (Montserrat e Public Sans)
 - [x] Resolver o conflito de variáveis entre `index.css` e `Home.css`
 - [x] Ajustar `index.html` (`lang="pt-BR"` e título do site)
-- [ ] Fazer os botões da página inicial levarem às páginas certas
 - [ ] Menu recolhível para celular (sugestão SF01). Hoje os botões quebram linha sem rolagem horizontal
 
 ## Etapa 3: Páginas de conteúdo ⬜
@@ -43,7 +42,8 @@ Depende do recebimento dos textos e das fotos.
 - [x] Atividades promovidas (RF05), conforme o protótipo do Figma
 - [x] Galeria de registros (RF06), conforme o protótipo do Figma
 - [x] Curiosidades (RF08), conforme o protótipo do Figma
-- [ ] Página inicial com imagem de destaque e conteúdo confirmado (RF01)
+- [x] Página inicial (RF01), conforme o protótipo do Figma
+- [ ] Arte da capa da Home e textos da Home confirmados
 - [ ] Rodapé com contatos oficiais confirmados (RF03; o layout já está pronto)
 
 ## Etapa 4: Definição da arquitetura de dados ⬜

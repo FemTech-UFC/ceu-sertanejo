@@ -11,6 +11,10 @@ import foto4 from '../assets/atividades/17964362157168351_polarr.jpeg';
 import foto5 from '../assets/atividades/17978415947934673_polarr.jpeg';
 import foto6 from '../assets/atividades/18011968175949015_polarr.jpeg';
 import foto7 from '../assets/atividades/18034077461836317_polarr.jpeg';
+// Fotos das atividades: versões otimizadas para a web (os originais continuam na mesma pasta).
+import fotoCinedebate from '../assets/atividades/cinedebate-web.jpg';
+import fotoObservacao from '../assets/atividades/observacao-web.jpg';
+import fotoVisitas from '../assets/atividades/visitacao-escola-web.jpg';
 
 // Fotos do carrossel do topo, na ordem em que aparecem.
 export const fotosCarrossel = [
@@ -25,11 +29,10 @@ export const fotosCarrossel = [
 
 export const chamada = 'Vou te apresentar o que a gente faz na prática!';
 
-// "foto": no protótipo, os espaços das fotos das atividades estão vazios (cinza).
-// Para usar uma foto, importe-a acima e informe { src, alt }.
+// "foto": { src, alt, posicao }. "posicao" ajusta o corte da foto (object-position).
 export const cinedebate = {
   titulo: 'CINEDEBATE',
-  foto: null,
+  foto: { src: fotoCinedebate, alt: 'Claquete de cinema em destaque.', posicao: '35% 50%' },
   linhas: [
     { texto: 'Um dos melhores momentos do nosso projeto!' },
     { texto: 'O Cinedebate é a junção de dois saberes, o cinema e a conversação.' },
@@ -51,7 +54,7 @@ export const cinedebate = {
 
 export const observacao = {
   titulo: 'OBSERVAÇÃO ASTRONÔMICA GUIADA',
-  foto: null,
+  foto: { src: fotoObservacao, alt: 'Telescópio montado ao ar livre, com a Lua ao fundo.', posicao: '50% 55%' },
   linhas: [
     { texto: 'A prática é real, a gente olha pro céu, e te convida a olhar junto!' },
     { texto: '' },
@@ -67,7 +70,7 @@ export const observacao = {
 
 export const visitas = {
   titulo: 'VISITAS NAS ESCOLAS',
-  foto: null,
+  foto: { src: fotoVisitas, alt: 'Sala de aula com carteiras escolares.', posicao: '50% 50%' },
   linhas: [
     { texto: 'O aspecto socioeducativo é um dos nossos fundamentos, pensando' },
     { texto: 'nisso nós realizamos visitas nas escolas' },

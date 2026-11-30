@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/compartilhados/vetores/logo-ceu-sertanejo.svg';
 import iconeInstagram from '../assets/compartilhados/vetores/instagram.svg';
-import galinha from '../assets/compartilhados/vetores/galinha-rodape.svg';
+import galinha from '../assets/compartilhados/vetores/galinha-luneta-rodape.svg';
 import { linksNavegacao, contato, instagram } from '../data/rodape';
 import './Footer.css';
 
@@ -115,7 +115,7 @@ export default function Footer() {
 
         {/* Linha divisória, mascote e faixa inferior */}
         <div className="rodape__base">
-          <img className="rodape__galinha" src={galinha} alt="" width="103" height="99" />
+          <img className="rodape__galinha" src={galinha} alt="" width="143" height="92" />
           <p className="rodape__assinatura">Céu Sertanejo - Desvendando o cosmos e a cultura de Quixadá</p>
           <p className="rodape__extensao">
             Projeto de extensão da
