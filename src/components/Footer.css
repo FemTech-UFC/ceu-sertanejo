@@ -19,7 +19,7 @@
   position: relative;
   display: grid;
   grid-template-columns: calc(469 * var(--u)) calc(250 * var(--u)) calc(322 * var(--u)) calc(238 * var(--u));
-  grid-template-rows: calc(363 * var(--u)) auto;
+  grid-template-rows: minmax(calc(270 * var(--u)), auto) auto;
   width: calc(1440 * var(--u));
   min-height: calc(456 * var(--u));
   margin: 0 auto;
@@ -330,4 +330,36 @@
   .rodape__galinha {
     width: 108px;
   }
+}
+
+/* A mascote ocupa uma linha própria, em vez de sobrepor o Instagram. */
+.rodape__base {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 24px;
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.rodape__galinha {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: block;
+  margin-bottom: -4px;
+}
+.rodape__base::before {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid var(--color-blue);
+}
+.rodape__assinatura, .rodape__extensao { grid-row: 3; margin-top: 0; }
+.rodape__coluna { min-width: 0; }
+.rodape__instagram { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.rodape__contato-item { overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .rodape__base { grid-template-columns: minmax(0, 1fr); }
+  .rodape__assinatura, .rodape__extensao { grid-row: auto; }
 }

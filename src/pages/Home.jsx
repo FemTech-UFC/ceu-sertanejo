@@ -3,7 +3,6 @@ import { capa, quemSomos, pilares, identidade, mascote, mapa, chamadaFinal } fro
 import iconeBrilho from '../assets/home/icone-brilho.svg';
 import mascoteAstronauta from '../assets/home/mascote-astronauta.svg';
 import pontaBalao from '../assets/home/balao-ponta.svg';
-import imagemMapa from '../assets/home/mapa-quixada.png';
 import logoUfc from '../assets/home/logo-ufc.png';
 import logoCeu from '../assets/home/logo-ceu-sertanejo-creme.svg';
 import logoUfcVirtual from '../assets/home/logo-ufc-virtual.png';
@@ -15,14 +14,14 @@ export default function Home() {
       <div className="home-palco">
         {/* Capa */}
         <section className="home-capa">
-          {/* Espaço reservado para a arte exclusiva da capa, que será produzida pela equipe.
-              Mantido vazio de propósito, com a área livre do protótipo. */}
+          {/* Arte de fundo da capa */}
           <div className="home-capa__arte" aria-hidden="true" />
           <h1 className="home-capa__titulo"><Linhas linhas={capa.titulo} /></h1>
           <p className="home-capa__texto"><Linhas linhas={capa.texto} /></p>
           <p className="home-capa__boas-vindas">{capa.boasVindas}</p>
         </section>
 
+        <div className="home-conteudo">
         {/* Quem somos nós */}
         <section className="home-quem-somos">
           <h2 className="home-faixa__titulo">{quemSomos.titulo}</h2>
@@ -90,7 +89,17 @@ export default function Home() {
         <section className="home-mapa">
           <h2 className="home-mapa__faixa">{mapa.titulo}</h2>
           <p className="home-mapa__texto"><Linhas linhas={mapa.texto} /></p>
-          <img className="home-mapa__imagem" src={imagemMapa} alt={mapa.textoAlternativo} loading="lazy" />
+          <iframe
+            className="home-mapa__imagem"
+            title="Localização da UFC Campus Quixadá no Google Maps"
+            src="https://maps.google.com/maps?q=-4.9792321,-39.0565708&z=16&output=embed"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <a className="home-mapa__link" href="https://maps.app.goo.gl/ZvznrwZNSzHsW7D37" target="_blank" rel="noopener noreferrer">
+            Abrir no Google Maps
+          </a>
         </section>
 
         {/* Chamada final, nuvens e instituições */}
@@ -116,6 +125,7 @@ export default function Home() {
             <li className="home-final__logo home-final__logo--virtual"><img src={logoUfcVirtual} alt="Instituto UFC Virtual" /></li>
           </ul>
         </section>
+        </div>
       </div>
     </div>
   );

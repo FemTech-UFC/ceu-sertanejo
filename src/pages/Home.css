@@ -2,12 +2,13 @@
    Referência: docs/referencias/home-figma.svg (quadro de 1440px).
 
    Desktop (a partir de 1100px): os blocos ficam nas posições do Figma, escritas como
-   "N * var(--u)", com --u = 1px a 1440px ou mais (mesmo recurso das outras páginas).
+   "N * var(--u)", com --u proporcional à largura disponível.
    Abaixo de 1100px o conteúdo passa a fluir em uma coluna. */
 
 .pagina-home {
   container-type: inline-size;
-  --u: min(1px, calc(100cqw / 1440));
+  --u: calc(100cqw / 1440);
+  width: 100%;
   background-color: var(--color-bg);
   color: var(--color-text);
   overflow-x: clip;
@@ -16,7 +17,7 @@
 .home-palco {
   position: relative;
   width: calc(1440 * var(--u));
-  height: calc(4957 * var(--u));
+  height: calc(5217 * var(--u));
   margin: 0 auto;
 }
 
@@ -39,18 +40,29 @@
 
 /* ---------- Capa ---------- */
 
-/* Espaço reservado para a arte da capa (vazio por enquanto) */
+/* A arte cobre a largura da capa, sem deformar a ilustração. */
+.home-capa {
+  position: relative;
+  height: calc(810 * var(--u));
+}
+
 .home-capa__arte {
   position: absolute;
-  top: calc(40 * var(--u));
-  left: calc(48 * var(--u));
-  width: calc(552 * var(--u));
-  height: calc(474 * var(--u));
+  inset: 0;
+  background: url('../assets/home/arte-capa.svg') center top / 100% auto no-repeat;
+}
+
+.home-conteudo {
+  position: absolute;
+  top: calc(260 * var(--u));
+  left: 0;
+  width: 100%;
+  height: calc(4957 * var(--u));
 }
 
 .home-capa__titulo {
   position: absolute;
-  top: calc(96 * var(--u));
+  top: calc(390 * var(--u));
   right: calc(62 * var(--u));
   text-align: right;
   font-family: var(--font-heading);
@@ -73,12 +85,12 @@
 }
 
 .home-capa__texto {
-  top: calc(302 * var(--u));
+  top: calc(558 * var(--u));
   font-weight: 500;
 }
 
 .home-capa__boas-vindas {
-  top: calc(421 * var(--u));
+  top: calc(680 * var(--u));
   font-weight: 800;
 }
 
@@ -410,8 +422,17 @@
   left: calc(123 * var(--u));
   width: calc(1245 * var(--u));
   height: calc(731 * var(--u));
-  object-fit: cover;
+  border: 0;
   border-radius: calc(50 * var(--u));
+}
+
+.home-mapa__link {
+  position: absolute;
+  top: calc(4425 * var(--u));
+  right: calc(72 * var(--u));
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 /* ---------- Chamada final, nuvens e instituições ---------- */
@@ -815,4 +836,49 @@
   .home-final__logo--ufc { width: 104px; }
   .home-final__logo--ceu { width: 132px; }
   .home-final__logo--virtual { width: 84px; }
+}
+
+/* Ajustes de capa e mapa para tablet e celular */
+@media (max-width: 1099px) {
+  .home-capa {
+    height: auto;
+  }
+
+  .home-capa__arte {
+    order: -1;
+    aspect-ratio: 6351 / 3570;
+    background-size: contain;
+  }
+
+  .home-conteudo {
+    position: static;
+    display: contents;
+    height: auto;
+  }
+
+  .home-mapa__link {
+    position: static;
+    display: block;
+    margin-top: 12px;
+    text-align: right;
+  }
+}
+
+/* Ajustes para notebooks e desktops */
+@media (min-width: 1100px) {
+  .home-palco {
+    width: 100%;
+  }
+
+  .home-capa {
+    width: 100%;
+    overflow: hidden;
+  }
+
+.home-capa__arte {
+  background-size: 103% auto;
+  background-position: left top;
+  background-repeat: no-repeat;
+
+  }
 }

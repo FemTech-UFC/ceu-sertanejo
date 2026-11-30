@@ -67,13 +67,13 @@ export const mascote = {
   titulo: ['Conheça quem vai te', 'acompanhar'],
   tituloDestaque: 'nessa jornada!',
   // a confirmar: no protótipo este parágrafo ainda é texto de preenchimento ("Lorem ipsum")
-  texto: [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod',
-    'tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim',
-    'veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea',
-    'commodo consequat. Duis aute irure dolor in reprehenderit in voluptate',
-    'velit esse cillum dolore',
-  ],
+texto: [
+  'A Chocanauta é a mascote do projeto Céu Sertanejo - Desvendando',
+  'o Cosmos de Quixadá. Ela é ajudante do professor Luis e será sua',
+  'guia na jornada de descobrir o projeto! Ela vai te mostrar nossas',
+  'principais ações, objetivos e pode até agendar um horário pra você',
+  'vir conhecer o espaço do projeto, se quiser! Aproveite essa aventura!',
+],
   fala: ['Oi! Preparado para descobrir os', 'mistérios do universo comigo?'],
   cartoes: [
     {
@@ -96,9 +96,7 @@ export const mascote = {
 
 export const mapa = {
   titulo: 'MAPA',
-  // texto do protótipo ("astrônomica" com acento diferente de "astronômica"): a confirmar
-  texto: ['Vem explorar a nossa cidade e alguns dos', 'seus pontos mais conhecidos de', 'observação astrônomica.'],
-  textoAlternativo: 'Mapa de Quixadá e região com pontos marcados: Quixadá, UFC Campus Quixadá, Hotel Pedra dos Ventos Resort, Ecopousada Recanto São José Quixadá e Quixadá Monoliths Natural Monument.',
+  texto: ['Encontre a UFC Campus Quixadá,', 'onde o projeto Céu Sertanejo', 'desenvolve suas atividades.'],
 };
 
 export const chamadaFinal = {
