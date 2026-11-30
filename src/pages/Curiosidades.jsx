@@ -1,6 +1,6 @@
 import CartaoCuriosidade from '../components/curiosidades/CartaoCuriosidade';
 import { topo, secaoUniverso, secaoSaberes, fechamento } from '../data/curiosidades';
-import mascote from '../assets/curiosidades/mascote-luneta-circulo.svg';
+import mascote from '../assets/curiosidades/galinha-e-saturno.svg';
 import telescopio from '../assets/curiosidades/telescopiosvg (1).svg';
 import envelope from '../assets/curiosidades/icone-envelope.svg';
 import './Curiosidades.css';
@@ -44,7 +44,7 @@ export default function Curiosidades() {
               {topo.botao}
             </a>
           </div>
-          <img className="curiosidades-topo__mascote" src={mascote} alt="" width="585" height="632" />
+          <img className="curiosidades-topo__mascote" src={mascote} alt="" width="585" height="651" />
         </section>
 
         <SecaoCartoes id="universo" {...secaoUniverso} />

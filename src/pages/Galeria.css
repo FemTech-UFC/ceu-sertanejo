@@ -95,10 +95,12 @@
 
 .galeria-topo__ilustracao {
   position: absolute;
-  top: calc(67 * var(--u));
-  left: calc(858 * var(--u));
-  width: calc(515 * var(--u));
-  height: calc(530 * var(--u));
+  /* posição ajustada para a ilustração galinha-e-lua.svg, que é mais larga à esquerda
+     do que a do protótipo: mantém ~54px de folga em relação ao título */
+  top: calc(90 * var(--u));
+  left: calc(915 * var(--u));
+  width: calc(470 * var(--u));
+  height: auto;
 }
 
 /* ---------- Registros (fotos) ---------- */
