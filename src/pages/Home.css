@@ -3,12 +3,13 @@
    (quadro de 1440px). A arte da capa foi recortada do redesign (y 140 a 940).
 
    Desktop (a partir de 1100px): os blocos ficam nas posições do Figma, escritas como
-   "N * var(--u)", com --u proporcional à largura disponível.
+   "N * var(--u)". --u vale no máximo 1px (quadro de até 1440px, centralizado) e diminui
+   proporcionalmente em telas menores; assim o zoom do navegador (Ctrl + / Ctrl −) funciona.
    Abaixo de 1100px o conteúdo passa a fluir em uma coluna. */
 
 .pagina-home {
   container-type: inline-size;
-  --u: calc(100cqw / 1440);
+  --u: min(1px, calc(100cqw / 1440));
   width: 100%;
   color: var(--color-text);
   overflow-x: clip;
@@ -866,12 +867,7 @@
 
 /* Ajustes para notebooks e desktops */
 @media (min-width: 1100px) {
-  .home-palco {
-    width: 100%;
-  }
-
   .home-capa {
-    width: 100%;
     overflow: hidden;
   }
 
