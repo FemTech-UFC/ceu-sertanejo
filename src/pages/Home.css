@@ -209,40 +209,42 @@
   background-color: var(--color-indigo);
 }
 
+/* Colunas: quebras de linha, fonte e posições do redesign (docs/referencias/redesign/Home.svg). */
 .home-identidade__coluna {
   position: absolute;
   top: calc(1947.4 * var(--u));
   font-family: var(--font-text);
-  font-size: calc(32 * var(--u));
+  font-size: calc(26 * var(--u));
   font-weight: 600;
   line-height: calc(40 * var(--u));
   white-space: nowrap;
 }
 
-.home-identidade__coluna:nth-child(1) { left: calc(102.5 * var(--u)); }
-.home-identidade__coluna:nth-child(2) { left: calc(597 * var(--u)); }
-.home-identidade__coluna:nth-child(3) { left: calc(1028 * var(--u)); }
+.home-identidade__coluna:nth-child(1) { left: calc(67 * var(--u)); }
+.home-identidade__coluna:nth-child(2) { left: calc(547 * var(--u)); }
+.home-identidade__coluna:nth-child(3) { left: calc(977 * var(--u)); }
 
-/* Linhas verticais entre as colunas */
+/* Separadores entre as colunas: estrela amarela no topo, linha fina e ponto no fim. */
 .home-identidade__colunas::before,
 .home-identidade__colunas::after {
   content: '';
   position: absolute;
-  width: calc(3 * var(--u));
-  min-width: 2px;
-  background-color: var(--color-text);
+  width: calc(30 * var(--u));
+  height: calc(348 * var(--u));
+  background:
+    url('../assets/home/estrela-separador.svg') center top / calc(30 * var(--u)) calc(38 * var(--u)) no-repeat,
+    radial-gradient(circle closest-side, var(--color-text) 92%, transparent) center bottom / calc(15 * var(--u)) calc(15 * var(--u)) no-repeat,
+    linear-gradient(var(--color-text), var(--color-text)) center calc(37 * var(--u)) / max(2px, calc(2 * var(--u))) calc(304 * var(--u)) no-repeat;
 }
 
 .home-identidade__colunas::before {
-  top: calc(1960 * var(--u));
-  left: calc(559 * var(--u));
-  height: calc(370 * var(--u));
+  top: calc(1912 * var(--u));
+  left: calc(493 * var(--u));
 }
 
 .home-identidade__colunas::after {
-  top: calc(1956 * var(--u));
-  left: calc(990 * var(--u));
-  height: calc(373 * var(--u));
+  top: calc(1917 * var(--u));
+  left: calc(923 * var(--u));
 }
 
 /* ---------- Mascote ---------- */
@@ -867,14 +869,26 @@
 
 /* Ajustes para notebooks e desktops */
 @media (min-width: 1100px) {
-  .home-capa {
-    overflow: hidden;
+  /* A capa e as nuvens vão até as bordas da tela, mesmo quando o quadro de 1440px
+     fica centralizado (telas largas ou zoom reduzido). "--sangria" é quanto a tela
+     passa do quadro de cada lado. */
+  .home-palco {
+    --sangria: calc((100cqw - 1440 * var(--u)) / 2);
   }
 
-.home-capa__arte {
-  background-size: 100% auto;
-  background-position: left top;
-  background-repeat: no-repeat;
+  /* Fundo roxo com estrelas e onda: estica na largura da tela.
+     Mascote: acompanha o quadro, junto dos textos. Lua: cortada pela borda direita da tela. */
+  .home-capa__arte {
+    left: calc(-1 * var(--sangria));
+    right: calc(-1 * var(--sangria));
+    background:
+      url('../assets/home/capa-lua.svg') right calc(-50 * var(--u)) top 0 / calc(250 * var(--u)) auto no-repeat,
+      url('../assets/home/capa-mascote.svg') var(--sangria) 0 / calc(1440 * var(--u)) auto no-repeat,
+      url('../assets/home/capa-fundo.svg') 0 0 / 100% 100% no-repeat;
+  }
 
+  .home-final__nuvens {
+    left: calc(-1 * var(--sangria));
+    width: 100cqw;
   }
 }

@@ -59,9 +59,9 @@ export const pilares = {
 export const identidade = {
   titulo: 'IDENTIDADE & VALORES',
   colunas: [
-    ['O Céu Sertanejo valoriza a', 'rica cultura local unida ao', 'rigor científico e', 'tecnológico, promovendo', 'aprendizado e', 'engajamento para toda a', 'comunidade, dentro e fora', 'da universidade.'],
-    ['Busca pelo resgate e', 'pela valorização dos', 'saberes populares', 'tradicionais como', 'importantes fontes', 'para o', 'desenvolvimento de', 'bases científicas.'],
-    ['Aplicação de novas', 'metodologias', 'colaborativas e', 'tecnologias para', 'aproximar a ciência', 'da comunidade é a', 'nossa meta.'],
+    ['O Céu Sertanejo valoriza a rica', 'cultura local unida ao rigor', 'científico e tecnológico,', 'promovendo aprendizado', 'e engajamento para toda', 'a comunidade, dentro e fora', 'da universidade.'],
+    ['Busca pelo resgate e pela', 'valorização dos saberes', 'populares tradicionais', 'como importantes fontes', 'para o desenvolvimento', 'de bases científicas.'],
+    ['Aplicação de novas', 'metodologias colaborativas', 'e tecnologias para aproximar', 'a ciência da comunidade', 'é a nossa meta.'],
   ],
 };
 
