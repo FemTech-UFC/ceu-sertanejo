@@ -63,7 +63,8 @@
 .atividades-topo {
   position: relative;
   isolation: isolate;
-  padding: clamp(20px, 5.8vw, 84px) clamp(6px, 1.3vw, 19px) clamp(44px, 10.4vw, 149px);
+  padding: min(clamp(20px, 5.8vw, 84px), 5svh) clamp(6px, 1.3vw, 19px)
+    min(clamp(44px, 10.4vw, 149px), 9svh);
   scroll-margin-top: 8rem;
 }
 

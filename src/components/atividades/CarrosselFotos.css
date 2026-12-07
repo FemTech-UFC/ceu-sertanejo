@@ -10,7 +10,9 @@
 
 .carrossel__janela {
   grid-area: janela;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  max-height: 58svh;
   overflow: hidden;
   border-radius: clamp(20px, 3.5vw, 50px);
   background-color: var(--color-bg);
