@@ -61,12 +61,20 @@
 }
 
 .atividades-topo {
+  --moldura-inicio: clamp(20px, 5.8vw, 84px);
+  --moldura-fim: clamp(44px, 10.4vw, 149px);
   position: relative;
   isolation: isolate;
   width: min(100% - 2 * clamp(20px, 4vw, 58px), 1337px);
   margin-inline: auto;
-  padding: clamp(20px, 5.8vw, 84px) clamp(6px, 1.3vw, 19px) clamp(44px, 10.4vw, 149px);
-  scroll-margin-top: 8rem;
+  padding: var(--moldura-inicio) clamp(6px, 1.3vw, 19px) var(--moldura-fim);
+}
+
+/* A moldura é assimétrica, então a âncora acompanha o centro das fotos. */
+.atividades-topo__ancora {
+  position: absolute;
+  inset-block-start: calc(50% + (var(--moldura-inicio) - var(--moldura-fim)) / 2);
+  scroll-margin-block-start: 50dvh;
 }
 
 .atividades-topo__forma {
@@ -277,10 +285,6 @@
 
   .atividades-intro {
     gap: 20px;
-  }
-
-  .atividades-topo {
-    scroll-margin-top: 5.5rem;
   }
 
   .atividades-intro__constelacao {

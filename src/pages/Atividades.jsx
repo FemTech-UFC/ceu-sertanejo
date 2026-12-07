@@ -70,7 +70,8 @@ export default function Atividades() {
         </section>
       </div>
 
-      <div id="atividades-registros" className="atividades-topo" tabIndex={-1}>
+      <div className="atividades-topo">
+        <div id="atividades-registros" className="atividades-topo__ancora" tabIndex={-1} />
         <svg className="atividades-topo__forma" viewBox="58 531 1337 770" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d={FORMA_TOPO} fill="currentColor" />
         </svg>
