@@ -42,7 +42,6 @@ Ao resolver um item, remova-o ou marque-o como resolvido indicando o pull reques
 | `src/assets/curiosidades/galinha topete (1).svg`, `nave com galinha (1).svg`, `tentativa falha da verruga no dedo da galinha (1).svg`, `logo antiga.svg` | Não usados: as cores não correspondem ao protótipo. A página usa versões extraídas do próprio Figma (`galinha-topete-creme.svg`, `nave-creme.svg`, `galinha-astronauta-creme.svg`; o mascote do topo hoje é `galinha-e-saturno.svg`). Podem ser removidos com aprovação |
 | `src/assets/curiosidades/` (nomes com espaços e "(1)") | Fora do padrão de nomes (kebab-case) e da pasta `vetores/`. Renomear só com aprovação |
 | `src/assets/atividades/cinedebate.jpg`, `observacao.jpg`, `visitacao-escola.jpg` | Originais (cerca de 13 MB juntos) não usados: a página usa as versões `*-web.jpg`. Podem ser removidos com aprovação |
-| Espaço da arte da capa da Home | Vazio de propósito (`.home-capa__arte`), aguardando a arte exclusiva |
 | Mapa da Home | Imagem estática (captura do protótipo). Um mapa interativo incorporado é sugestão a aprovar |
 | `src/assets/atividades/` (nomes `1786…_polarr.jpeg`) | Nomes fora do padrão; são as mesmas fotos da Galeria em versão editada. Renomear só com aprovação |
 | `src/assets/images/` (imagens do Agendamento) | Organização diferente do padrão `src/assets/<pagina>/` (DT12). Mover só com aprovação da autora |
@@ -62,12 +61,17 @@ Nenhum desses arquivos deve ser removido sem aprovação. Alguns podem ter sido 
 
 | Informação | Onde aparece hoje | Situação |
 |---|---|---|
-| E-mail `Emaildoprojeto@gmail.com` (texto do protótipo, parece provisório) | `src/data/rodape.js` | A confirmar. Por isso não virou link `mailto:` |
+| E-mail `ceusertanejo.ufcquixada@gmail.com` (protótipo do redesign) | `src/data/rodape.js` | Atualizado conforme `docs/referencias/redesign/`; vira link `mailto:` em todas as páginas. A confirmar se o endereço está ativo |
 | Instagram `@ceusertanejo.ufcquixada` | `src/data/rodape.js` | A confirmar se o perfil existe |
 | E-mail da Curiosidades: o protótipo mostra `@ceusertanejo.ufcquixada@gmail.com` (com "@" no início) | `src/data/curiosidades.js` | A confirmar. O link usa `ceusertanejo.ufcquixada@gmail.com`; o texto exibido segue o protótipo |
 | Botão "Compartilhe sua saber pelo e-mail…" | `src/data/curiosidades.js` | Texto do protótipo; provavelmente "seu saber". A confirmar |
-| Texto da seção "Nossa mascote" (Lorem ipsum no protótipo) | `src/data/home.js` (`mascote.texto`) | A definir |
-| Perfil `@ceu.sertanejo` no fechamento da Home (o rodapé usa `@ceusertanejo.ufcquixada`) | `src/data/home.js` | A confirmar qual é o correto |
+| Nome da mascote: "Choconauta" no título e "Chocanauta" no texto (ambos do redesign) | `src/data/home.js` (`mascote`) | A confirmar a grafia correta |
+| Perfil do Instagram no fechamento da Home | `src/data/home.js` | Unificado com o rodapé (`@ceusertanejo.ufcquixada`), conforme o redesign |
+| Texto do MAPA no redesign ("Vem explorar a nossa cidade e alguns dos seus pontos…") descreve um mapa com vários pontos | `src/data/home.js` (`mapa`) | Mantido o texto atual, que descreve o mapa interativo da UFC. Trocar exige decidir se o mapa vira a imagem estática do redesign (`mapa-quixada.png`) |
+| Fotos da equipe na página Sobre não carregam (aparece só o texto alternativo) | `src/pages/Sobre.jsx` | Pendente. O redesign usa um avatar genérico; aguardando as fotos reais |
+| Selo "Vem ver a gente!" do Agendamento não aparece no redesign | `src/pages/Agendamento.jsx` | Mantido. A confirmar se deve sair |
+| Texto dos colaboradores no redesign: "Docente … que atuam" | `src/pages/Sobre.jsx` | Mantido "atua" (concordância). A confirmar |
+| Ilustrações antigas sem uso após o redesign: `curiosidades/galinha-e-saturno.svg`, `lua amarela (1).svg`, `sol 2 (1).svg`, `estrelaa.svg`, `galinha-topete-creme.svg`, `galinha-astronauta-creme.svg`, `nave-creme.svg`, `telescopiosvg (1).svg`, `images/mascoteLendo.svg`, `images/mascoteAluno.svg`, `images/saturno.svg` | `src/assets/` | Não removidas. Apagar depende de aprovação |
 | "observação astrônomica" (acento do protótipo) no texto do mapa | `src/data/home.js` | Mantido como no protótipo; provavelmente "astronômica". A confirmar |
 | Demais textos da Home | `src/data/home.js` | Seguem o protótipo; a confirmar |
 | Paleta oficial recebida (12 cores: `#000217`, `#081A5C`, `#181B38`, `#32649C`, `#36377E`, `#3E3271`, `#583271`, `#946033`, `#DA7F2E`, `#FFC54A`, `#F9E2A9`, `#FCF3E3`) | Imagem enviada pela equipe | Diferente dos tokens atuais e das cores do Figma. Migrar os tokens globais é uma decisão a aprovar (DP11) |
