@@ -29,7 +29,8 @@ export default function Header() {
     e.preventDefault();
     fecharMenu();
 
-    if (location.pathname === '/' && location.hash === '#contatos') {
+    if (location.pathname === '/') {
+      navigate('/#contatos');
       document.getElementById('contatos')?.scrollIntoView({
         behavior: 'smooth'
       });
@@ -56,14 +57,7 @@ export default function Header() {
       </button>
 
       <nav className={`nav-links ${menuAberto ? 'open' : ''}`}>
-        <Link
-          to="/"
-          className="nav-button"
-          aria-current={paginaAtual('/')}
-          onClick={fecharMenu}
-        >
-          Home
-        </Link>
+        <Link to="/" className="nav-button" aria-current={paginaAtual('/')} onClick={fecharMenu}>Home</Link>
         <Link
           to="/atividades"
           className="nav-button"
@@ -72,45 +66,12 @@ export default function Header() {
         >
           Atividades
         </Link>
-        <Link
-          to="/galeria"
-          className="nav-button"
-          aria-current={paginaAtual('/galeria')}
-          onClick={fecharMenu}
-        >
-          Galeria
-        </Link>
-        <Link
-          to="/curiosidades"
-          className="nav-button"
-          aria-current={paginaAtual('/curiosidades')}
-          onClick={fecharMenu}
-        >
-          Curiosidades
-        </Link>
-        <Link
-          to="/agendamento"
-          className="nav-button"
-          aria-current={paginaAtual('/agendamento')}
-          onClick={fecharMenu}
-        >
-          Agendamento
-        </Link>
-        <Link
-          to="/sobre"
-          className="nav-button"
-          aria-current={paginaAtual('/sobre')}
-          onClick={fecharMenu}
-        >
-          Sobre
-        </Link>
+        <Link to="/galeria" className="nav-button" aria-current={paginaAtual('/galeria')} onClick={fecharMenu}>Galeria</Link>
+        <Link to="/curiosidades" className="nav-button" aria-current={paginaAtual('/curiosidades')} onClick={fecharMenu}>Curiosidades</Link>
+        <Link to="/agendamento" className="nav-button" aria-current={paginaAtual('/agendamento')} onClick={fecharMenu}>Agendamento</Link>
+        <Link to="/sobre" className="nav-button" aria-current={paginaAtual('/sobre')} onClick={fecharMenu}>Sobre</Link>
 
-        <a
-          href="/#contatos"
-          className="nav-button"
-          aria-current={emContatos ? 'location' : undefined}
-          onClick={irParaContatos}
-        >
+        <a href="/#contatos" className="nav-button" aria-current={emContatos ? 'location' : undefined} onClick={irParaContatos}>
           Contatos
         </a>
       </nav>

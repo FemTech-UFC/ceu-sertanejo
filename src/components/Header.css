@@ -142,7 +142,6 @@
   }
 }
 
-/* Opção atual: amarela e sublinhada (aria-current informa às tecnologias assistivas). */
 .header .nav-button[aria-current] {
   color: var(--color-accent);
 }

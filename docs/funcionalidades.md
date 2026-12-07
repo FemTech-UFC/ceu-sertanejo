@@ -26,7 +26,7 @@ Estado das funcionalidades com base no código da branch `feature/redesign-figma
 
 - `src/App.jsx` usa `BrowserRouter` e define as rotas `/`, `/atividades`, `/galeria`, `/curiosidades`, `/agendamento` e `/sobre`.
 - `src/components/Header.jsx` mostra o logotipo, seis links (`<Link>`) e Contatos (âncora `/#contatos`, no rodapé), com menu recolhível no celular.
-- O cabeçalho fica fixo no topo durante a rolagem em todas as páginas (`position: sticky`).
+- O cabeçalho fica fixo no topo durante a rolagem em todas as páginas (`position: sticky`). No celular, a lista aberta tem altura limitada à tela e rolagem interna.
 - A opção atual fica amarela e sublinhada e recebe `aria-current="page"` (Contatos recebe `aria-current="location"` quando a URL é `/#contatos`). O destaque segue a rota e o fragmento da URL, não a rolagem manual.
 - Todas as páginas usam o fundo estrelado compartilhado (`src/assets/compartilhados/vetores/fundo-estrelado.svg`, aplicado em `#root` por `src/styles/layout.css`).
 - Uma rota inexistente não mostra página de erro: aparece só o cabeçalho.
