@@ -1,6 +1,6 @@
 /* Referência de 1440px: docs/referencias/redesign/Atividades.svg. */
 #root:has(> main > .pagina-atividades) {
-  background: var(--color-bg) url('../assets/atividades/fundo-estrelado.svg') center top / max(100%, 900px) auto repeat-y;
+  background: var(--color-bg) url('../assets/atividades/fundo-estrelado.svg') center top / 1440px 1200px repeat;
 }
 
 .pagina-atividades {
@@ -44,8 +44,7 @@
   padding: 13px clamp(16px, 3vw, 40px);
   border-radius: 19px;
   background: var(--color-blue);
-  font-size: clamp(1rem, 1.7vw, 1.35rem);
-  line-height: 1.35;
+  font: 700 clamp(1rem, 1.67vw, 24px) / 1.35 var(--font-text);
 }
 
 .atividades-intro__link svg {
@@ -226,23 +225,54 @@
   text-underline-offset: 0.2em;
 }
 
-main:has(> .pagina-atividades) + .rodape .rodape__chamada {
+/* Rodapé desta rota, seguindo as quatro colunas e a divisória do Figma. */
+.rodape--atividades .rodape__chamada {
   max-width: 215px;
 }
 
-main:has(> .pagina-atividades) + .rodape .rodape__instagram {
+.rodape--atividades .rodape__instagram {
   margin-left: 0;
   gap: 14px;
-  font-size: max(13px, calc(14 * var(--u)));
+  font-size: max(14px, calc(15 * var(--u)));
 }
 
-main:has(> .pagina-atividades) + .rodape .rodape__base {
-  gap: 3px 24px;
+.rodape--atividades .rodape__contato-item > a,
+.rodape--atividades .rodape__instagram > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-@media (min-width: 1100px) {
-  main:has(> .pagina-atividades) + .rodape .rodape__galinha {
-    margin-right: calc(-22 * var(--u));
+@media (min-width: 1280px) {
+  .rodape--atividades .rodape__conteudo {
+    grid-template-rows: minmax(calc(364 * var(--u)), auto) 1fr;
+  }
+
+  .rodape--atividades .rodape__instagram {
+    width: max-content;
+    max-width: calc(100% + 22 * var(--u));
+  }
+
+  .rodape--atividades .rodape__base {
+    gap: 0 24px;
+    padding-top: calc(11 * var(--u));
+    border-top: 1px solid var(--color-blue);
+    padding-bottom: calc(30 * var(--u));
+  }
+
+  .rodape--atividades .rodape__base::before {
+    content: none;
+  }
+
+  .rodape--atividades .rodape__assinatura,
+  .rodape--atividades .rodape__extensao {
+    grid-row: 1;
+  }
+
+  .rodape--atividades .rodape__galinha {
+    position: absolute;
+    right: calc(-22 * var(--u));
+    bottom: calc(100% - 4 * var(--u));
+    margin: 0;
   }
 }
 
