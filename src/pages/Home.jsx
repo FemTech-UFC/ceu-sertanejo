@@ -102,7 +102,7 @@ export default function Home() {
           </a>
         </section>
 
-        {/* Chamada final, nuvens e instituições */}
+        {/* Chamada final e instituições */}
         <section className="home-final">
           <p className="home-final__chamada">
             {chamadaFinal.pergunta}
@@ -111,16 +111,7 @@ export default function Home() {
             <br />
             <span className="home-final__perfil">{chamadaFinal.perfil}</span>
           </p>
-          <svg className="home-final__nuvens" viewBox="0 4783 1440 316" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <ellipse cx="1275.82" cy="5021.55" rx="268.041" ry="236.653" fill="var(--color-blue)" />
-            <ellipse cx="884.199" cy="5106.79" rx="268.041" ry="236.653" fill="var(--color-blue)" />
-            <ellipse cx="863.312" cy="5122.22" rx="268.041" ry="236.653" fill="var(--color-surface)" />
-            <ellipse cx="1241.01" cy="5060.52" rx="268.041" ry="236.653" fill="var(--color-surface)" />
-            <ellipse cx="550.888" cy="5045.9" rx="268.041" ry="236.653" fill="var(--color-blue)" />
-            <ellipse cx="570.034" cy="5073.51" rx="268.041" ry="236.653" fill="var(--color-surface)" />
-            <ellipse cx="212.041" cy="5044.05" rx="268.041" ry="236.653" fill="var(--color-blue)" />
-            <ellipse cx="239.334" cy="5083.25" rx="268.041" ry="236.653" fill="var(--color-surface)" />
-          </svg>
+
           <ul className="home-final__logos" aria-label="Realização">
             <li className="home-final__logo home-final__logo--ufc"><img src={logoUfc} alt="Universidade Federal do Ceará – Campus Quixadá" /></li>
             <li className="home-final__logo home-final__logo--ceu"><img src={logoCeu} alt="Céu Sertanejo" /></li>
