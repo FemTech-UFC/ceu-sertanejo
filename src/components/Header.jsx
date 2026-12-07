@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
+import { linksNavegacao } from '../data/rodape';
 import './Header.css';
 import logo from "../assets/images/logo.svg";
 
@@ -8,6 +9,7 @@ export default function Header() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const emAtividades = Boolean(useMatch('/atividades'));
 
   const fecharMenu = () => {
     setMenuAberto(false);
@@ -36,7 +38,7 @@ export default function Header() {
   };
 
   return (
-    <header className="header">
+    <header className={emAtividades ? 'header header--atividades' : 'header'}>
       <Link to="/" className="logo" onClick={fecharMenu}>
         <img src={logo} alt="Céu Sertanejo" />
       </Link>
@@ -53,12 +55,28 @@ export default function Header() {
       </button>
 
       <nav className={`nav-links ${menuAberto ? 'open' : ''}`}>
-        <Link to="/" className="nav-button" onClick={fecharMenu}>Home</Link>
-        <Link to="/atividades" className="nav-button" onClick={fecharMenu}>Atividades</Link>
-        <Link to="/galeria" className="nav-button" onClick={fecharMenu}>Galeria</Link>
-        <Link to="/curiosidades" className="nav-button" onClick={fecharMenu}>Curiosidades</Link>
-        <Link to="/agendamento" className="nav-button" onClick={fecharMenu}>Agendamento</Link>
-        <Link to="/sobre" className="nav-button" onClick={fecharMenu}>Sobre</Link>
+        {emAtividades ? (
+          linksNavegacao.map(({ rotulo, para }) => (
+            <Link
+              key={para}
+              to={para}
+              className="nav-button"
+              aria-current={para === '/atividades' ? 'page' : undefined}
+              onClick={fecharMenu}
+            >
+              {rotulo}
+            </Link>
+          ))
+        ) : (
+          <>
+            <Link to="/" className="nav-button" onClick={fecharMenu}>Home</Link>
+            <Link to="/atividades" className="nav-button" onClick={fecharMenu}>Atividades</Link>
+            <Link to="/galeria" className="nav-button" onClick={fecharMenu}>Galeria</Link>
+            <Link to="/curiosidades" className="nav-button" onClick={fecharMenu}>Curiosidades</Link>
+            <Link to="/agendamento" className="nav-button" onClick={fecharMenu}>Agendamento</Link>
+            <Link to="/sobre" className="nav-button" onClick={fecharMenu}>Sobre</Link>
+          </>
+        )}
 
         <a href="/#contatos"className="nav-button"onClick={irParaContatos}>
           Contatos

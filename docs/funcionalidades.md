@@ -91,13 +91,12 @@ Implementada a partir do protótipo do Figma (`docs/referencias/curiosidades-fig
 
 ### ✅ Atividades
 
-Implementada a partir do protótipo do Figma (`docs/referencias/atividades-figma.svg`), substituindo a versão anterior:
+Atualizada conforme o [protótipo do redesign](referencias/redesign/Atividades.svg). O topo reúne título, constelação e link para os registros, sobre fundo estrelado. A navegação destaca Atividades nesta rota.
 
 - **Carrossel de fotos** (`src/components/atividades/CarrosselFotos.jsx`) sobre a forma creme do protótipo, com as 7 fotos de `src/assets/atividades/`. Setas nos dois lados: a direita desliza para a esquerda e a esquerda para a direita, com transição suave e navegação infinita (da última foto volta à primeira no mesmo sentido). Também funciona com gesto de deslizar no celular e com as setas do teclado, e anuncia "Foto X de 7" para leitores de tela.
-- **Cinedebate, Observação astronômica guiada e Visitas nas escolas:** título, textos com as quebras de linha do protótipo, círculo roxo do Cinedebate e botões "AGENDAMENTO" (levam a `/agendamento`).
+- **Cinedebate, Observação astronômica guiada e Visitas nas escolas:** títulos, textos com quebra adaptável, destaque roxo do Cinedebate e botões "AGENDAMENTO" (levam a `/agendamento`).
 - **Fotos das atividades:** `cinedebate.jpg`, `observacao.jpg` e `visitacao-escola.jpg`, enviadas pela equipe, usadas em versões reduzidas para a web (`*-web.jpg`, mesma pasta). O enquadramento de cada foto é ajustado por `posicao` em `src/data/atividades.js`.
-- **Fundo do carrossel:** a forma atrás do carrossel usa o azul `#32649C` (`--color-blue`), a pedido da equipe (no protótipo é creme).
-- **Responsividade:** fiel ao Figma a partir de 1100px; uma coluna no tablet e no celular.
+- **Responsividade:** o layout alterna fotos e textos em telas largas e organiza os blocos em uma coluna em telas estreitas.
 
 ### 🟡 Sobre
 
