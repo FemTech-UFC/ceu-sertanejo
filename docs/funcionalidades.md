@@ -26,7 +26,8 @@ Estado das funcionalidades com base no código da branch `main` no momento desta
 
 - `src/App.jsx` usa `BrowserRouter` e define as rotas `/`, `/atividades`, `/galeria`, `/curiosidades`, `/agendamento` e `/sobre`.
 - `src/components/Header.jsx` mostra o nome "Céu Sertanejo" em texto e seis links (`<Link>`) em formato de botão.
-- O cabeçalho não tem versão adaptada para celular e não indica qual página está ativa.
+- O cabeçalho compartilhado acompanha a rolagem em todas as páginas com `position: sticky; top: 0`, mantendo o espaço original no fluxo da página.
+- No celular, o botão abre e fecha o menu; a lista aberta tem altura limitada à tela e rolagem interna. A opção da página atual fica amarela e sublinhada em todas as rotas, com `aria-current="page"`. O link Contatos recebe o destaque com `aria-current="location"` ao acessar `/#contatos`, sem destacar Home ao mesmo tempo.
 - Uma rota inexistente não mostra página de erro: aparece só o cabeçalho.
 
 ### ✅ Página inicial

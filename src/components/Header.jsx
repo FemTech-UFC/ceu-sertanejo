@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Header.css';
 import logo from "../assets/images/logo.svg";
 
@@ -8,7 +8,9 @@ export default function Header() {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const emAtividades = Boolean(useMatch('/atividades'));
+  const emContatos = location.pathname === '/' && location.hash === '#contatos';
+  const paginaAtual = (caminho) =>
+    location.pathname === caminho && !emContatos ? 'page' : undefined;
 
   const fecharMenu = () => {
     setMenuAberto(false);
@@ -28,6 +30,7 @@ export default function Header() {
     fecharMenu();
 
     if (location.pathname === '/') {
+      navigate('/#contatos');
       document.getElementById('contatos')?.scrollIntoView({
         behavior: 'smooth'
       });
@@ -37,7 +40,7 @@ export default function Header() {
   };
 
   return (
-    <header className={emAtividades ? 'header header--atividades' : 'header'}>
+    <header className="header">
       <Link to="/" className="logo" onClick={fecharMenu}>
         <img src={logo} alt="Céu Sertanejo" />
       </Link>
@@ -54,21 +57,21 @@ export default function Header() {
       </button>
 
       <nav className={`nav-links ${menuAberto ? 'open' : ''}`}>
-        <Link to="/" className="nav-button" onClick={fecharMenu}>Home</Link>
+        <Link to="/" className="nav-button" aria-current={paginaAtual('/')} onClick={fecharMenu}>Home</Link>
         <Link
           to="/atividades"
           className="nav-button"
-          aria-current={emAtividades ? 'page' : undefined}
+          aria-current={paginaAtual('/atividades')}
           onClick={fecharMenu}
         >
           Atividades
         </Link>
-        <Link to="/galeria" className="nav-button" onClick={fecharMenu}>Galeria</Link>
-        <Link to="/curiosidades" className="nav-button" onClick={fecharMenu}>Curiosidades</Link>
-        <Link to="/agendamento" className="nav-button" onClick={fecharMenu}>Agendamento</Link>
-        <Link to="/sobre" className="nav-button" onClick={fecharMenu}>Sobre</Link>
+        <Link to="/galeria" className="nav-button" aria-current={paginaAtual('/galeria')} onClick={fecharMenu}>Galeria</Link>
+        <Link to="/curiosidades" className="nav-button" aria-current={paginaAtual('/curiosidades')} onClick={fecharMenu}>Curiosidades</Link>
+        <Link to="/agendamento" className="nav-button" aria-current={paginaAtual('/agendamento')} onClick={fecharMenu}>Agendamento</Link>
+        <Link to="/sobre" className="nav-button" aria-current={paginaAtual('/sobre')} onClick={fecharMenu}>Sobre</Link>
 
-        <a href="/#contatos" className="nav-button" onClick={irParaContatos}>
+        <a href="/#contatos" className="nav-button" aria-current={emContatos ? 'location' : undefined} onClick={irParaContatos}>
           Contatos
         </a>
       </nav>
