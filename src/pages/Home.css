@@ -438,7 +438,7 @@
   text-decoration: underline;
 }
 
-/* ---------- Chamada final, nuvens e instituições ---------- */
+/* ---------- Chamada final e instituições ---------- */
 
 .home-final__chamada {
   position: absolute;
@@ -457,14 +457,6 @@
   color: var(--color-accent);
 }
 
-.home-final__nuvens {
-  position: absolute;
-  top: calc(4641 * var(--u));
-  left: 0;
-  width: calc(1440 * var(--u));
-  height: calc(316 * var(--u));
-}
-
 .home-final__logos {
   margin: 0;
   padding: 0;
@@ -481,7 +473,7 @@
   height: auto;
 }
 
-.home-final__logo--ufc { top: calc(4822 * var(--u)); left: calc(169 * var(--u)); width: calc(186 * var(--u)); }
+.home-final__logo--ufc { top: calc(4822 * var(--u)); left: calc(169 * var(--u)); width: calc(186 * var(--u));   transform: translateY(-20px);}
 .home-final__logo--ceu { top: calc(4865.25 * var(--u)); left: calc(640.96 * var(--u)); width: calc(253.87 * var(--u)); }
 .home-final__logo--virtual { top: calc(4859 * var(--u)); left: calc(1123 * var(--u)); width: calc(144 * var(--u)); }
 
@@ -500,7 +492,7 @@
 
   /* Elementos posicionados no desktop voltam ao fluxo. Cartões, balão de fala e
      rodapé da página recebem "position: relative" mais abaixo, pois servem de
-     referência para ícones, ponta do balão e nuvens. */
+     referência para ícones, ponta do balão */
   .home-capa__arte,
   .home-capa__titulo,
   .home-capa__texto,
@@ -799,14 +791,6 @@
     display: block;
   }
 
-  .home-final__nuvens {
-    position: absolute;
-    top: 120px;
-    left: 0;
-    width: 100%;
-    height: calc(100% - 120px);
-  }
-
   .home-final__logos {
     position: relative;
     display: flex;
@@ -869,7 +853,7 @@
 
 /* Ajustes para notebooks e desktops */
 @media (min-width: 1100px) {
-  /* A capa e as nuvens vão até as bordas da tela, mesmo quando o quadro de 1440px
+  /* A capa vai até as bordas da tela, mesmo quando o quadro de 1440px
      fica centralizado (telas largas ou zoom reduzido). "--sangria" é quanto a tela
      passa do quadro de cada lado. */
   .home-palco {
@@ -885,10 +869,5 @@
       url('../assets/home/capa-lua.svg') right calc(-50 * var(--u)) top 0 / calc(250 * var(--u)) auto no-repeat,
       url('../assets/home/capa-mascote.svg') var(--sangria) 0 / calc(1440 * var(--u)) auto no-repeat,
       url('../assets/home/capa-fundo.svg') 0 0 / 100% 100% no-repeat;
-  }
-
-  .home-final__nuvens {
-    left: calc(-1 * var(--sangria));
-    width: 100cqw;
   }
 }

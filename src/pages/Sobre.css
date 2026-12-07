@@ -325,22 +325,85 @@
 }
 
 @media (max-width: 650px) {
-  .sobre-page { padding: var(--space-6) 5% var(--space-7); }
-  .sobre-hero { grid-template-columns: 1fr; gap: var(--space-5); margin-bottom: var(--space-7); }
-  .sobre-hero h1 { font-size: 30px; }
-  .sobre-hero-content p { margin-bottom: var(--space-4); }
-  .sobre-hero-image img { max-width: 210px; }
-  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .timeline-card { min-height: 180px; }
-  .colaboradores-grid { grid-template-columns: 1fr; }
-  .coordenador-card { align-items: flex-start; }
-  .team-avatar-large { width: 90px; height: 90px; }
+  .sobre-page {
+    padding: var(--space-6) 5% var(--space-7);
+  }
+
+  .sobre-hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-7);
+  }
+
+  .sobre-hero h1 {
+    font-size: 30px;
+  }
+
+  .sobre-hero-content p {
+    margin-bottom: var(--space-4);
+  }
+
+  .sobre-hero-image img {
+    max-width: 210px;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colaboradores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Coordenador: mesma organização dos colaboradores */
+  .coordenador-card {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar role"
+      "avatar name"
+      "avatar subtitle"
+      "description description";
+    gap: 4px 14px;
+    align-items: start;
+  }
+
+  .coordenador-card .team-avatar-large {
+    grid-area: avatar;
+    width: 90px;
+    height: 90px;
+  }
+
+  .coordenador-card .team-info {
+    display: contents;
+  }
+
+  .coordenador-card .team-role {
+    grid-area: role;
+    justify-self: start;
+    margin-bottom: 0;
+  }
+
+  .coordenador-card .team-info h3 {
+    grid-area: name;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .coordenador-card .team-subtitle {
+    grid-area: subtitle;
+    margin-bottom: 0;
+  }
+
+  .coordenador-card .team-info p {
+    grid-area: description;
+    margin-top: 8px;
+  }
 }
 
 @media (max-width: 400px) {
   .timeline { grid-template-columns: 1fr; }
   .timeline-card { min-height: auto; }
-  .coordenador-card { flex-direction: column; }
   .colaborador-card { grid-template-columns: 65px 1fr; }
   .colaborador-card .team-avatar { width: 65px; height: 65px; }
   .corpo-discente-card { align-items: flex-start; }

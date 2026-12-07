@@ -64,16 +64,15 @@ export const observacao = {
     { texto: 'história!' },
     { texto: '' },
     { texto: 'Imagina só, conseguir observar até o caroço da Lua?', leve: true },
-  ],
-  botao: { rotulo: 'AGENDAMENTO', para: '/agendamento' },
+  ]
 };
 
 export const visitas = {
-  titulo: 'VISITAS NAS ESCOLAS',
+  titulo: 'VISITAS DAS ESCOLAS',
   foto: { src: fotoVisitas, alt: 'Sala de aula com carteiras escolares.', posicao: '50% 50%' },
   linhas: [
     { texto: 'O aspecto socioeducativo é um dos nossos fundamentos, pensando' },
-    { texto: 'nisso nós realizamos visitas nas escolas' },
+    { texto: 'nisso nós recebemos escolas em nosso espaço' },
     { texto: 'para incentivar o estudo da astronomia, a ocupação da Universidade' },
     { texto: 'como espaço de pesquisa e compartilhar as experiências do nosso' },
     { texto: 'projeto com uma linguagem descomplicada.' },
