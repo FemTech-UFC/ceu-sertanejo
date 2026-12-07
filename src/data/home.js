@@ -1,6 +1,7 @@
 // Conteúdo da página inicial (Home).
 //
-// Referência visual: docs/referencias/home-figma.svg (quadro de 1440px).
+// Referência visual: docs/referencias/home-figma.svg e docs/referencias/redesign/Home.svg
+// (quadro de 1440px).
 // Os textos estão divididos nas mesmas linhas do protótipo.
 
 import iconeTelescopio from '../assets/home/icone-telescopio.png';
@@ -23,8 +24,10 @@ export const capa = {
 export const quemSomos = {
   titulo: 'QUEM SOMOS NÓS?',
   texto: [
-    'Somos um Projeto de Extensão promovido pela',
-    'Universidade Federal do Ceará (UFC), no Campus Quixadá, massa, né?',
+    'Somos um Projeto de Extensão promovido pela Universidade',
+    'Federal do Ceará (UFC), no Campus Quixadá, que busca aproximar',
+    'as pessoas da astronomia e despertar a curiosidade pelo universo.',
+    'Massa, né?',
   ],
 };
 
@@ -64,9 +67,9 @@ export const identidade = {
 
 export const mascote = {
   etiqueta: 'NOSSA MASCOTE',
-  titulo: ['Conheça quem vai te', 'acompanhar'],
+  // a confirmar: o redesign escreve "Choconauta" no título e "Chocanauta" no texto.
+  titulo: ['Conheça a Choconauta,', 'quem vai te acompanhar'],
   tituloDestaque: 'nessa jornada!',
-  // a confirmar: no protótipo este parágrafo ainda é texto de preenchimento ("Lorem ipsum")
 texto: [
   'A Chocanauta é a mascote do projeto Céu Sertanejo - Desvendando',
   'o Cosmos de Quixadá. Ela é ajudante do professor Luis e será sua',
@@ -89,7 +92,7 @@ texto: [
     {
       titulo: 'Alegria que vem do saber',
       icone: iconeEstrelas,
-      texto: ['Fico radiante quando alguém', 'compartilha um saber popular ou uma', 'vivência sobre as estrelas porque o céu', 'também mora na memória de quem', 'olha pra ele.'],
+      texto: ['Fico radiante quando alguém partilha', 'um saber popular ou uma vivência', 'sobre as estrelas porque o céu também', 'mora na memória de quem olha pra ele.'],
     },
   ],
 };
@@ -101,5 +104,6 @@ export const mapa = {
 
 export const chamadaFinal = {
   pergunta: 'Mas, e aí? Você já observou o céu hoje?',
-  perfil: '@ceu.sertanejo', // a confirmar: o rodapé usa @ceusertanejo.ufcquixada
+  convite: 'Continue de olho no céu com a gente lá no nosso Instagram!',
+  perfil: '@ceusertanejo.ufcquixada',
 };

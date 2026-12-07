@@ -13,7 +13,6 @@ import './Footer.css';
 const voltarAoTopo = () => window.scrollTo(0, 0);
 export default function Footer() {
   const emAtividades = Boolean(useMatch('/atividades'));
-  const emailAtividades = 'ceusertanejo.ufcquixada@gmail.com';
 
   return (
     <footer className={emAtividades ? 'rodape rodape--atividades' : 'rodape'}>
@@ -56,11 +55,7 @@ export default function Footer() {
                 />
               </svg>
               <span className="visualmente-oculto">E-mail: </span>
-              {emAtividades ? (
-                <a href={`mailto:${emailAtividades}`}>{emailAtividades}</a>
-              ) : (
-                <span>{contato.email}</span>
-              )}
+              <a href={`mailto:${contato.email}`}>{contato.email}</a>
             </li>
             <li className="rodape__contato-item rodape__contato-item--endereco">
               <svg className="rodape__icone rodape__icone--endereco" viewBox="799 186.5 19 18" fill="none" aria-hidden="true" focusable="false">

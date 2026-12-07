@@ -1,5 +1,4 @@
 .sobre-page {
-  background: var(--color-bg);
   color: var(--color-text);
   padding: var(--space-7) 6% var(--space-8);
   width: 100%;
@@ -303,8 +302,8 @@
 
 .discente-icon {
   flex-shrink: 0;
-  width: 70px;
-  height: 70px;
+  width: 96px;
+  height: 96px;
 }
 
 .discente-icon img {

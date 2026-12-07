@@ -1,5 +1,6 @@
 /* Página inicial (Home)
-   Referência: docs/referencias/home-figma.svg (quadro de 1440px).
+   Referência: docs/referencias/home-figma.svg e docs/referencias/redesign/Home.svg
+   (quadro de 1440px). A arte da capa foi recortada do redesign (y 140 a 940).
 
    Desktop (a partir de 1100px): os blocos ficam nas posições do Figma, escritas como
    "N * var(--u)", com --u proporcional à largura disponível.
@@ -9,7 +10,6 @@
   container-type: inline-size;
   --u: calc(100cqw / 1440);
   width: 100%;
-  background-color: var(--color-bg);
   color: var(--color-text);
   overflow-x: clip;
 }
@@ -43,7 +43,7 @@
 /* A arte cobre a largura da capa, sem deformar a ilustração. */
 .home-capa {
   position: relative;
-  height: calc(810 * var(--u));
+  height: calc(800 * var(--u));
 }
 
 .home-capa__arte {
@@ -62,8 +62,8 @@
 
 .home-capa__titulo {
   position: absolute;
-  top: calc(390 * var(--u));
-  right: calc(62 * var(--u));
+  top: calc(268 * var(--u));
+  right: calc(42 * var(--u));
   text-align: right;
   font-family: var(--font-heading);
   font-size: calc(65.4 * var(--u));
@@ -76,7 +76,7 @@
 .home-capa__texto,
 .home-capa__boas-vindas {
   position: absolute;
-  right: calc(62 * var(--u));
+  right: calc(42 * var(--u));
   text-align: right;
   font-family: var(--font-heading);
   font-size: calc(24 * var(--u));
@@ -85,12 +85,12 @@
 }
 
 .home-capa__texto {
-  top: calc(558 * var(--u));
+  top: calc(470 * var(--u));
   font-weight: 500;
 }
 
 .home-capa__boas-vindas {
-  top: calc(680 * var(--u));
+  top: calc(590 * var(--u));
   font-weight: 800;
 }
 
@@ -101,7 +101,7 @@
   top: calc(554 * var(--u));
   left: calc(60 * var(--u));
   width: calc(951 * var(--u));
-  height: calc(211 * var(--u));
+  height: calc(250 * var(--u));
   border-radius: calc(50 * var(--u)) calc(50 * var(--u)) calc(50 * var(--u)) 0;
   background-color: var(--color-indigo);
 }
@@ -114,12 +114,12 @@
 
 .home-quem-somos__texto {
   position: absolute;
-  top: calc(112.4 * var(--u));
+  top: calc(88 * var(--u));
   left: calc(59 * var(--u));
   font-family: var(--font-heading);
-  font-size: calc(24 * var(--u));
+  font-size: calc(22.5 * var(--u));
   font-weight: 500;
-  line-height: calc(36 * var(--u));
+  line-height: calc(35 * var(--u));
   white-space: nowrap;
 }
 
@@ -846,7 +846,7 @@
 
   .home-capa__arte {
     order: -1;
-    aspect-ratio: 6351 / 3570;
+    aspect-ratio: 1440 / 800;
     background-size: contain;
   }
 
@@ -876,7 +876,7 @@
   }
 
 .home-capa__arte {
-  background-size: 103% auto;
+  background-size: 100% auto;
   background-position: left top;
   background-repeat: no-repeat;
 

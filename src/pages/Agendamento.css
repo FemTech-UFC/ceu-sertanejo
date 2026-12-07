@@ -1,6 +1,5 @@
 
 .agendamento-page {
-  background: var(--color-bg);
   color: var(--color-text);
   padding: var(--space-7) 6% var(--space-8);
   width: 100%;
@@ -71,6 +70,19 @@
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* O Saturno do redesign não tem margem interna: a área mantém a proporção da
+   ilustração anterior (665 × 563) para as estrelas continuarem em volta do planeta. */
+.hero-planet {
+  aspect-ratio: 665 / 563;
+}
+
+.hero-planet .hero-planet__planeta {
+  position: absolute;
+  left: 12%;
+  top: 22%;
+  width: 76%;
 }
 
 /* COMO FUNCIONA */
