@@ -9,7 +9,6 @@
 .pagina-curiosidades {
   container-type: inline-size;
   --u: min(1px, calc(100cqw / 1440));
-  background-color: var(--color-bg);
   color: var(--color-text);
   overflow-x: clip;
 }
@@ -108,9 +107,9 @@
 
 .curiosidades-topo__mascote {
   position: absolute;
-  top: calc(84 * var(--u));
-  left: calc(832.5 * var(--u));
-  width: calc(584.5 * var(--u));
+  top: calc(145 * var(--u));
+  left: calc(890 * var(--u));
+  width: calc(464 * var(--u));
   height: auto;
 }
 
@@ -176,9 +175,9 @@
 
 .curiosidades-fechamento__telescopio {
   position: absolute;
-  top: calc(-2.3 * var(--u));
-  left: calc(-2.1 * var(--u));
-  width: calc(755.6 * var(--u));
+  top: calc(60 * var(--u));
+  left: calc(78 * var(--u));
+  width: calc(488 * var(--u));
   height: auto;
   max-width: none;
   pointer-events: none;

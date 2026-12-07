@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useMatch } from 'react-router-dom';
 import logo from '../assets/compartilhados/vetores/logo-ceu-sertanejo.svg';
 import iconeInstagram from '../assets/compartilhados/vetores/instagram.svg';
 import galinha from '../assets/compartilhados/vetores/galinha-luneta-rodape.svg';
@@ -12,8 +12,10 @@ import './Footer.css';
 // os links dele levam a nova página ao topo.
 const voltarAoTopo = () => window.scrollTo(0, 0);
 export default function Footer() {
+  const emAtividades = Boolean(useMatch('/atividades'));
+
   return (
-    <footer className="rodape">
+    <footer className={emAtividades ? 'rodape rodape--atividades' : 'rodape'}>
       <div className="rodape__conteudo">
         {/* Coluna 1: marca e instituição */}
         <div className="rodape__coluna rodape__marca">
@@ -53,7 +55,7 @@ export default function Footer() {
                 />
               </svg>
               <span className="visualmente-oculto">E-mail: </span>
-              <span>{contato.email}</span>
+              <a href={`mailto:${contato.email}`}>{contato.email}</a>
             </li>
             <li className="rodape__contato-item rodape__contato-item--endereco">
               <svg className="rodape__icone rodape__icone--endereco" viewBox="799 186.5 19 18" fill="none" aria-hidden="true" focusable="false">

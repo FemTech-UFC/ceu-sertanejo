@@ -1,7 +1,7 @@
 import CartaoCuriosidade from '../components/curiosidades/CartaoCuriosidade';
 import { topo, secaoUniverso, secaoSaberes, fechamento } from '../data/curiosidades';
-import mascote from '../assets/curiosidades/galinha-e-saturno.svg';
-import telescopio from '../assets/curiosidades/telescopiosvg (1).svg';
+import mascote from '../assets/curiosidades/vetores/galinha-e-planeta.svg';
+import telescopio from '../assets/curiosidades/vetores/telescopio.svg';
 import envelope from '../assets/curiosidades/icone-envelope.svg';
 import './Curiosidades.css';
 

@@ -9,7 +9,6 @@
 .pagina-galeria {
   container-type: inline-size;
   --u: min(1px, calc(100cqw / 1440));
-  background-color: var(--color-bg);
   color: var(--color-text);
   overflow-x: clip;
 }

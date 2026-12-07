@@ -107,6 +107,8 @@ export default function Home() {
           <p className="home-final__chamada">
             {chamadaFinal.pergunta}
             <br />
+            {chamadaFinal.convite}
+            <br />
             <span className="home-final__perfil">{chamadaFinal.perfil}</span>
           </p>
           <svg className="home-final__nuvens" viewBox="0 4783 1440 316" preserveAspectRatio="none" aria-hidden="true" focusable="false">

@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import "./Agendamento.css";
 
-import saturno from "../assets/images/saturno.svg";
+import saturno from "../assets/agendamento/vetores/saturno.svg";
 import estrela from "../assets/agendamento/vetores/estrela-quatro-pontas.svg";
 import pontinhoDeLuz from "../assets/agendamento/vetores/pontinho-de-luz.svg";
 
@@ -119,17 +119,17 @@ const handleSubmit = async (e) => {
 
           <h1>
             Agende sua visita ao
-            <span> Céu Sertanejo!</span>
+            <span> Céu Sertanejo</span>
           </h1>
 
           <p>
             Venha explorar o universo, conhecer os astros e descobrir os encantos do céu do Sertão Central
-            por meio de cine-debates e experiências de observação astronômica
+            por meio de cine-debates e experiências de observação astronômica.
           </p>
         </div>
 
         <div className="hero-planet">
-          <img src={saturno} alt="Ilustração do planeta Saturno" />
+          <img className="hero-planet__planeta" src={saturno} alt="Ilustração do planeta Saturno" />
           <span className="hero-planet__decoracao" aria-hidden="true">
             {decoracaoCeu.map((item, i) => (
               <img
@@ -161,7 +161,7 @@ const handleSubmit = async (e) => {
 
             <p>
               Fale um pouco sobre sua escola e os
-              participantes da visita.
+              participantes da visita!
             </p>
           </article>
 
@@ -189,7 +189,7 @@ const handleSubmit = async (e) => {
 
             <p>
               Prepare o grupo para aprender,
-              pesquisar e olhar para o céu.
+              perguntar e olhar para o céu.
             </p>
           </article>
 
@@ -239,7 +239,7 @@ const handleSubmit = async (e) => {
             <input
               type="text"
               name="instituicao"
-              placeholder="Ex: Escola municipal..."
+              placeholder="Ex.: Escola municipal..."
               required
             />
           </label>
@@ -259,7 +259,7 @@ const handleSubmit = async (e) => {
             <input
               type="email"
               name="email"
-              placeholder="Ex: seuemail@gmail.com"
+              placeholder="Ex.: seunome@gmail.com"
               required
             />
           </label>
@@ -269,7 +269,7 @@ const handleSubmit = async (e) => {
             <input
               type="tel"
               name="telefone"
-              placeholder="Ex: (00) 0 0000-0000"
+              placeholder="Ex.: (00) 0 0000 0000"
               required
             />
           </label>
@@ -281,7 +281,7 @@ const handleSubmit = async (e) => {
               <input
                 type="text"
                 name="turma"
-                placeholder="Ex: Turma do sexto ano"
+                placeholder="Ex.: Turma de sexto ano"
               />
             </label>
 
@@ -291,7 +291,7 @@ const handleSubmit = async (e) => {
                 type="number"
                 name="quantidade"
                 min="1"
-                placeholder="Ex: 30"
+                placeholder="Ex.: 30"
                 required
               />
             </label>

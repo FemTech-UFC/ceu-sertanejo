@@ -1,9 +1,9 @@
 
 import "./Sobre.css";
 
-import mascoteLendo from "../assets/images/mascoteLendo.svg";
+import mascoteLendo from "../assets/sobre/vetores/mascote-lendo.svg";
 import quixadaSobre from "../assets/images/quixadaSobre.jpg";
-import mascoteAluno from "../assets/images/mascoteAluno.svg";
+import mascoteAluno from "../assets/sobre/vetores/mascote-aluno.svg";
 
 function Sobre() {
   return (
@@ -18,8 +18,10 @@ function Sobre() {
           </h1>
 
           <p>
-            O Céu Sertanejo é um projeto de extensão da Universidade Federal do Ceará (UFC), 
-            no Campus de Quixadá, que busca aproximar a astronomia da comunidade por meio de experiências educativas e interativas. 
+            O projeto busca aproximar a astronomia da comunidade, promovendo a troca
+            entre o conhecimento científico e os saberes populares, valorizando a
+            cultura do Sertão Central e despertando a curiosidade de novas gerações
+            sobre o universo.
           </p>
 
           <a href="#trajetoria" className="sobre-button">
@@ -86,7 +88,8 @@ function Sobre() {
                 O Céu Sertanejo busca aproximar a astronomia da
                 população de Quixadá e do Sertão Central, conectando
                 o conhecimento científico às histórias, tradições e
-                experiências da comunidade.
+                experiências da comunidade e valorizando os saberes
+                populares da região.
               </p>
             </article>
 
@@ -96,15 +99,8 @@ function Sobre() {
                 Democratizar o acesso à astronomia por meio de
                 experiências educativas, interativas e acessíveis,
                 promovendo o diálogo entre ciência e cultura local.
-              </p>
-            </article>
-
-            <article className="quixada-card">
-              <h3>Nosso propósito</h3>
-              <p>
-                A paisagem sertaneja e suas formações monolíticas
-                tornam Quixadá um cenário especial para aproximar
-                a população da observação do céu.
+                O projeto também busca tornar-se uma referência regional
+                em divulgação científica e valorização cultural.
               </p>
             </article>
           </div>

@@ -12,7 +12,7 @@ export const linksNavegacao = [
 ];
 
 export const contato = {
-  email: 'Emaildoprojeto@gmail.com', // a confirmar: texto do protótipo, parece provisório
+  email: 'ceusertanejo.ufcquixada@gmail.com', // conforme docs/referencias/redesign/
   endereco: ['UFC — Campus Quixadá,', 'Quixadá–CE.'],
 };
 

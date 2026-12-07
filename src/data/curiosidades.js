@@ -1,6 +1,7 @@
 // Conteúdo da página Curiosidades.
 //
-// Referência visual: docs/referencias/curiosidades-figma.svg (quadro de 1440px).
+// Referência visual: docs/referencias/curiosidades-figma.svg e docs/referencias/redesign/Curiosidade.svg
+// (quadro de 1440px).
 // Cada texto está dividido nas mesmas linhas do protótipo; para editar, altere as
 // linhas mantendo cada uma com tamanho parecido. As coordenadas (x, y, largura)
 // vêm do Figma, em pixels do quadro de 1440px, e só são usadas na versão desktop.
@@ -8,12 +9,13 @@
 // Tipos de parágrafo: 'normal' (Open Sans 600), 'destaque' (Open Sans 700) e
 // 'destaque-alt' (Montserrat 700, usado em dois parágrafos do protótipo).
 
-import lua from '../assets/curiosidades/lua amarela (1).svg';
-import sol from '../assets/curiosidades/sol 2 (1).svg';
-import estrelaCadente from '../assets/curiosidades/estrelaa.svg';
-import galinhaTopete from '../assets/curiosidades/galinha-topete-creme.svg';
-import galinhaAstronauta from '../assets/curiosidades/galinha-astronauta-creme.svg';
-import nave from '../assets/curiosidades/nave-creme.svg';
+// Ilustrações recortadas de docs/referencias/redesign/Curiosidade.svg.
+import lua from '../assets/curiosidades/vetores/icone-lua.svg';
+import sol from '../assets/curiosidades/vetores/icone-sol.svg';
+import estrelaCadente from '../assets/curiosidades/vetores/icone-estrela-cadente.svg';
+import galinhaLuaCheia from '../assets/curiosidades/vetores/saber-lua-cheia.svg';
+import galinhaVerruga from '../assets/curiosidades/vetores/saber-verruga.svg';
+import nave from '../assets/curiosidades/vetores/saber-ovni.svg';
 
 export const topo = {
   saudacao: 'E aí!',
@@ -36,7 +38,7 @@ export const secaoUniverso = {
       id: 'lua',
       cor: 'var(--color-surface)',
       recuo: 45,
-      ilustracao: { src: lua, x: 112.1, y: -60, largura: 126.8 },
+      ilustracao: { src: lua, x: 68, y: -101, largura: 195 },
       titulo: ['Será que a Lua brilha', 'sozinha?'],
       tituloY: 123,
       paragrafos: [
@@ -50,7 +52,7 @@ export const secaoUniverso = {
       id: 'sol',
       cor: 'var(--color-blue)',
       recuo: 51,
-      ilustracao: { src: sol, x: 88.9, y: -67.1, largura: 176.8 },
+      ilustracao: { src: sol, x: 87, y: -101, largura: 195 },
       titulo: ['O Sol também é uma', 'estrela!'],
       tituloY: 124,
       paragrafos: [
@@ -64,8 +66,7 @@ export const secaoUniverso = {
       id: 'ano-luz',
       cor: 'var(--color-surface)',
       recuo: 51,
-      // o arquivo da estrela cadente está espelhado em relação ao protótipo
-      ilustracao: { src: estrelaCadente, x: 62.5, y: -50, largura: 281, espelhar: true },
+      ilustracao: { src: estrelaCadente, x: 86, y: -101, largura: 195 },
       titulo: ['O ano-luz não mede', 'tempo!'],
       tituloY: 124,
       paragrafos: [
@@ -83,9 +84,9 @@ export const secaoSaberes = {
   cartoes: [
     {
       id: 'lua-cheia-cabelo',
-      cor: 'var(--color-blue)',
+      cor: 'var(--color-surface)',
       recuo: 45,
-      ilustracao: { src: galinhaTopete, x: 94, y: -144, largura: 161 },
+      ilustracao: { src: galinhaLuaCheia, x: 71, y: -139, largura: 226 },
       titulo: ['Lua cheia faz o', 'cabelo crescer?'],
       tituloY: 123,
       paragrafos: [
@@ -95,29 +96,29 @@ export const secaoSaberes = {
       ],
     },
     {
-      id: 'verruga',
-      cor: 'var(--color-surface)',
-      recuo: 51,
-      ilustracao: { src: galinhaAstronauta, x: 50.89, y: -106.56, largura: 223.34 },
-      titulo: ['Apontar para estrelas', 'dá verruga?'],
-      tituloY: 124,
-      paragrafos: [
-        { tipo: 'normal', y: 220, linhas: ['Opa! Cuidado com esse', 'dedinho apontado pro céu,', 'hein?!'] },
-        { tipo: 'destaque-alt', y: 307.8, recuoExtra: -3, linhas: ['Pode ficar tranquilo! Não', 'há relação científica', 'entre apontar para uma', 'estrela e o aparecimento', 'de verrugas.'] },
-        { tipo: 'normal', y: 443, linhas: ['Elas geralmente são', 'causadas por uma infecção', 'pelo papilomavírus', 'humano (HPV).'] },
-      ],
-    },
-    {
       id: 'ovni',
       cor: 'var(--color-blue)',
       recuo: 51,
-      ilustracao: { src: nave, x: 50, y: -91.9, largura: 265.39 },
+      ilustracao: { src: nave, x: 22, y: -129, largura: 320 },
       titulo: ['Já viram um OVNI', 'por aqui?'],
       tituloY: 123,
       paragrafos: [
         { tipo: 'normal', y: 228, linhas: ['Eita, tu já ouviu alguém', 'contar que viu algo', 'estranho cruzando o céu?'] },
         { tipo: 'destaque', y: 323, linhas: ['Mas calma! OVNI significa', 'apenas Objeto Voador', 'Não Identificado. Não', 'quer dizer que seja uma', 'nave extraterrestre!'] },
         { tipo: 'normal', y: 464, linhas: ['Rapaz, tu já ouviu alguma', 'história dessas?'] },
+      ],
+    },
+    {
+      id: 'verruga',
+      cor: 'var(--color-surface)',
+      recuo: 51,
+      ilustracao: { src: galinhaVerruga, x: 70, y: -136, largura: 230 },
+      titulo: ['Apontar para estrelas', 'dá verruga?'],
+      tituloY: 124,
+      paragrafos: [
+        { tipo: 'normal', y: 220, linhas: ['Opa! Cuidado com esse', 'dedinho apontado pro céu,', 'hein?!'] },
+        { tipo: 'destaque-alt', y: 307.8, recuoExtra: -3, linhas: ['Pode ficar tranquilo! Não', 'há relação científica', 'entre apontar para uma', 'estrela e o aparecimento', 'de verrugas.'] },
+        { tipo: 'normal', y: 443, linhas: ['Elas geralmente são', 'causadas por uma infecção', 'pelo papilomavírus', 'humano (HPV).'] },
       ],
     },
   ],
