@@ -283,7 +283,6 @@
 
   .atividades-intro__constelacao {
     width: min(58%, 230px);
-    justify-self: end;
   }
 
   .atividades-bloco {
