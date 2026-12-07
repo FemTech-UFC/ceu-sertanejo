@@ -1,7 +1,6 @@
 /* Referência de 1440px: docs/referencias/redesign/Atividades.svg. */
 #root:has(> main > .pagina-atividades) {
   --atividades-hover: #14245C;
-  background: var(--color-bg) url('../assets/atividades/fundo-estrelado.svg') center top / 1440px 1200px repeat;
 }
 
 .pagina-atividades {
@@ -307,5 +306,16 @@
     margin: 12px 0 0;
     padding: 16px;
     border-radius: 20px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pagina-atividades .atividades-topo {
+    background: var(--color-text);
+    border-radius: 20px 20px 32px 32px;
+  }
+
+  .pagina-atividades .atividades-topo__forma {
+    display: none;
   }
 }
