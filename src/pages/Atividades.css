@@ -9,7 +9,7 @@
 }
 
 .atividades-palco {
-  width: min(100% - 2 * clamp(20px, 4vw, 58px), 1337px);
+  width: min(100% - 2 * clamp(24px, 5vw, 72px), 1180px);
   margin-inline: auto;
 }
 
@@ -64,7 +64,7 @@
   position: relative;
   isolation: isolate;
   padding: clamp(20px, 5.8vw, 84px) clamp(6px, 1.3vw, 19px) clamp(44px, 10.4vw, 149px);
-  scroll-margin-top: 16px;
+  scroll-margin-top: 8rem;
 }
 
 .atividades-topo__forma {
@@ -163,7 +163,7 @@
   place-items: center;
   width: min(82%, 324px);
   min-height: clamp(148px, 21vw, 299px);
-  margin: -36% 0 0 clamp(-78px, -5.4vw, -22px);
+  margin: -32% 0 0;
   padding: 24px;
   border-radius: 50%;
   background: var(--color-purple);
@@ -187,49 +187,7 @@
   text-underline-offset: 0.2em;
 }
 
-.header--atividades {
-  width: min(100% - 2 * clamp(20px, 4vw, 58px), 1337px);
-  margin-inline: auto;
-  padding: clamp(20px, 3.9vw, 56px) 0 0;
-  background: transparent;
-  border-bottom: 0;
-}
-
-.header--atividades .logo img {
-  width: clamp(124px, 11.8vw, 170px);
-  height: auto;
-}
-
-.header--atividades .nav-links {
-  gap: clamp(2px, 1.2vw, 18px);
-}
-
-.header--atividades .nav-button {
-  padding: 1px 7px;
-  border-radius: 10px;
-  color: var(--color-accent);
-  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
-  font-weight: 500;
-}
-
-.header--atividades .nav-button[aria-current='page'] {
-  background: var(--color-blue);
-  color: var(--color-text);
-  font-weight: 700;
-  transition: background-color var(--transition);
-}
-
-.header--atividades .nav-button::after {
-  display: none;
-}
-
-.header--atividades .nav-button:not([aria-current="page"]):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.atividades-intro__link:is(:hover, :focus-visible),
-.header--atividades .nav-button[aria-current='page']:is(:hover, :focus-visible) {
+.atividades-intro__link:is(:hover, :focus-visible) {
   background-color: var(--atividades-hover);
   text-decoration: none;
 }
@@ -309,25 +267,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .header--atividades .nav-links {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    padding-block: 12px;
-  }
-
-  .header--atividades .nav-links.open,
-  .header--atividades .menu-toggle {
-    display: flex;
-  }
-
-  .header--atividades .nav-button {
-    padding: 9px 12px;
-  }
-}
-
 @media (max-width: 680px) {
   .atividades-intro,
   .atividades-bloco {
@@ -336,6 +275,10 @@
 
   .atividades-intro {
     gap: 20px;
+  }
+
+  .atividades-topo {
+    scroll-margin-top: 5.5rem;
   }
 
   .atividades-intro__constelacao {

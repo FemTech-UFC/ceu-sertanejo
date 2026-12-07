@@ -91,7 +91,7 @@ Implementada a partir do protótipo do Figma (`docs/referencias/curiosidades-fig
 
 ### ✅ Atividades
 
-Atualizada conforme o [protótipo do redesign](referencias/redesign/Atividades.svg). O topo reúne título, constelação e link para os registros, sobre fundo estrelado. A navegação destaca Atividades nesta rota.
+Atualizada conforme o [protótipo do redesign](referencias/redesign/Atividades.svg). O topo reúne título, constelação e link para os registros, sobre fundo estrelado. A página usa a navbar original, fixa no topo durante a rolagem, com Atividades sublinhada em amarelo.
 
 - **Carrossel de fotos** (`src/components/atividades/CarrosselFotos.jsx`) sobre a forma creme do protótipo, com as 7 fotos de `src/assets/atividades/`. Setas nos dois lados: a direita desliza para a esquerda e a esquerda para a direita, com transição suave e navegação infinita (da última foto volta à primeira no mesmo sentido). Também funciona com gesto de deslizar no celular e com as setas do teclado, e anuncia "Foto X de 7" para leitores de tela.
 - **Cinedebate, Observação astronômica guiada e Visitas nas escolas:** títulos, textos com quebra adaptável, destaque roxo do Cinedebate e botões "AGENDAMENTO" (levam a `/agendamento`).

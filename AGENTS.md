@@ -16,6 +16,8 @@ Estas instruções se aplicam a todo o repositório. Comunique-se em português 
 
 ## Interface e design
 
+- Preserve a navbar compartilhada original nas próximas páginas do redesign, incluindo a ordem dos links e o visual. Use o protótipo como referência para o conteúdo da página.
+
 - Use a versão aprovada mais recente dos protótipos do Figma como referência visual prioritária. Consulte as [exportações do repositório](docs/referencias/) como registro visual. Se a versão vigente estiver indisponível ou ambígua, registre a limitação e confirme a referência antes de decidir mudanças visuais relevantes.
 - Respeite alinhamento, contraste, proximidade, repetição, equilíbrio e hierarquia visual. Garanta que conteúdo e controles funcionem em desktop, notebook, tablet e celular. Preserve navegação por teclado, foco visível e textos alternativos pertinentes.
 - Preserve a identidade visual existente salvo alterações explicitamente aprovadas. As cores `#FFF7E4`, `#040819`, `#F8C454` e `#101E58` e as fontes Montserrat e Public Sans são referências da identidade anterior. Confira a compatibilidade com os protótipos novos e consulte a [identidade visual documentada](docs/visao-geral.md#identidade-visual) antes de propor mudanças nos tokens ou na tipografia.
