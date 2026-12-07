@@ -1,6 +1,12 @@
 /* src/styles/layout.css
    Estruturas de layout reutilizáveis entre páginas. */
 
+/* Fundo estrelado compartilhado por todas as páginas (antes exclusivo de Atividades).
+   Referência: docs/referencias/redesign/. */
+#root {
+  background: var(--color-bg) url('../assets/compartilhados/vetores/fundo-estrelado.svg') center top / 1440px 1200px repeat;
+}
+
 .page-container {
   max-width: 1200px;
   margin: 0 auto;
