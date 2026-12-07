@@ -1,5 +1,6 @@
 /* Referência de 1440px: docs/referencias/redesign/Atividades.svg. */
 #root:has(> main > .pagina-atividades) {
+  --atividades-hover: #14245C;
   background: var(--color-bg) url('../assets/atividades/fundo-estrelado.svg') center top / 1440px 1200px repeat;
 }
 
@@ -45,10 +46,12 @@
   border-radius: 19px;
   background: var(--color-blue);
   font: 700 clamp(1rem, 1.67vw, 24px) / 1.35 var(--font-text);
+  transition: background-color var(--transition);
 }
 
 .atividades-intro__link svg {
   flex-shrink: 0;
+  transition: transform var(--transition);
 }
 
 .atividades-intro__constelacao {
@@ -179,8 +182,7 @@
   font-size: clamp(1rem, 1.67vw, 1.34rem);
 }
 
-.atividades-bloco__botao:hover,
-.atividades-intro__link:hover {
+.atividades-bloco__botao:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -214,15 +216,36 @@
   background: var(--color-blue);
   color: var(--color-text);
   font-weight: 700;
+  transition: background-color var(--transition);
 }
 
 .header--atividades .nav-button::after {
   display: none;
 }
 
-.header--atividades .nav-button:hover {
+.header--atividades .nav-button:not([aria-current="page"]):hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.atividades-intro__link:is(:hover, :focus-visible),
+.header--atividades .nav-button[aria-current='page']:is(:hover, :focus-visible) {
+  background-color: var(--atividades-hover);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .atividades-intro__link:hover svg {
+    transform: translateY(3px);
+  }
+
+  .atividades-bloco__botao {
+    transition: transform var(--transition);
+  }
+
+  .atividades-bloco__botao:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Rodapé desta rota, seguindo as quatro colunas e a divisória do Figma. */
@@ -232,24 +255,34 @@
 
 .rodape--atividades .rodape__instagram {
   margin-left: 0;
-  gap: 14px;
+  gap: clamp(8px, 1vw, 14px);
+  width: max-content;
+  max-width: 100%;
   font-size: max(14px, calc(15 * var(--u)));
+  white-space: nowrap;
 }
 
-.rodape--atividades .rodape__contato-item > a,
-.rodape--atividades .rodape__instagram > span:last-child {
+.rodape--atividades .rodape__contato-item > a {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .rodape--atividades .rodape__instagram {
+    /* A última coluna pode usar parte da margem lateral sem reduzir o @. */
+    max-width: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .rodape--atividades .rodape__instagram {
+    flex-wrap: wrap;
+  }
 }
 
 @media (min-width: 1280px) {
   .rodape--atividades .rodape__conteudo {
     grid-template-rows: minmax(calc(364 * var(--u)), auto) 1fr;
-  }
-
-  .rodape--atividades .rodape__instagram {
-    width: max-content;
-    max-width: calc(100% + 22 * var(--u));
   }
 
   .rodape--atividades .rodape__base {
