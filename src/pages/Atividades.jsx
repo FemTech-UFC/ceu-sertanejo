@@ -68,19 +68,19 @@ export default function Atividades() {
           </div>
           <img className="atividades-intro__constelacao" src={constelacao} alt="" />
         </section>
+      </div>
 
-        <div id="atividades-registros" className="atividades-topo" tabIndex={-1}>
-          <svg className="atividades-topo__forma" viewBox="58 531 1337 770" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d={FORMA_TOPO} fill="currentColor" />
-          </svg>
-          <CarrosselFotos fotos={fotosCarrossel} rotulo="Registros das atividades do projeto" />
-        </div>
+      <div id="atividades-registros" className="atividades-topo" tabIndex={-1}>
+        <svg className="atividades-topo__forma" viewBox="58 531 1337 770" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d={FORMA_TOPO} fill="currentColor" />
+        </svg>
+        <CarrosselFotos fotos={fotosCarrossel} rotulo="Registros das atividades do projeto" />
+      </div>
 
-        <div className="atividades-secoes">
-          <BlocoAtividade id="titulo-cinedebate" atividade={cinedebate} />
-          <BlocoAtividade id="titulo-observacao" atividade={observacao} invertido />
-          <BlocoAtividade id="titulo-visitas" atividade={visitas} />
-        </div>
+      <div className="atividades-palco atividades-secoes">
+        <BlocoAtividade id="titulo-cinedebate" atividade={cinedebate} />
+        <BlocoAtividade id="titulo-observacao" atividade={observacao} invertido />
+        <BlocoAtividade id="titulo-visitas" atividade={visitas} />
       </div>
     </div>
   );

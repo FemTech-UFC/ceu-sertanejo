@@ -10,9 +10,7 @@
 
 .carrossel__janela {
   grid-area: janela;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  max-height: 58svh;
+  aspect-ratio: 1127 / 536;
   overflow: hidden;
   border-radius: clamp(20px, 3.5vw, 50px);
   background-color: var(--color-bg);
@@ -113,6 +111,10 @@
   .carrossel {
     grid-template-columns: 1fr;
     grid-template-areas: 'janela';
+  }
+
+  .carrossel__janela {
+    aspect-ratio: 4 / 3;
   }
 
   .carrossel__seta--anterior,
