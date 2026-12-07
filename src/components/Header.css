@@ -1,4 +1,7 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -100,7 +103,6 @@
 /* Responsividade */
 @media (max-width: 768px) {
   .header {
-    position: relative;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
@@ -140,31 +142,29 @@
   }
 }
 
-/* Atividades usa a navegação compartilhada e a mantém visível durante a rolagem. */
-.header.header--atividades {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+/* Opção atual: amarela e sublinhada (aria-current informa às tecnologias assistivas). */
+.header .nav-button[aria-current] {
+  color: var(--color-accent);
 }
 
-.header--atividades .nav-button[aria-current='page']::after,
-.header--atividades .nav-button:focus-visible::after {
+.header .nav-button[aria-current]::after,
+.header .nav-button:focus-visible::after {
   width: calc(100% - 24px);
 }
 
 @media (max-width: 768px) {
-  .header--atividades .nav-links.open {
+  .header .nav-links.open {
     max-height: calc(100dvh - 72px);
     overflow-y: auto;
   }
 
-  .header--atividades .nav-button::after {
+  .header .nav-button::after {
     display: block;
     left: 8px;
     bottom: 7px;
   }
 
-  .header--atividades .nav-button:is(:hover, :focus-visible, [aria-current='page'])::after {
+  .header .nav-button:is(:hover, :focus-visible, [aria-current])::after {
     width: 2.5rem;
   }
 }
