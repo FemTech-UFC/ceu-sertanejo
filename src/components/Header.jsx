@@ -7,37 +7,26 @@ export default function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
 
   const navigate = useNavigate();
-  const location = useLocation();
-  const emContatos = location.pathname === '/' && location.hash === '#contatos';
-  const paginaAtual = (caminho) =>
-    location.pathname === caminho && !emContatos ? 'page' : undefined;
+const location = useLocation();
 
-  const fecharMenu = () => {
-    setMenuAberto(false);
-  };
+const emContatos = location.hash === '#contatos';
+const paginaAtual = (caminho) =>
+  location.pathname === caminho && !emContatos ? 'page' : undefined;
 
-  useEffect(() => {
-    if (location.pathname === '/' && location.hash === '#contatos') {
-      document.getElementById('contatos')?.scrollIntoView({
-        behavior: 'smooth'
-      });
-      fecharMenu();
-    }
-  }, [location]);
+const fecharMenu = () => setMenuAberto(false);
 
-  const irParaContatos = (e) => {
-    e.preventDefault();
-    fecharMenu();
+const irParaContatos = (e) => {
+  e.preventDefault();
+  fecharMenu();
 
-    if (location.pathname === '/') {
-      navigate('/#contatos');
-      document.getElementById('contatos')?.scrollIntoView({
-        behavior: 'smooth'
-      });
-    } else {
-      navigate('/#contatos');
-    }
-  };
+  // rolagem pro rodapé
+  if (location.hash === '#contatos') {
+    document.getElementById('contatos')?.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  navigate({ pathname: location.pathname, hash: '#contatos' });
+};
 
   return (
     <header className="header">
