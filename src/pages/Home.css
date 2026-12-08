@@ -694,26 +694,30 @@
     align-items: center;
     gap: 36px;
   }
+.home-mascote__fala {
+  position: relative;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: min(320px, 90%);
+  height: auto;
+  margin-left: clamp(12px, 5vw, 40px);
+  padding: 16px 18px;
+  border-radius: 20px;
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: normal;
+}
 
-  .home-mascote__fala {
-    position: relative;
-    align-self: flex-end;
-    width: auto;
-    max-width: 320px;
-    height: auto;
-    padding: 16px 18px;
-    border-radius: 20px;
-    font-size: 17px;
-    line-height: 1.5;
-  }
-
-  .home-mascote__fala-ponta {
-    position: absolute;
-    top: calc(100% - 2px);
-    left: auto;
-    right: 48px;
-    width: 30px;
-  }
+.home-mascote__fala-ponta {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: 28px;
+  left: auto;
+  width: 30px;
+  height: auto;
+}
 
   .home-mascote__imagem {
     width: min(240px, 70%);
