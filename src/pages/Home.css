@@ -479,13 +479,13 @@
 
 /* ---------- Tablet e celular: conteúdo em uma coluna ---------- */
 
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .home-palco {
     display: flex;
     flex-direction: column;
     gap: 40px;
     width: auto;
-    max-width: 760px;
+    max-width: 860px;
     height: auto;
     padding: 32px 24px 0;
   }
@@ -756,11 +756,11 @@
 
   /* Mapa */
   .home-mapa__faixa {
-    align-self: flex-start;
-    padding: 24px 48px;
-    border-radius: 0 36px 36px 36px;
-    font-size: 44px;
-  }
+  align-self: flex-start;
+  padding: 20px 32px;
+  border-radius: 0 36px 36px 36px;
+  font-size: clamp(28px, 8vw, 40px);
+}
 
   .home-mapa__texto {
     font-size: 22px;
@@ -826,7 +826,7 @@
 }
 
 /* Ajustes de capa e mapa para tablet e celular */
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .home-capa {
     height: auto;
   }
@@ -852,7 +852,7 @@
 }
 
 /* Ajustes para notebooks e desktops */
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   /* A capa vai até as bordas da tela, mesmo quando o quadro de 1440px
      fica centralizado (telas largas ou zoom reduzido). "--sangria" é quanto a tela
      passa do quadro de cada lado. */
@@ -869,5 +869,81 @@
       url('../assets/home/capa-lua.svg') right calc(-50 * var(--u)) top 0 / calc(250 * var(--u)) auto no-repeat,
       url('../assets/home/capa-mascote.svg') var(--sangria) 0 / calc(1440 * var(--u)) auto no-repeat,
       url('../assets/home/capa-fundo.svg') 0 0 / 100% 100% no-repeat;
+  }
+}
+
+/* ---------- Animações leves ---------- */
+
+/* Brilhinhos piscando sobre a arte da capa.
+   As estrelas que já existem fazem parte da imagem de fundo e não dá para animá-las por CSS,
+   então estes pontos extras ficam por cima, em dois grupos que piscam em tempos diferentes. */
+.home-capa__arte::before,
+.home-capa__arte::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  animation: home-piscar 4s ease-in-out infinite;
+}
+
+.home-capa__arte::before {
+  background:
+    radial-gradient(circle at 8% 14%,  #FFF7E4 0, #FFF7E4 1.5px, rgba(255, 247, 228, 0.3) 3px, transparent 5px),
+    radial-gradient(circle at 22% 34%, #FFF7E4 0, #FFF7E4 1px,   rgba(255, 247, 228, 0.3) 2.5px, transparent 4px),
+    radial-gradient(circle at 38% 10%, #FFF7E4 0, #FFF7E4 2px,   rgba(255, 247, 228, 0.3) 3.5px, transparent 6px),
+    radial-gradient(circle at 55% 26%, #FFF7E4 0, #FFF7E4 1px,   rgba(255, 247, 228, 0.3) 2.5px, transparent 4px),
+    radial-gradient(circle at 72% 8%,  #FFF7E4 0, #FFF7E4 1.5px, rgba(255, 247, 228, 0.3) 3px, transparent 5px),
+    radial-gradient(circle at 93% 30%, #FFF7E4 0, #FFF7E4 1px,   rgba(255, 247, 228, 0.3) 2.5px, transparent 4px);
+}
+
+.home-capa__arte::after {
+  animation-duration: 5.5s;
+  animation-delay: 1.8s;
+  background:
+    radial-gradient(circle at 14% 52%, #F8C454 0, #F8C454 1.5px, rgba(248, 196, 84, 0.3) 3px, transparent 5px),
+    radial-gradient(circle at 30% 70%, #FFF7E4 0, #FFF7E4 1px,   rgba(255, 247, 228, 0.3) 2.5px, transparent 4px),
+    radial-gradient(circle at 47% 56%, #FFF7E4 0, #FFF7E4 2px,   rgba(255, 247, 228, 0.3) 3.5px, transparent 6px),
+    radial-gradient(circle at 63% 74%, #F8C454 0, #F8C454 1px,   rgba(248, 196, 84, 0.3) 2.5px, transparent 4px),
+    radial-gradient(circle at 80% 58%, #FFF7E4 0, #FFF7E4 1.5px, rgba(255, 247, 228, 0.3) 3px, transparent 5px),
+    radial-gradient(circle at 96% 78%, #FFF7E4 0, #FFF7E4 1px,   rgba(255, 247, 228, 0.3) 2.5px, transparent 4px);
+}
+
+@keyframes home-piscar {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+
+/* Ícone de brilho da etiqueta "Conheça a Choconauta" */
+.home-mascote__etiqueta img {
+  animation: home-brilho 2.8s ease-in-out infinite;
+}
+
+@keyframes home-brilho {
+  0%, 100% { transform: scale(1) rotate(0deg);    opacity: 1; }
+  50%      { transform: scale(0.75) rotate(25deg); opacity: 0.55; }
+}
+
+/* Mascote flutuando, como se estivesse no espaço */
+.home-mascote__imagem {
+  transform-origin: 50% 60%;
+  will-change: transform;
+  animation: home-flutuar 9s ease-in-out infinite;
+}
+
+@keyframes home-flutuar {
+  0%, 100% { transform: translate(0, 0)      rotate(-1.5deg); }
+  25%      { transform: translate(8px, -10px) rotate(1deg); }
+  50%      { transform: translate(-4px, -18px) rotate(2deg); }
+  75%      { transform: translate(-9px, -6px) rotate(-1deg); }
+}
+
+/* Quem prefere menos movimento no sistema não vê as animações */
+@media (prefers-reduced-motion: reduce) {
+  .home-capa__arte::before,
+  .home-capa__arte::after,
+  .home-mascote__etiqueta img,
+  .home-mascote__imagem {
+    animation: none;
   }
 }
