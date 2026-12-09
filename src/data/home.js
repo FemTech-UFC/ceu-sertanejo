@@ -67,8 +67,7 @@ export const identidade = {
 
 export const mascote = {
   etiqueta: 'NOSSA MASCOTE',
-  // a confirmar: o redesign escreve "Choconauta" no título e "Chocanauta" no texto.
-  titulo: ['Conheça a Choconauta,', 'quem vai te acompanhar'],
+  titulo: ['Conheça a Chocanauta,', 'quem vai te acompanhar'],
   tituloDestaque: 'nessa jornada!',
 texto: [
   'A Chocanauta é a mascote do projeto Céu Sertanejo - Desvendando',
